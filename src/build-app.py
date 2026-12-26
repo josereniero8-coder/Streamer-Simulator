@@ -18,17 +18,20 @@ html,body{background:#d32632}#bt,#bb{position:fixed;left:0;right:0;pointer-event
 .ios{--T:calc(env(safe-area-inset-top) + 38px)}.ios .tb{padding-top:var(--T)!important;padding-bottom:9px}.ios #lt{padding-top:calc(var(--T) - 4px)!important}.ios #modal{padding-top:var(--T);padding-bottom:max(18px,env(safe-area-inset-bottom))}.ios #modal .box{max-height:100%}.ios #alert{top:calc(var(--T) + 48px)}.ios #toasts{top:calc(var(--T) + 72px)}
 html:has(#live.on,#mini.full,#party.on),html:has(#live.on,#mini.full,#party.on) body,html:has(#live.on,#mini.full,#party.on) :is(#bt,#bb){background:#173a6b}.ios #mini.full,.ios #party{padding-top:var(--T)}#modal{bottom:auto;height:var(--H,100%)}
 #stats{padding-bottom:max(10px,calc(env(safe-area-inset-bottom) - 8px))}.acts4{padding-bottom:max(12px,calc(env(safe-area-inset-bottom) - 6px))}</style>
-<script>window.VER="9";
+<script>window.VER="10";
 // iPhone como app: iOS informa una altura menor que la pantalla y dejaba una franja vacía abajo
 if(navigator.standalone===true||/iPhone/.test(navigator.userAgent)&&matchMedia("(display-mode:standalone)").matches){document.documentElement.classList.add("ios");const alto=()=>{const v=innerWidth<innerHeight,a=Math.max(screen.width,screen.height),b=Math.min(screen.width,screen.height);document.documentElement.style.setProperty("--H",(v?a:b)+"px")};alto();for(const e of["resize","orientationchange","pageshow"])addEventListener(e,alto)}
 </script></head>''')
 r('</body></html>','<div id="bt"></div><div id="bb"></div><script>new MutationObserver(()=>document.querySelector("meta[name=theme-color]").content=document.querySelector("#live").classList.contains("on")?"#173a6b":"#d32632").observe(document.querySelector("#live"),{attributes:true,attributeFilter:["class"]});if("serviceWorker"in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("sw.js").catch(()=>{});navigator.storage?.persist?.()</script></body></html>')
 open(O+'/index.html','w').write(s)
 open(O+'/manifest.webmanifest','w').write('{"name":"Simulador de Streamer","short_name":"Streamer","lang":"es","id":"./","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#d32632","theme_color":"#d32632","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}')
-v=hashlib.md5(s.encode()).hexdigest()[:8]
-open(O+'/sw.js','w').write('''const V="streamer-%s",F=["./","manifest.webmanifest","rubik.woff2","icon-180.png","icon-192.png","icon-512.png"];
+I=sorted(f for f in os.listdir(O+'/img') if f.endswith('.webp'))
+h=hashlib.md5(s.encode())
+for f in I:h.update(open(O+'/img/'+f,'rb').read())
+v=h.hexdigest()[:8]
+open(O+'/sw.js','w').write('''const V="streamer-%s",F=["./","manifest.webmanifest","rubik.woff2","icon-180.png","icon-192.png","icon-512.png",%s];
 addEventListener("install",e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>skipWaiting())));
 addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("streamer-")&&x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener("fetch",e=>{if(e.request.method!=="GET"||!e.request.url.startsWith(registration.scope))return;const nav=e.request.mode==="navigate",key=nav?"./":e.request;
 e.respondWith(nav?fetch(e.request.url,{cache:"no-cache"}).then(r=>{if(r.ok){const c=r.clone();e.waitUntil(caches.open(V).then(x=>x.put("./",c)))}return r}).catch(()=>caches.match(key)):caches.match(key).then(r=>r||fetch(e.request)))});
-'''%v)
+'''%(v,','.join('"img/%s"'%f for f in I)))

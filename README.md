@@ -12,3 +12,7 @@ La página lista está en la raíz (`index.html`, `sw.js`, `manifest.webmanifest
 Para regenerarla después de un cambio: `sh src/build.sh && python3 src/build-app.py`
 
 La fuente Rubik se distribuye con su propia licencia (`rubik-LICENSE.txt`).
+
+## Gráficos 3D
+
+Las piezas y la habitación se modelan y renderizan con Blender (`pip install bpy`) desde `src/3d/`: `icons.py` (retratos de la tienda), `scene.py` (habitación, de día y solo con las luces propias), `extra.py` (ventana y aspas) y `pack.py` (une todo en `img/` y escribe `src/sprites.js`).
