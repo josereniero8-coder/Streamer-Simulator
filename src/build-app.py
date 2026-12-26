@@ -13,9 +13,9 @@ r('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:w
 r('</head>','''<style>.tb{padding-top:max(7px,env(safe-area-inset-top))!important}#lt{padding-top:max(6px,env(safe-area-inset-top))!important}
 html,body,#app{height:var(--H,100%)}html,body{background:#fff}#modal{bottom:auto;height:var(--H,100%)}
 #stats{padding-bottom:max(10px,calc(env(safe-area-inset-bottom) - 8px))}.acts4{padding-bottom:max(12px,calc(env(safe-area-inset-bottom) - 6px))}</style>
-<script>
+<script>window.VER="3";
 // iPhone como app: iOS informa una altura menor que la pantalla y dejaba una franja vacía abajo
-if(navigator.standalone===true){const alto=()=>{const v=innerWidth<innerHeight,a=Math.max(screen.width,screen.height),b=Math.min(screen.width,screen.height);document.documentElement.style.setProperty("--H",(v?a:b)+"px")};alto();for(const e of["resize","orientationchange","pageshow"])addEventListener(e,alto)}
+if(navigator.standalone===true||/iPhone/.test(navigator.userAgent)&&matchMedia("(display-mode:standalone)").matches){const alto=()=>{const v=innerWidth<innerHeight,a=Math.max(screen.width,screen.height),b=Math.min(screen.width,screen.height);document.documentElement.style.setProperty("--H",(v?a:b)+"px")};alto();for(const e of["resize","orientationchange","pageshow"])addEventListener(e,alto)}
 </script></head>''')
 r('</body></html>','<script>if("serviceWorker"in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("sw.js").catch(()=>{});navigator.storage?.persist?.()</script></body></html>')
 open(O+'/index.html','w').write(s)
@@ -25,5 +25,5 @@ open(O+'/sw.js','w').write('''const V="streamer-%s",F=["./","manifest.webmanifes
 addEventListener("install",e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>skipWaiting())));
 addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("streamer-")&&x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener("fetch",e=>{if(e.request.method!=="GET"||!e.request.url.startsWith(registration.scope))return;const nav=e.request.mode==="navigate",key=nav?"./":e.request;
-e.respondWith(nav?fetch(e.request).then(r=>{if(r.ok){const c=r.clone();e.waitUntil(caches.open(V).then(x=>x.put("./",c)))}return r}).catch(()=>caches.match(key)):caches.match(key).then(r=>r||fetch(e.request)))});
+e.respondWith(nav?fetch(e.request.url,{cache:"no-cache"}).then(r=>{if(r.ok){const c=r.clone();e.waitUntil(caches.open(V).then(x=>x.put("./",c)))}return r}).catch(()=>caches.match(key)):caches.match(key).then(r=>r||fetch(e.request)))});
 '''%v)
