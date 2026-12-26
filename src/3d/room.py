@@ -54,15 +54,10 @@ def suelo(n,W=60):
 def base(n,web=0):
     """arquitectura y muebles fijos de cada vivienda; devuelve los objetos de pared (se tiñen)"""
     a=set(bpy.context.scene.objects)
-    if n==3:bricks(26 if web else 44,0,20)
-    else:box((0,.1,12),(60,.2,24),W_(.12 if n else .3),0)
-    if n==4:
-        for i in range(-6,7):
-            for z,h in((3.4,5),(12,10)):
-                if not web or 1:poly(rr(4,h,.05),.12,W_(.03),(i*4.8,-.02,z),holes=[rr(3.6,h-.4,.05)],bev=.04)
+    box((0,.1,12),(60,.2,24),W_(.12 if n else .3),0) # lisa: el dibujo elegido se aplica en el juego (pat)
     T=set(bpy.context.scene.objects)-a
     if not web:
-        suelo(n);box((0,-.12,.5),(60,.12,1),mat('#f1f1ee' if n!=3 else '#2b2d33',.4),.03);ventana(-11.6,13.2,[6,6.4,7.4,8.4,8][n],[6,6.6,7.4,9,10][n],[2,2,2,4,3][n],-.05,fr='#f2f3f5' if n!=3 else '#22252b')
+        suelo(n);box((0,-.12,.5),(60,.12,1),mat('#f1f1ee' if n!=3 else '#2b2d33',.4),.03)
         if n==0:cama(14.6,-8.4,'#7c8fae','#e6e9ee');cajas(-16.5,-3)
         if n==1:cama(14.4,-8.4,'#5f8f82','#f2efe6');repisa(17.4,-1,4,13,5,wd(*OAK)) if 0 else mesa_noche(8.2,-2)
         if n==2:sofa(14.8,-5,'#7f8f9f');box((14.8,-.1,13),(6,.2,3.6),mat('#3a3d45',.4),.05);[box((12.9+i*1.9,-.22,13),(1.6,.1,3),mat(c,.7),0) for i,c in enumerate(('#d98a5a','#f0e2c8','#4f7f8f'))]
@@ -82,16 +77,29 @@ def base(n,web=0):
             k=wd(*NOG,axis='Z');box((5,-.6,12),(6.2,1.4,16),k,.05)
             for i in range(4):z=6.2+i*3.1;box((5,-.95,z+1.4),(5.6,1.0,2.7),mat('#ffdfae',.7,e=.8),.02);[cyl((3.1+j*1.9,-1.6,z+.1),(3.1+j*1.9,-1.6,z+1.4),.24,mat(['#e2b04a','#c9cdd4','#7fe0f4'][(i+j)%3],.2,1),.04,r2=.55) for j in range(3)]
     return T
+def pat(n):
+    """dibujos de pared, iguales a los del escritorio (scene.py)"""
+    w=mat('#d9d9d9',.92,bump=.12,bs=24);d=mat('#bdbdbd',.92,bump=.12,bs=24)
+    if n not in(2,3):box((0,.1,12),(60,.2,24),w,0)
+    if n==0:[box((i*1.9,.02,12),(.95,.1,24),d,0) for i in range(-16,17)]
+    if n==2:
+        box((0,.12,12),(60,.1,24),mat('#a9a9a9',.95,bump=.6,bs=30),0);random.seed(4);T=[mat(c,.9,bump=.5,bs=16) for c in('#d9d9d9','#cdcdcd','#c3c3c3','#d2d2d2')]
+        for j in range(42):
+            for i in range(-16,17):box((i*1.32+(j%2)*.66,.05+random.uniform(-.015,.015),.02+j*.56),(1.24,.12,.48),random.choice(T),.035,seg=1)
+    if n==3:
+        for j in range(32):[box((i*6.1+(j*2.3)%6,.05,.2+j*.72),(6.07,.1,.69),wood('#8f8f8f','#bdbdbd','#dcdcdc',scale=.9+((i*3+j*5)%5)*.13,rough=.6,coat=.05),.025,seg=1) for i in range(-5,5)]
+    if n==4:[cyl((i*1.35+(j%2)*.675,-.0,.3+j*1.0),(i*1.35+(j%2)*.675,-.02,.3+j*1.0),.2,d,bev=0) for j in range(23) for i in range(-16,17)]
 def flat(v):
     M=bpy.data.materials.new('f');M.use_nodes=True;t=M.node_tree;t.nodes.clear();o=t.nodes.new('ShaderNodeOutputMaterial');e=t.nodes.new('ShaderNodeEmission');e.inputs[0].default_value=(v,v,v,1);t.links.new(e.outputs[0],o.inputs[0]);return M
-DZ=7.35
-R_={'desk':(-2.4,-3.4,0,0,1),'case':(-7.2,-3.2,DZ,14,1),'mon':(-2.2,-2.6,DZ,0,1),'kb':(-2.4,-5.0,DZ,0,1),'mic':(2.2,-3.6,DZ,-14,1),'light':(3.6,-1.6,DZ,-24,.9),'plant':(-15.4,-3.4,0,0,1.5),'pet':(7.4,-11.2,0,-24,1.15),'wall':(1.2,-.12,12.2,0,.95),'neon':(-4.2,-.15,14.2,0,.9),'rug':(-.6,-9.8,0,0,1.9),'chair':(2.6,-10.2,0,148,1)}
+DZ=7.35;MS=[.95,1,1,.86,.86] # escala de cada monitor, como en el escritorio
+R_={'desk':(-2.4,-3.4,0,0,1),'case':(-7.2,-3.2,DZ,14,1),'mon':(-2.2,-2.6,DZ,0,1),'kb':(-2.4,-5.0,DZ,0,1),'mic':(2.2,-3.6,DZ,-14,1),'light':(3.6,-1.6,DZ,-24,.9),'plant':(-15.4,-3.4,0,0,1.5),'pet':(-10.6,-9.4,0,-24,1.05),'wall':(1.2,-.12,12.2,0,.95),'neon':(-4.2,-.15,14.2,0,.9),'rug':(-.6,-9.8,0,0,1.9),'chair':(7.0,-9.6,0,-150,1),'mouse':(-.1,-5.2,DZ,-6,1.15),'head':(3.5,-5.1,DZ,-14,.85),'deck':(-4.9,-5.5,DZ,10,.8),'cam':(-2.2,-2.5,DZ+4.15,0,.8)}
 W_P={'wall':(-4.35,-.12,11.0,0,.66),'neon':(-4.3,-.3,15.2,0,.62),'plant':(4.6,-3.2,8.2,0,.8),'pet':(-4.1,-3,8.3,16,.8)}
-def pieza(k,n):
+def pieza(k,n,v=0):
     if k=='mon':return m1.monitor(n)
     if k=='case':m1.FANS.clear();return m1.case(n,0,True)
-    if k=='kb':return m1.kbd(n)
-    if k=='mic':return m1.mic(n)
+    if k=='kb':return m1.kbd(n,v)
+    if k=='mic':return m1.mic(n,v)
+    if k in('mouse','head','deck','cam'):return {'mouse':m1.mouse,'head':m1.phones,'deck':m1.deck,'cam':m1.camera}[k](n,v)
     if k=='light':return m1.light(n)
     return getattr(m2,k)(n,0)
 def camr():
@@ -100,10 +108,10 @@ def camw():c=cam(Vector((0,-26,12.4)),Vector((0,0,12.4)),36*26/12.5);return c
 def luz(web):
     world(.5)
     if web:area((-9,-20,20),(0,0,12),8,2600,'#fff3e2');area((10,-16,14),(0,0,12),6,900,'#dfe8ff')
-    else:area((-14,-26,26),(0,-4,5),12,6200,'#fff3e2');area((18,-22,16),(0,-4,6),9,2000,'#dfe8ff');area((-11.6,-1.5,13),(-4,-12,0),6,900,'#e8f2ff')
+    else:area((-14,-26,26),(0,-4,5),12,6200,'#fff3e2');area((18,-22,16),(0,-4,6),9,2000,'#dfe8ff')
 if __name__=='__main__':
     for it in sys.argv[2:]:
-        v,k,n=it.split('.');n=int(n);nm=f'{OUT}/{v}-{k}{n}'
+        v,k,n,*b=it.split('.');n=int(n);b=int(b[0]) if b else 0;nm=f'{OUT}/{v}-{k}{n}'+('b' if b else '')
         try:
             reset();random.seed(n*7+3);w,h=(1080,600) if v=='r' else (460,460)
             if k=='base':
@@ -113,12 +121,16 @@ if __name__=='__main__':
                     if o.type in('MESH','CURVE','FONT'):
                         for sl in o.material_slots:sl.material=on if o in T else off
                 shoot(nm+'_m.png');print('OK',it,flush=True);continue
-            q=(R_ if v=='r' else W_P)[k];dz=0
-            with at(q[:3],(0,0,q[3]),q[4]) as g:pieza(k,n)
+            if k=='pat':
+                pat(n);luz(v=='w');(camr if v=='r' else camw)();setup(round(w*K),round(h*K),SPP,alpha=False,exp=.1);shoot(nm+'.png');print('OK',it,flush=True);continue
+            q=(R_ if v=='r' else W_P)[k]
+            if k=='mon':q=(*q[:4],MS[n])
+            with at(q[:3],(0,0,q[3]),q[4]) as g:pieza(k,n,b)
+            if k in('head','mouse','deck','pet'):g.location.z+=q[2]-min(p.z for p in bounds());bpy.context.view_layer.update()
             if v=='w' and k=='plant':cyl((4.6,-3.2,5),(4.6,-3.2,8.2),1.9,wd(*OAK,axis='Z'),.05)
             if v=='w' and k=='pet':box((-4.4,-3,8.15),(5,3,.3),wd(*OAK),.04)
             P=bounds();pl=[box((0,-10,-.05),(60,40,.1),mat('#a8a29a',.7),bev=0),box((0,.05,12),(60,.1,24),mat('#c4c4c4',.9),bev=0)]
-            if k in('case','mon','kb','mic','light'):pl.append(box((-2.4,-3.4,DZ-.05),(14,6,.1),mat('#a98a66',.6),bev=0))
+            if k in('case','mon','kb','mic','light','mouse','head','deck'):pl.append(box((-2.4,-3.4,DZ-.05),(14,6,.1),mat('#a98a66',.6),bev=0))
             for o in pl:o.is_shadow_catcher=True
             luz(v=='w');c=(camr if v=='r' else camw)();S_=setup(round(w*K),round(h*K),SPP,exp=.1)
             # solo se calcula la zona de la pieza y su sombra

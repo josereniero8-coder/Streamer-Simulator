@@ -18,7 +18,7 @@ html,body{background:#d32632}#bt,#bb{position:fixed;left:0;right:0;pointer-event
 .ios{--T:calc(env(safe-area-inset-top) + 38px)}.ios .tb{padding-top:var(--T)!important;padding-bottom:9px}.ios #lt{padding-top:calc(var(--T) - 4px)!important}.ios #modal{padding-top:var(--T);padding-bottom:max(18px,env(safe-area-inset-bottom))}.ios #modal .box{max-height:100%}.ios #alert{top:calc(var(--T) + 48px)}.ios #toasts{top:calc(var(--T) + 72px)}
 html:has(#live.on,#mini.full,#party.on),html:has(#live.on,#mini.full,#party.on) body,html:has(#live.on,#mini.full,#party.on) :is(#bt,#bb){background:#173a6b}.ios #mini.full,.ios #party{padding-top:var(--T)}#modal{bottom:auto;height:var(--H,100%)}
 #stats{padding-bottom:max(10px,calc(env(safe-area-inset-bottom) - 8px))}.acts4{padding-bottom:max(12px,calc(env(safe-area-inset-bottom) - 6px))}</style>
-<script>window.VER="12";
+<script>window.VER="13";
 // iPhone como app: iOS informa una altura menor que la pantalla y dejaba una franja vacía abajo
 if(navigator.standalone===true||/iPhone/.test(navigator.userAgent)&&matchMedia("(display-mode:standalone)").matches){document.documentElement.classList.add("ios");const alto=()=>{const v=innerWidth<innerHeight,a=Math.max(screen.width,screen.height),b=Math.min(screen.width,screen.height);document.documentElement.style.setProperty("--H",(v?a:b)+"px")};alto();for(const e of["resize","orientationchange","pageshow"])addEventListener(e,alto)}
 </script></head>''')

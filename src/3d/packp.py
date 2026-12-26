@@ -31,8 +31,13 @@ for f in sorted(glob.glob(Rm+'/*.png')):
     n=os.path.basename(f)[:-4]
     if n.endswith('_m'):continue
     im=Image.open(f).convert('RGBA');U=360 if n[0]=='r' else 100;k=im.width/U
+    if 'pat' in n: # dibujo de pared: solo lo que oscurece respecto de la pared lisa
+        if n[-1]=='1':continue
+        g=lambda q:np.array(Image.open(q).convert('L')).astype(float);a=(1-np.clip(g(f)/np.maximum(g(f[:-5]+'1.png'),1),0,1))*255;z=np.zeros_like(a);q=Image.fromarray(np.dstack([z,z,z,a]).astype('uint8'),'RGBA')
+        if U==360:q=q.resize((720,400),Image.LANCZOS)
+        save(q,n,50,60);continue
     if 'base' in n:
-        save(im.convert('RGB'),n,80);m=np.array(Image.open(f[:-4]+'_m.png').convert('L').resize(im.size)).astype(float);a=np.array(im);a[...,3]=m.clip(0,255);save(Image.fromarray(a),n+'t',72,60);continue
+        save(im.convert('RGB'),n,80);m=np.array(Image.open(f[:-4]+'_m.png').convert('L').resize(im.size)).astype(float);a=np.array(im);a[...,3]=m.clip(0,255);a[...,:3]=np.minimum(a[...,:3]*(1.22 if U==360 else 1.06),255).astype('uint8');save(Image.fromarray(a),n+'t',72,60);continue
     a=np.array(im).astype(float);h,w=a.shape[:2];y,x=np.mgrid[0:h,0:w];sh=a[...,3]<250;a[...,3]=np.where(sh,np.clip(a[...,3]-9,0,255)*1.03,a[...,3]);im=Image.fromarray(a.clip(0,255).astype('uint8'));b=bb(im,5)
     if not b:continue
     # las sombras se apagan antes del borde de la zona renderizada
