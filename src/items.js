@@ -36,7 +36,7 @@ def(`<radialGradient id="tarde2" gradientUnits="userSpaceOnUse" cx="150" cy="60"
 const cut=(f,W,H,[x,y,w,h,sx,sy,sw,sh])=>`<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${sx} ${sy} ${sw} ${sh}" preserveAspectRatio="none"><image href="img/${f}.webp" width="${W}" height="${H}" preserveAspectRatio="none"/></svg>`,
  LN=SPR.line,win=(h,ph)=>cut('views',960,690,[70,4,82,47,ph*240,h*138,240,138]);
 // la pieza recortada a su silueta, para apoyarla en un estante
-const stand=(k,n,v=0)=>{const q=cell(k,n,v),[a,b,c,d]=ICN[k][2][q];const w=c-a+4,h=d-b+3;return`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><svg width="${w}" height="${h}" viewBox="${q*T+a-2} ${b-2} ${w} ${h}"><image href="img/i-${k}.webp" width="${cells(k)*T}" height="${T}"/></svg></svg>`};
+const stand=(k,n,v=0)=>{const q=cell(k,n,v),[a,b,c,d]=ICN[k][2][q];const x=Math.max(1,a-20),w=Math.min(T-1,c+20)-x,h=Math.min(T,d+5)-b+2;return`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><svg width="${w}" height="${h}" viewBox="${q*T+x} ${b-2} ${w} ${h}"><image href="img/i-${k}.webp" width="${cells(k)*T}" height="${T}"/></svg></svg>`};
 // tu escritorio con lo que tienes puesto: todas las piezas comparten cámara y luz
 function setup3(T,V={},nw=[],O={}){const D0=O.dec||{},ph=O.ph||0,pl=O.pl||0,lc=LEDC[D0.led|0],pt=D0.pat|0,wide=(y,h,f,e='')=>`<rect x="-400" y="${y}" width="1160" height="${h}" fill="${f}" ${e}/>`,
  // g: 'd' la pieza de día, 'g' solo su propia luz (de noche va encima de la penumbra)
