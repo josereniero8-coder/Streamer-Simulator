@@ -1,4 +1,4 @@
-# Streamer Simulator
+# Simulador de Streamer
 Juego 2D para móvil: empiezas con una PC vieja, transmites, mejoras tu equipo y haces crecer tu canal.
 
 La página lista está en la raíz (`index.html`, `sw.js`, `manifest.webmanifest`, iconos y fuente). El código está en `src/`:
