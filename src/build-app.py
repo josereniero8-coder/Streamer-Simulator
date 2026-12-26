@@ -14,11 +14,13 @@ r('</head>','''<style>.tb{padding-top:max(7px,calc(env(safe-area-inset-top) + 8p
 html,body,#app{height:var(--H,100%)}
 /* iOS difumina los bordes con el color del fondo y de las franjas fijas: deben coincidir con el juego */
 html,body{background:#d32632}#bt,#bb{position:fixed;left:0;right:0;pointer-events:none;z-index:1}#bt{top:0;height:env(safe-area-inset-top);background:#d32632}#bb{top:calc(var(--H,100%) - env(safe-area-inset-bottom)*.2);height:calc(env(safe-area-inset-bottom)*.2);background:#fff}
+/* en iPhone como app, el difuminado del sistema baja unos 38 px más que la zona segura: ningún texto ahí */
+.ios{--T:calc(env(safe-area-inset-top) + 38px)}.ios .tb{padding-top:var(--T)!important;padding-bottom:9px}.ios #lt{padding-top:calc(var(--T) - 4px)!important}.ios #modal{padding-top:var(--T);padding-bottom:max(18px,env(safe-area-inset-bottom))}.ios #modal .box{max-height:100%}.ios #alert{top:calc(var(--T) + 48px)}.ios #toasts{top:calc(var(--T) + 72px)}
 html:has(#live.on),html:has(#live.on) body,html:has(#live.on) :is(#bt,#bb){background:#173a6b}#modal{bottom:auto;height:var(--H,100%)}
 #stats{padding-bottom:max(10px,calc(env(safe-area-inset-bottom) - 8px))}.acts4{padding-bottom:max(12px,calc(env(safe-area-inset-bottom) - 6px))}</style>
-<script>window.VER="4";
+<script>window.VER="5";
 // iPhone como app: iOS informa una altura menor que la pantalla y dejaba una franja vacía abajo
-if(navigator.standalone===true||/iPhone/.test(navigator.userAgent)&&matchMedia("(display-mode:standalone)").matches){const alto=()=>{const v=innerWidth<innerHeight,a=Math.max(screen.width,screen.height),b=Math.min(screen.width,screen.height);document.documentElement.style.setProperty("--H",(v?a:b)+"px")};alto();for(const e of["resize","orientationchange","pageshow"])addEventListener(e,alto)}
+if(navigator.standalone===true||/iPhone/.test(navigator.userAgent)&&matchMedia("(display-mode:standalone)").matches){document.documentElement.classList.add("ios");const alto=()=>{const v=innerWidth<innerHeight,a=Math.max(screen.width,screen.height),b=Math.min(screen.width,screen.height);document.documentElement.style.setProperty("--H",(v?a:b)+"px")};alto();for(const e of["resize","orientationchange","pageshow"])addEventListener(e,alto)}
 </script></head>''')
 r('</body></html>','<div id="bt"></div><div id="bb"></div><script>new MutationObserver(()=>document.querySelector("meta[name=theme-color]").content=document.querySelector("#live").classList.contains("on")?"#173a6b":"#d32632").observe(document.querySelector("#live"),{attributes:true,attributeFilter:["class"]});if("serviceWorker"in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("sw.js").catch(()=>{});navigator.storage?.persist?.()</script></body></html>')
 open(O+'/index.html','w').write(s)
