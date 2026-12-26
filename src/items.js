@@ -1,5 +1,5 @@
 // ===== PIEZAS RENDERIZADAS EN 3D (img/) E ICONOS DIBUJADOS =====
-const {mix,art,stand,setup3,SCR,ARTS,icon,ICONS,WALLC,LEDC}=(()=>{
+const {mix,art,ARTS,icon,ICONS,WALLC,LEDC}=(()=>{
 function mix(a,b,t){const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),x=p(a),y=p(b);return'#'+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('')}
 // degradados y materiales compartidos
 const GDS=new Set(),def=h=>$('#gdefs').insertAdjacentHTML('beforeend',h),ST=(...a)=>a.map(([o,q,p=1])=>`<stop offset="${o}" stop-color="${q}" stop-opacity="${p}"/>`).join(''),
@@ -31,22 +31,6 @@ const poster=(x,y,w,h,f,a)=>Bx(x,y,w,h,D,2)+r(x+3,y+3,w-6,h-6,f,1)+a;
 const T=264,cell=(k,n,v)=>{const[t,a]=ICN[k];return v&&a?t+n-a:n},cells=k=>ICN[k][0]+({cpu:3,gpu:4,kb:3,mouse:3,head:3,mic:3,cam:3}[k]||0);
 const art=(k,n,cl='',v=0)=>`<svg class="art q${Math.min(4,ICN[k][0]<4&&n?n+1:n)} ${cl}" viewBox="${cell(k,n,v)*T} 0 ${T} ${T}" aria-hidden="true"><image href="img/i-${k}.webp" width="${cells(k)*T}" height="${T}"/></svg>`;
 const WALLC=['','#ffe3b8','#cfeee4','#cfe2ff','#ffd0dc','#d8ccff','#3d4766','#e39a80','#f1f2f5','#2f6f63'],LEDC=[0,'#ff5fa2','#2fd3e8','#8b5cf6','#46d977','#ffb02e','#ff4d4d'];
-def(`<radialGradient id="tarde2" gradientUnits="userSpaceOnUse" cx="150" cy="60" r="330">${ST([0,'#ff9a4a',.06],[1,'#c8482a',.34])}</radialGradient><radialGradient id="tarde3" gradientUnits="userSpaceOnUse" cx="180" cy="95" r="260">${ST([0,'#0a1240',.42],[.45,'#0a1240',.58],[1,'#050822',.8])}</radialGradient><linearGradient id="canto" x1="0" y1="0" x2="0" y2="1">${ST([0,'#000',.32],[1,'#000',0])}</linearGradient><radialGradient id="lamp">${ST([0,'#ffe9c4',.5],[1,'#ffe9c4',0])}</radialGradient><linearGradient id="ledg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="130">${ST([0,'#fff',.85],[.12,'#fff',.42],[.42,'#fff',.04],[.62,'#fff',.1],[1,'#fff',.7])}</linearGradient><mask id="ledm" maskUnits="userSpaceOnUse" x="-400" y="0" width="1160" height="130"><rect x="-400" width="1160" height="130" fill="url(#ledg)"/></mask><linearGradient id="ledh" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="130">${ST([0,'#fff',.8],[.2,'#fff',.3],[.7,'#fff',0])}</linearGradient><mask id="ledn" maskUnits="userSpaceOnUse" x="-400" y="0" width="1160" height="130"><rect x="-400" width="1160" height="130" fill="url(#ledh)"/></mask>`);
-// recorte de una hoja de la escena
-const cut=(f,W,H,[x,y,w,h,sx,sy,sw,sh])=>`<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${sx} ${sy} ${sw} ${sh}" preserveAspectRatio="none"><image href="img/${f}.webp" width="${W}" height="${H}" preserveAspectRatio="none"/></svg>`,
- LN=SPR.line,win=(h,ph)=>cut('views',960,690,[70,4,82,47,ph*240,h*138,240,138]);
-// la pieza recortada a su silueta, para apoyarla en un estante
-const stand=(k,n,v=0)=>{const q=cell(k,n,v),[a,b,c,d]=ICN[k][2][q];const x=Math.max(1,a-20),w=Math.min(T-1,c+20)-x,h=Math.min(T,d+5)-b+2;return`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><svg width="${w}" height="${h}" viewBox="${q*T+x} ${b-2} ${w} ${h}"><image href="img/i-${k}.webp" width="${cells(k)*T}" height="${T}"/></svg></svg>`};
-// tu escritorio con lo que tienes puesto: todas las piezas comparten cámara y luz
-function setup3(T,V={},nw=[],O={}){const D0=O.dec||{},ph=O.ph||0,pl=O.pl||0,lc=LEDC[D0.led|0],pt=D0.pat|0,wide=(y,h,f,e='')=>`<rect x="-400" y="${y}" width="1160" height="${h}" fill="${f}" ${e}/>`,
- // g: 'd' la pieza de día, 'g' solo su propia luz (de noche va encima de la penumbra)
- a=(k,g='d',n=T[k],v=V[k])=>{const s=SPR[k],q=s[n+(v&&s[n+'b']?'b':'')];if(!q||!q[g])return'';let m='';if(k==='cam'){const t=SPR.mon[T.mon].top;m=`transform="translate(${(t[0]-q.foot[0]).toFixed(1)} ${(t[1]-q.foot[1]).toFixed(1)})"`}else if(k==='head'||k==='pet')m=`transform="translate(${k==='pet'?-5:-3} 0)"`;
-  return`<g ${m}><g class="an-${k}${nw.includes(k)?' drop':''}" ${k==='pet'?`data-b="${q[g].slice(0,4)}"`:''}>${cut('s-'+k,...s.s,q[g])}${g==='d'&&q.fans?q.fans.map(f=>`<g transform="matrix(${f})"><g class="bl" data-n="${n-1}"><image href="img/blade${n-1}.webp" x="-1" y="-1" width="2" height="2"/></g></g>`).join(''):''}</g></g>`},
- all=g=>(T.wall?a('wall',g):'')+(T.neon?a('neon',g):'')+(T.light?a('light',g):'')+(T.plant?a('plant',g):'')+a('case',g)+a('mon',g)+a('cam',g)+a('mic',g)+a('kb',g)+a('mouse',g)+(T.deck?a('deck',g):'')+a('head',g)+(T.pet?a('pet',g):''),
- w=D0.wall?WALLC[D0.wall]:['#ffe3b8','#cfeee4','#cfe2ff','#eab09b','#d8ccff'][T.home],led=lc?`fill="${lc}"`:'class="rgb"';
- return`<svg id="setup" viewBox="0 0 360 200" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Tu setup">${wide(0,200,w)}<image href="img/w${pt}.webp" x="-60" width="480" height="${LN}" preserveAspectRatio="none"/>${win(T.home,ph)}${a('win','d',0,0)}${N(pl,i=>`<g transform="translate(${i*20} 0)">${a('plq','d',i,0)}</g>`)}${T.led?`<g mask="url(#ledm)"><rect ${led} x="-400" width="1160" height="130" opacity="${[.62,.62,.8,1][ph]}"/></g>`:''}${wide(LN,200-LN,['#8f8d86','#a87a48','#2b2e35','#5a3520'][T.desk])}${cut('s-desk',1440,Math.round(600-LN*3)*4,[-60,LN,480,200-LN,0,T.desk*Math.round(600-LN*3),1440,Math.round(600-LN*3)])}${wide(200,70,['#75736c','#8a6138','#1d2025','#46280f'][T.desk])}${wide(200,3,'#ffffff2e')}${wide(203,9,'url(#canto)')}${all('d')}${ph>1?wide(0,270,`url(#tarde${ph})`,'style="pointer-events:none"'):''}${ph>2&&T.light?`<circle cx="318" cy="80" r="110" fill="url(#lamp)"/>`:''}${ph>2&&T.led?`<g mask="url(#ledn)"><rect ${led} x="-400" width="1160" height="130" opacity=".6"/></g>`:''}${ph>1?`<g opacity="${ph>2?1:.45}">${all('g')}</g>`:''}${T.led?`<rect ${led} x="-400" width="1160" height="1.600"/><rect x="-400" y=".3" width="1160" height=".8" fill="#ffffffaa"/>`:''}${O.sea?gsvg(SEAC[O.sea-1]):''}</svg>`}
-// la misma guirnalda de temporada que en la vista del cuarto
-const gsvg=cs=>{const n=28,P=[...Array(n)].map((_,i)=>{const u=i/(n-1);return[u*360,9+Math.sin(u*Math.PI*3)**2*10.5]});return`<g style="pointer-events:none"><path d="M${P.map(([x,y])=>x.toFixed(1)+' '+(y-1.3).toFixed(1)).join('L')}" fill="none" stroke="#20304acc" stroke-width=".8"/>${P.map(([x,y],i)=>`<g class="gl${i%3}" fill="${cs[i%cs.length]}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.6" opacity=".35"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.8"/></g>`).join('')}</g>`};
 const HT='M60 104C10 68 8 26 36 22Q52 20 60 38Q68 20 84 22C112 26 110 68 60 104z',face=(f,a)=>C(60,60,46,f)+a,cov=(f,a)=>Bx(4,4,112,112,f,20)+a,man=(x,y,s,f,h)=>G(x,y,s,0,P('M-30 50Q-30 14 0 14T30 50z',f),C(0,-8,21,'#f3c7a0'),P('M-22 -8Q-24 -34 0 -32T22 -8Q10 -20 -22 -8z',h));
 const I={
 mail:()=>Bx(8,26,104,70,GO,6)+p('M10 30L60 68L110 30V34L60 74L10 34z','#7a5208')+C(60,66,14,RE)+P('M60 57L62.500 63L69 63.500L64 68L65.500 74.500L60 71L54.500 74.500L56 68L51 63.500L57.500 63z',YE),
@@ -77,6 +61,7 @@ cap:()=>P('M30 56V84Q60 102 90 84V56z',D2)+P('M4 46L60 20L116 46L60 72z','#39425
 door:()=>Bx(26,8,68,104,WO,4)+Bx(36,18,48,36,'#d99a5e',3)+Bx(36,64,48,36,'#d99a5e',3)+C(84,60,5,YE),
 lock:()=>l('M38 56V38Q38 14 60 14T82 38V56',S,11)+Bx(22,52,76,58,YE,10)+c(60,76,8,D)+P('M56 78H64L68 96H52z',D),
 ok:()=>C(60,60,50,GR)+l('M36 62L54 80L86 42','#fff',12),
+play:()=>C(60,60,50,GR)+P('M46 34L88 60L46 86z',W),
 add:()=>C(60,60,50,BL)+l('M60 36V84M36 60H84','#fff',12),
 smile:()=>face(YE,l('M28 50l18 6l-18 8M92 50l-18 6l18 8',D,5)+P('M36 72H84Q80 98 60 98T36 72z','#8c2433')+P('M12 60Q4 76 14 80T24 66zM108 60Q116 76 106 80T96 66z',CY)),
 ad:()=>P('M14 46H40L88 18V96L40 70H14Q6 70 6 58T14 46z',OR)+P('M24 70H42L50 104H32z',D2)+Bx(86,14,10,86,W,4)+l('M106 40l10 -8M108 58h10M106 76l10 8',YE,6),
@@ -92,6 +77,4 @@ atico:()=>cov('#2b1a52',C(88,30,14,'#ffe9a8')+P('M30 100V58Q30 24 60 24T90 58V10
 ceniza:()=>cov('#5a1622',P('M60 14Q92 44 88 72Q86 104 60 106Q32 104 32 72Q32 56 44 44Q46 56 54 54Q48 34 60 14z',OR)+p('M60 50Q78 68 74 84Q70 100 60 100T46 84Q46 70 60 50z',YE)+P('M55 40H65V84H55z',S)+P('M42 82H78V90H42z',GO)+Bx(56,88,8,18,WO,2)),
 neo:()=>cov('#ff4d8f',C(60,52,28,YE)+p('M30 54H90V58H30zM32 64H88V69H32z','#ff4d8f')+P('M12 96V54H30V40H46V96zM74 96V34H92V56H108V96z','#1b1440')+N(4,i=>r(17+i%2*18,60+(i>>1)*12,7,5,CY)+r(79+i%2*17,62+(i>>1)*12,7,5,YE))+p('M4 88H116V96Q116 116 96 116H24Q4 116 4 96z','#2b1a6b')+l('M60 90V116M40 116L54 90M80 116L66 90',CY,3))};
 const icon=(k,cl='')=>{const s=(I[k]||I.star)();return`<svg class="ico ${cl}" viewBox="-6 -6 132 132" aria-hidden="true"><g class="ol">${s}</g>${s}</svg>`};
-// pantalla de cada monitor dentro de la escena: caja y contorno real (los curvos no son rectángulos)
-const SCR=SPR.mon&&[0,1,2,3,4].map(n=>{const p=SPR.mon[n].scr,X=p.map(q=>q[0]),Y=p.map(q=>q[1]),x=Math.min(...X),y=Math.min(...Y),w=Math.max(...X)-x,h=Math.max(...Y)-y;return{x,y,w,h,clip:'polygon('+p.map(q=>((q[0]-x)/w*100).toFixed(1)+'% '+((q[1]-y)/h*100).toFixed(1)+'%').join()+')'}});
-return{mix,art,stand,setup3,SCR,ARTS:ICN,icon,ICONS:I,WALLC,LEDC}})();
+return{mix,art,ARTS:ICN,icon,ICONS:I,WALLC,LEDC}})();

@@ -1,11 +1,7 @@
 // ===== TU CUARTO =====
-// Dos vistas hechas con las mismas piezas 3D: 'r' la habitación entera (360x200) y 'w' lo que ve tu cámara (100x100).
 const R3=n=>pic1(n),RW=['#ffe3b8','#cfeee4','#cfe2ff','#eab09b','#d8ccff'],SEAC=[['#ffd166','#ff7a59','#2fd3e8'],['#ff8a1f','#8b5cf6','#46d977'],['#ff3d4d','#2fbf6b','#ffd84a'],['#ff5fa2','#2fd3e8','#c8f04a']];
-const layers=(v,T)=>v==='w'?[['wall',T.wall],['neon',T.neon],['plant',T.plant],['pet',T.pet]].filter(q=>q[1]).map(q=>q.join('')):[['wall',T.wall],['neon',T.neon],['plant',T.plant],['rug',T.rug],['desk',T.desk,1],['light',T.light],['case',T.case,1],['mon',T.mon,1]].filter(q=>q[1]||q[2]).map(q=>q[0]+q[1]);
-// lo que va delante de las pantallas, con el modelo que elegiste (los de marca alternativa terminan en b)
-const front=(T,V)=>[['cam',1],['mic',1],['kb',1],['mouse',1],['deck',T.deck],['head',1],['pet',T.pet],['chair',1]].filter(q=>q[1]).map(([k])=>k+T[k]+(V[k]&&RM['r-'+k+T[k]+'b']?'b':''));
-// mismo orden que en el escritorio: pósters, ventana, placas y letrero
-const SHF={wall:[-118,0],neon:[101,0]},WNS=.62,wnr=(x,y,w,h)=>[138+(x-111)*WNS,38+(y-27)*WNS,w*WNS,h*WNS],plqs=()=>[1e3,1e4,1e5,1e6].filter(n=>S.fol>=n).length,rkey=()=>JSON.stringify([S.T,S.V,S.dec,phase(),plqs()]);
+const layers=(v,T)=>[['wall',T.wall],['neon',T.neon],['plant',T.plant],['pet',T.pet]].filter(q=>q[1]).map(q=>q.join(''));
+const plqs=()=>[1e3,1e4,1e5,1e6].filter(n=>S.fol>=n).length;
 // dibuja la pared del color elegido y las piezas; devuelve null mientras cargan
 function back(v,home,col,pat=1){const b=R3(`${v}-base${home}`),t=`${v}-base${home}t`,P=pat!==1&&R3(`${v}-pat${pat}`);if(!rdy(b)||!rdy(R3(t))||P&&!rdy(P))return null;const c=cvs(b.naturalWidth,b.naturalHeight),x=c.getContext('2d');x.drawImage(b,0,0);const i=R3(t),d=cvs(c.width,c.height),y=d.getContext('2d');y.drawImage(i,0,0);y.globalCompositeOperation='multiply';y.fillStyle=mix(col,'#ffffff',.12);y.fillRect(0,0,c.width,c.height);if(P){y.globalCompositeOperation='source-over';y.drawImage(P,0,0,c.width,c.height)}y.globalCompositeOperation='destination-in';y.drawImage(i,0,0);x.drawImage(d,0,0);d.width=0;return c}
 const put3=(x,n,U,W,dx=0,dy=0)=>{const q=RM[n];if(!q)return true;const i=R3(n);if(!rdy(i))return false;const k=W/U;x.drawImage(i,(q[0]+dx)*k,(q[1]+dy)*k,q[2]*k,q[3]*k);return true};
