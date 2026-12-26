@@ -80,7 +80,13 @@ input[type=text]{width:100%;height:48px;border-radius:7px;border:2px solid #8792
 .pos{width:24px;text-align:center;font-size:17px;flex:none}.li .bar{margin-top:5px;height:9px}#gc{position:absolute;right:10px;bottom:-24px;width:98px;height:98px;border:4px solid #fff;border-radius:8px;background:#2bb5a8;box-shadow:0 0 0 1px var(--line);overflow:hidden}#gc canvas{width:100%;height:100%;display:block}#gc b{position:absolute;inset:auto 0 0 0;background:#000b;color:#fff;font-size:13px;text-align:center}
 @media(max-height:700px){#scene{height:132px}#mid:has(#sheet.open)+footer #stats{display:none}#stats{gap:2px;padding-top:5px}.need .bar{height:12px}#cam{max-width:300px;margin:auto}#hy{padding:32px 14px 0}}
 @media(prefers-reduced-motion:reduce){*,.eyes{animation:none!important;transition:none!important}.float{display:none}}
-</style><style>.tb{padding-top:max(7px,env(safe-area-inset-top))!important}#lt{padding-top:max(6px,env(safe-area-inset-top))!important}</style></head><body>
+</style><style>.tb{padding-top:max(7px,env(safe-area-inset-top))!important}#lt{padding-top:max(6px,env(safe-area-inset-top))!important}
+html,body,#app{height:var(--H,100%)}html,body{background:#fff}#modal{bottom:auto;height:var(--H,100%)}
+#stats{padding-bottom:max(10px,calc(env(safe-area-inset-bottom) - 8px))}.acts4{padding-bottom:max(12px,calc(env(safe-area-inset-bottom) - 6px))}</style>
+<script>
+// iPhone como app: iOS informa una altura menor que la pantalla y dejaba una franja vacía abajo
+if(navigator.standalone===true){const alto=()=>{const v=innerWidth<innerHeight,a=Math.max(screen.width,screen.height),b=Math.min(screen.width,screen.height);document.documentElement.style.setProperty("--H",(v?a:b)+"px")};alto();for(const e of["resize","orientationchange","pageshow"])addEventListener(e,alto)}
+</script></head><body>
 <main id="app"><header id="top"></header>
 <div id="mid"><div id="goal"></div><button id="scene" data-a="grp:mipc" aria-label="Tu setup. Toca para mejorarlo"></button><section id="log" aria-label="Diario"></section><section id="sheet"><header><h2 id="st"></h2><button class="x" data-a="close" aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button></header><div id="body"></div></section></div>
 <footer><div id="time"></div><nav id="nav"></nav><div id="stats"></div></footer>

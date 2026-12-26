@@ -10,7 +10,13 @@ r('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:w
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Streamer"><meta name="theme-color" content="#d32632">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <style>@font-face{font-family:Rubik;font-weight:300 900;font-display:swap;src:url(rubik.woff2) format("woff2")}</style>''')
-r('</head>','<style>.tb{padding-top:max(7px,env(safe-area-inset-top))!important}#lt{padding-top:max(6px,env(safe-area-inset-top))!important}</style></head>')
+r('</head>','''<style>.tb{padding-top:max(7px,env(safe-area-inset-top))!important}#lt{padding-top:max(6px,env(safe-area-inset-top))!important}
+html,body,#app{height:var(--H,100%)}html,body{background:#fff}#modal{bottom:auto;height:var(--H,100%)}
+#stats{padding-bottom:max(10px,calc(env(safe-area-inset-bottom) - 8px))}.acts4{padding-bottom:max(12px,calc(env(safe-area-inset-bottom) - 6px))}</style>
+<script>
+// iPhone como app: iOS informa una altura menor que la pantalla y dejaba una franja vacía abajo
+if(navigator.standalone===true){const alto=()=>{const v=innerWidth<innerHeight,a=Math.max(screen.width,screen.height),b=Math.min(screen.width,screen.height);document.documentElement.style.setProperty("--H",(v?a:b)+"px")};alto();for(const e of["resize","orientationchange","pageshow"])addEventListener(e,alto)}
+</script></head>''')
 r('</body></html>','<script>if("serviceWorker"in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("sw.js").catch(()=>{});navigator.storage?.persist?.()</script></body></html>')
 open(O+'/index.html','w').write(s)
 open(O+'/manifest.webmanifest','w').write('{"name":"Vida de streamer","short_name":"Streamer","lang":"es","id":"./","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#d32632","theme_color":"#d32632","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}')
