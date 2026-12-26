@@ -298,6 +298,12 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.1,(now-T0)/1
  if(now-pt>Math.max(low?33:0,MG.on?60:0,[41,33,33,16,16][stream().i])-4){pt=now;draw(CALM?2:t)}tick(dt,t)}
 addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden){save();if(ac)ac.suspend().catch(()=>{})}else if(ac)audio()});
 try{const d=JSON.parse(localStorage.getItem(KEY));if(d?.v===1||d?.v===2)load(d)}catch{}
-hud();requestAnimationFrame(frame);if(!S.name)intro();else if(S.st.streams&&today().g!==S.dia.k)hoy();
+hud();requestAnimationFrame(frame);
+// pantalla de carga: el juego aparece cuando sus imágenes están listas
+const TIPS=['Una buena luz mejora tu imagen tanto como una cámara cara.','Responde las preguntas del chat para subir el hype.','Si juegas lo que está de moda, llega más público.','Duerme bien: sin salud no hay directo.','Un micrófono decente vale más que mil efectos.','Haz directos con tus amigos para compartir seguidores.','Recoge tu premio diario tocando el regalo.','Revisa los requisitos antes de instalar un juego.','La silla cómoda te deja transmitir más.','Cada temporada trae sus propios premios.'];
+{const L=$('#carga'),abrir=()=>{if(!S.name)intro();else if(S.st.streams&&today().g!==S.dia.k)hoy()};
+if(!L)abrir();else{const F=[...new Set([...IMGS.map(f=>f.replace('.webp','')).filter(f=>/^(s-|i-|views|w\d|shop|shelf|blade)/.test(f)),...Object.keys(PIC),'carga','logo','r-base'+S.T.home,'r-base'+S.T.home+'t','w-base'+S.T.home,'w-base'+S.T.home+'t',...layers('r',S.T).concat(front(S.T,S.V)).map(n=>'r-'+n)])],t0=performance.now();let ok=0,v=0,fin=0;
+$('#ct').textContent='Consejo: '+pick(TIPS);for(const n of F){const i=pic1(n),f=()=>{ok++;if(n==='carga')L.classList.add('ya')};if(i.complete&&i.naturalWidth)f();else{i.addEventListener('load',f,{once:true});i.addEventListener('error',f,{once:true})}}
+const paso=()=>{if(fin)return;const t=performance.now()-t0,m=t>12e3?1:Math.min(ok/F.length,t/1900);v=m>=1?Math.min(1,v+.05):v+(m-v)*.16;$('#cb i').style.width=v*100+'%';$('#cp').textContent=v>=1?'¡Listo!':Math.floor(v*100)+' %';if(v>=1){fin=1;setTimeout(()=>{L.classList.add('fin');$('meta[name=theme-color]')?.setAttribute('content','#d32632');abrir();setTimeout(()=>L.remove(),460)},220)}else requestAnimationFrame(paso)};paso()}}
 // deja listas las hojas de imágenes para que la tienda no aparezca vacía
 addEventListener('load',()=>setTimeout(()=>{for(const f of IMGS)new Image().src='img/'+f},400));

@@ -7,8 +7,9 @@ def r(a,b):
     assert s.count(a)==1,a; s=s.replace(a,b)
 r('user-scalable=no">','user-scalable=no,viewport-fit=cover">')
 r('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap">','''<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Streamer"><meta name="theme-color" content="#d32632">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Streamer"><meta name="theme-color" content="#16339a">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png?v=14"><link rel="icon" href="icon-192.png?v=14">
+'''+''.join(f'<link rel="apple-touch-startup-image" media="(device-width:{w}px) and (device-height:{h}px) and (-webkit-device-pixel-ratio:{d}) and (orientation:portrait)" href="inicio/{w}x{h}@{d}.png">' for w,h,d in[(402,874,3),(440,956,3),(420,912,3),(393,852,3),(430,932,3),(390,844,3),(428,926,3),(375,812,3),(414,896,3),(414,896,2),(375,667,2)])+'''
 <style>@font-face{font-family:Rubik;font-weight:300 900;font-display:swap;src:url(rubik.woff2) format("woff2")}</style>''')
 r('</head>','''<style>.tb{padding-top:max(7px,calc(env(safe-area-inset-top) + 8px))!important}#lt{padding-top:max(6px,calc(env(safe-area-inset-top) + 8px))!important}
 html,body,#app{height:var(--H,100%)}
@@ -18,13 +19,13 @@ html,body{background:#d32632}#bt,#bb{position:fixed;left:0;right:0;pointer-event
 .ios{--T:calc(env(safe-area-inset-top) + 38px)}.ios .tb{padding-top:var(--T)!important;padding-bottom:9px}.ios #lt{padding-top:calc(var(--T) - 4px)!important}.ios #modal{padding-top:var(--T);padding-bottom:max(18px,env(safe-area-inset-bottom))}.ios #modal .box{max-height:100%}.ios #alert{top:calc(var(--T) + 48px)}.ios #toasts{top:calc(var(--T) + 72px)}
 html:has(#live.on,#mini.full,#party.on),html:has(#live.on,#mini.full,#party.on) body,html:has(#live.on,#mini.full,#party.on) :is(#bt,#bb){background:#173a6b}.ios #mini.full,.ios #party{padding-top:var(--T)}#modal{bottom:auto;height:var(--H,100%)}
 #stats{padding-bottom:max(10px,calc(env(safe-area-inset-bottom) - 8px))}.acts4{padding-bottom:max(12px,calc(env(safe-area-inset-bottom) - 6px))}</style>
-<script>window.VER="13";
+<script>window.VER="14";
 // iPhone como app: iOS informa una altura menor que la pantalla y dejaba una franja vacía abajo
 if(navigator.standalone===true||/iPhone/.test(navigator.userAgent)&&matchMedia("(display-mode:standalone)").matches){document.documentElement.classList.add("ios");const alto=()=>{const v=innerWidth<innerHeight,a=Math.max(screen.width,screen.height),b=Math.min(screen.width,screen.height);document.documentElement.style.setProperty("--H",(v?a:b)+"px")};alto();for(const e of["resize","orientationchange","pageshow"])addEventListener(e,alto)}
 </script></head>''')
 r('</body></html>','<div id="bt"></div><div id="bb"></div><script>new MutationObserver(()=>document.querySelector("meta[name=theme-color]").content=document.querySelector("#live").classList.contains("on")?"#173a6b":"#d32632").observe(document.querySelector("#live"),{attributes:true,attributeFilter:["class"]});if("serviceWorker"in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("sw.js").catch(()=>{});navigator.storage?.persist?.()</script></body></html>')
 open(O+'/index.html','w').write(s)
-open(O+'/manifest.webmanifest','w').write('{"name":"Simulador de Streamer","short_name":"Streamer","lang":"es","id":"./","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#d32632","theme_color":"#d32632","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}')
+open(O+'/manifest.webmanifest','w').write('{"name":"Simulador de Streamer","short_name":"Streamer","lang":"es","id":"./","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#16339a","theme_color":"#d32632","icons":[{"src":"icon-192.png?v=14","sizes":"192x192","type":"image/png"},{"src":"icon-512.png?v=14","sizes":"512x512","type":"image/png"},{"src":"icon-512.png?v=14","sizes":"512x512","type":"image/png","purpose":"maskable"}]}')
 I=sorted(f for f in os.listdir(O+'/img') if f.endswith('.webp'))
 h=hashlib.md5(s.encode())
 for f in I:h.update(open(O+'/img/'+f,'rb').read())

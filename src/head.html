@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Simulador de Streamer</title>
 <meta name="claude:search" content="Juego móvil 2D en español: simulador de streamer por semanas y sin final. Armas tu PC pieza por pieza, compras periféricos con dibujo propio, transmites en vivo respondiendo al chat, haces amigos streamers, colaboras con ellos y subes en el ranking. La imagen del directo mejora con tu equipo y se busca ser afiliado y socio.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap">
+<link rel="preload" as="image" href="img/logo.webp"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light;--ink:#22262e;--mut:#5c6470;--line:#d9dde4;--soft:#eef1f5;--navy:#173a6b;--blue:#1768c4;--red:#d32632;--green:#1f8a3b;--gold:#ffc928}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -93,7 +93,19 @@ input[type=text]{width:100%;height:48px;border-radius:7px;border:2px solid #8792
 .shelf{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;background:#f6ead0}.shelf div{flex:none;width:112px;text-align:center;background:#fff;border-radius:8px;padding:8px 6px;font-size:13px;line-height:1.25}.shelf .ico{width:44px;height:44px;margin:0 auto 4px}.shelf b{display:block;font-weight:600}.shelf span{color:var(--mut)}
 #hy.tren .bar{box-shadow:0 0 0 2px var(--gold)}#hy.tren .bar i{background:repeating-linear-gradient(90deg,#ff5fa2 0 14px,#ffc928 14px 28px);animation:tren .5s linear infinite}@keyframes tren{to{background-position:28px 0}}.acts4 .go{animation:pulse 1.1s infinite}
 .gl0,.gl1,.gl2{animation:gl 2.6s ease-in-out infinite}.gl1{animation-delay:-.9s}.gl2{animation-delay:-1.7s}@keyframes gl{50%{opacity:.45}}@media(prefers-reduced-motion:reduce){*,.eyes{animation:none!important;transition:none!important}.float{display:none}}
+/* pantalla de carga */
+#carga{position:fixed;top:0;left:0;right:0;height:var(--H,100%);z-index:200;overflow:hidden;color:#fff;text-align:center;background:linear-gradient(#16339a,#2a63ea 40%,#16339a);transition:opacity .45s,transform .45s}
+#carga.fin{opacity:0;transform:scale(1.06);pointer-events:none}
+#carga:before{content:"";position:absolute;inset:0;background:linear-gradient(#16339a,#1d46b87a 26%,#1a3fae85 55%,#16339af2 82%,#16339a),url(img/carga.webp) center/cover;opacity:0;transition:opacity .7s}#carga.ya:before{opacity:1}
+#carga img{position:absolute;left:50%;top:36%;width:min(60vw,280px);transform:translate(-50%,-50%);filter:drop-shadow(0 12px 16px #05123a77)}#carga.ya img{animation:flota 3s ease-in-out infinite}@keyframes flota{50%{transform:translate(-50%,-54%) rotate(-3deg)}}
+#carga .pie{position:absolute;left:0;right:0;top:56%;padding:0 34px;max-width:480px;margin:auto}
+#carga h1{font-weight:700;line-height:1;text-shadow:0 3px 0 #0b1f66,0 6px 14px #05123a88}#carga h1 span{display:block;font-size:21px;font-weight:600;margin-bottom:5px}#carga h1 b{display:block;font-size:min(14.2vw,62px);color:#ffc928}
+#cb{height:16px;border-radius:8px;background:#0b1f66;margin:min(6vh,46px) auto 10px;max-width:320px;padding:3px}#cb i{display:block;height:100%;width:0;min-width:10px;border-radius:5px;background:linear-gradient(#ffe07a,#ffb400)}
+#cp{font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}#ct{font-size:16px;margin-top:min(4vh,28px);min-height:46px;text-wrap:balance}
+html:has(#carga),html:has(#carga) body{background:#16339a}
 </style></head><body>
+<div id="carga" role="status" aria-label="Cargando Simulador de Streamer"><img src="img/logo.webp" alt="" width="480" height="449" fetchpriority="high" style="height:auto"><div class="pie"><h1><span>Simulador de</span><b>STREAMER</b></h1><div id="cb"><i></i></div><p id="cp">Cargando…</p><p id="ct"></p></div></div>
+<script>setTimeout(()=>{const c=document.querySelector("#carga");c&&c.remove()},25e3)/* por si algo falla, nunca queda trabada */</script>
 <main id="app"><header id="top"></header>
 <div id="mid"><div id="goal"></div><div id="sw"><button id="scene" data-a="grp:mipc" aria-label="Tu setup. Toca para mejorarlo"></button><canvas id="rmc" data-a="grp:room"></canvas><button id="vw" data-a="view"></button><button id="dly" data-a="hoy" aria-label="Premio y misiones de hoy" hidden></button></div><section id="log" aria-label="Diario"></section><section id="sheet"><header><span id="sm" aria-label="Dinero"></span><h2 id="st"></h2><button class="x" data-a="close" aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button></header><div id="body"></div></section></div>
 <footer><div id="time"></div><nav id="nav"></nav><div id="stats"></div></footer>
