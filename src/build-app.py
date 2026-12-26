@@ -1,0 +1,23 @@
+# Genera la app en la raíz del repositorio (pantalla completa, icono, sin internet)
+import hashlib,os
+D=os.path.dirname(os.path.abspath(__file__)); O=os.path.dirname(D)
+s=open(D+'/index.html').read()
+def r(a,b):
+    global s
+    assert s.count(a)==1,a; s=s.replace(a,b)
+r('user-scalable=no">','user-scalable=no,viewport-fit=cover">')
+r('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap">','''<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Streamer"><meta name="theme-color" content="#d32632">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<style>@font-face{font-family:Rubik;font-weight:300 900;font-display:swap;src:url(rubik.woff2) format("woff2")}</style>''')
+r('</head>','<style>.tb{padding-top:max(7px,env(safe-area-inset-top))!important}#lt{padding-top:max(6px,env(safe-area-inset-top))!important}</style></head>')
+r('</body></html>','<script>if("serviceWorker"in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("sw.js").catch(()=>{});navigator.storage?.persist?.()</script></body></html>')
+open(O+'/index.html','w').write(s)
+open(O+'/manifest.webmanifest','w').write('{"name":"Vida de streamer","short_name":"Streamer","lang":"es","id":"./","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#d32632","theme_color":"#d32632","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}')
+v=hashlib.md5(s.encode()).hexdigest()[:8]
+open(O+'/sw.js','w').write('''const V="streamer-%s",F=["./","manifest.webmanifest","rubik.woff2","icon-180.png","icon-192.png","icon-512.png"];
+addEventListener("install",e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>skipWaiting())));
+addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("streamer-")&&x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
+addEventListener("fetch",e=>{if(e.request.method!=="GET"||!e.request.url.startsWith(registration.scope))return;const nav=e.request.mode==="navigate",key=nav?"./":e.request;
+e.respondWith(nav?fetch(e.request).then(r=>{if(r.ok){const c=r.clone();e.waitUntil(caches.open(V).then(x=>x.put("./",c)))}return r}).catch(()=>caches.match(key)):caches.match(key).then(r=>r||fetch(e.request)))});
+'''%v)
