@@ -184,6 +184,24 @@ def hornear_luz(nm,q,modo):
         if grupo=='l':esc=(.60 if dia else .50)/max(1e-4,float(np.median(y[y>y.max()*.004])));print(nm,modo,'escala',round(esc,4))
         A_[...,:3]*=esc;x=A_[...,:3];A_[...,:3]=np.where(x>1.1,1.1+(x-1.1)/(1+(x-1.1)/.85),x);im.pixels.foreach_set(A_.ravel());im.update()
         quitar_ruido(im,R_,f'{OUT}/{nm}-{grupo}-{modo}',84 if grupo=='m' else 88);bpy.data.images.remove(im)
+def copiar_uv(L,ruta):
+    """para rehacer solo la luz: usa el mismo acomodo de textura del modelo ya exportado"""
+    antes=set(bpy.data.objects);bpy.ops.import_scene.gltf(filepath=ruta);bpy.context.view_layer.update();N=[o for o in bpy.data.objects if o not in antes];mal=0
+    for o in L:
+        g=next(q for q in N if q.type=='MESH' and q.name.split('.')[0]==o.name.split('.')[0]);T={};me=g.data;MW=g.matrix_world;mx=lambda q,M:max(max(abs(a) for a in M@v.co) for v in q.vertices);k=mx(o.data,o.matrix_world)/mx(me,MW);k=10 if abs(k-10)<1 else 1
+        cl=lambda c,n:tuple(round(v*4) for v in c)+tuple(round(v) for v in n)
+        for p in me.polygons:
+            n=(MW.to_3x3()@p.normal).normalized()
+            for l in p.loop_indices:T[cl((MW@me.vertices[me.loops[l].vertex_index].co)*k,n)]=tuple(me.uv_layers[0].data[l].uv)
+        u=o.data.uv_layers[0]
+        for p in o.data.polygons:
+            n=(o.matrix_world.to_3x3()@p.normal).normalized()
+            for l in p.loop_indices:
+                q=T.get(cl(o.matrix_world@o.data.vertices[o.data.loops[l].vertex_index].co,n))
+                if q:u.data[l].uv=q
+                else:mal+=1
+    for q in N:bpy.data.objects.remove(q)
+    print('UV copiado, sin pareja:',mal,flush=True)
 def main():
     for nm in ARG[1:]:
         t0=time.time();reset();random.seed(5);COL.clear();q=tienda() if nm=='tienda' else casa(int(nm[1]));O=q['o'];reducir(O['m'],45000 if nm=='tienda' else 42000)
@@ -194,6 +212,7 @@ def main():
             for u in list(o.data.uv_layers):o.data.uv_layers.remove(u)
             o.data.uv_layers.new(name='UVMap');o.select_set(True)
         bpy.context.view_layer.objects.active=L[0];bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.uv.smart_project(angle_limit=R(60),island_margin=.006);bpy.ops.object.mode_set(mode='OBJECT')
+        if SOLO:copiar_uv(L,f'{OUT}/{nm}.glb')
         for modo in('dia','noche'):hornear_luz(nm,q,modo);print(nm,modo,round(time.time()-t0),flush=True)
         if SOLO:print('LUZ',nm);continue
         for k,o in O.items():

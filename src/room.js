@@ -14,5 +14,5 @@ const WB=new Map();
 function camBack(o){const k=JSON.stringify(o),q=WB.get(k);if(q){WB.delete(k);WB.set(k,q);return q}const b=back('w',o.h,o.c,o.p);if(!b)return null;const x=b.getContext('2d');let ok=true;for(const n of layers('w',o))ok=put3(x,'w-'+n,100,b.width)&&ok;if(!ok)return null;
  if(o.d){x.fillStyle=`rgba(8,10,36,${o.d})`;x.fillRect(0,0,b.width,b.height)}
  let r=b;for(const z of[[],[150],[92,150],[46,80,150]][o.f]||[]){const c=cvs(z,z),y=c.getContext('2d');y.imageSmoothingQuality='high';y.drawImage(r,0,0,z,z);r=c}WB.set(k,r);if(WB.size>4)WB.delete(WB.keys().next().value);return r}
-const myBack=()=>{const T=S.T;return{h:T.home,c:S.dec.wall?WALLC[S.dec.wall]:RW[T.home],p:S.dec.pat|0,wall:T.wall,neon:T.neon,plant:T.plant,pet:T.pet,d:phase()>2?.34:phase()>1?.14:0,f:T.cam}},
+const myBack=()=>{const T=S.T;return{h:0,c:S.dec.wall?WALLC[S.dec.wall]:RW[0],p:S.dec.pat|0,wall:T.wall,neon:T.neon,plant:T.plant,pet:T.pet,d:phase()>2?.34:phase()>1?.14:0,f:T.cam}},
  frBack=f=>{const n=Math.floor(f.fol)%7,h=f.fol>5e4?4:f.fol>9e3?3:f.fol>1500?2:f.fol>200?1:0,i=f.n.length+f.n.charCodeAt(0);return{h,c:WALLC[1+i%6],p:h===3?2:1,wall:i%4,neon:h>1?i%3:0,plant:(i>>1)%3,pet:0,d:0,f:h>2?3:h>1?2:1}};

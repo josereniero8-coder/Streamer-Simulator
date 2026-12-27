@@ -25,8 +25,7 @@ neon:{g:'room',n:'Letrero',t:[['Pared vacía',0,''],['Rayo de neón',80,''],['Le
 wall:{g:'room',n:'Pared',t:[['Sin decorar',0,''],['Pósters',30,'3 pósters'],['Pósters y repisa',130,'Con figuras'],['Panel acústico',340,'Mejora el audio']],fx:'Ambiente y audio'},
 rug:{g:'room',n:'Alfombra',t:[['Sin alfombra',0,''],['Alfombra redonda',40,''],['Alfombra felpuda',150,'']],fx:'Ambiente'},
 plant:{g:'room',n:'Plantas',t:[['Sin plantas',0,''],['Suculenta y monstera',35,''],['Rincón verde',120,'']],fx:'Ambiente y ánimo'},
-pet:{g:'room',n:'Mascota',t:[['Sin mascota',0,''],['Gato Píxel',180,'El chat pregunta por él'],['Gato y torre rascadora',420,'Vive como un rey']],fx:'Ánimo y visitas del chat'},
-home:{g:'room',n:'Vivienda',t:[['Cuarto prestado',0,'Sin renta'],['Monoambiente',900,'$150 por semana'],['Departamento',6500,'$600 por semana'],['Loft en el centro',45000,'$2500 por semana'],['Mansión de creadores',900000,'$9000 por semana']],rent:[0,150,600,2500,9000],fx:'Más alcance del canal'}};
+pet:{g:'room',n:'Mascota',t:[['Sin mascota',0,''],['Gato Píxel',180,'El chat pregunta por él'],['Gato y torre rascadora',420,'Vive como un rey']],fx:'Ánimo y visitas del chat'}};
 const GAMES=[
 {id:'chat',n:'Solo charlando',p:0,c:1,g:1,r:4,d:'Tú, la cámara y el chat'},
 {id:'bloque',n:'Bloquelandia',p:0,c:15,g:12,r:8,d:'Construcción'},
@@ -36,7 +35,7 @@ const GAMES=[
 {id:'atico',n:'El Ático',p:30,c:35,g:48,r:16,d:'Terror'},
 {id:'ceniza',n:'Reino de Ceniza',p:60,c:65,g:78,r:16,d:'Rol muy difícil'},
 {id:'neo',n:'Avenida 2099',p:70,c:105,g:135,r:32,d:'Mundo abierto exigente'}];
-const GOALS=[['Llega a 100 seguidores',s=>s.fol,100,80],['Mejora 3 piezas de la PC',s=>PCS.filter(k=>s.T[k]).length,3,120],['Gana un torneo',s=>s.st.cups,1,200],['Llega a 1000 seguidores',s=>s.fol,1000,250],['Consigue 25 suscriptores',s=>s.subs,25,200],['Contrata a alguien para tu equipo',s=>Object.values(s.staff).some(v=>v)?1:0,1,300],['Múdate a un lugar propio',s=>s.T.home,1,400],['Llega a 10 000 seguidores',s=>s.fol,1e4,1200],['Juega Avenida 2099 a 60 FPS',s=>fps(GAMES[7])>=60&&s.st.neo?1:0,1,1500],['Lanza tu línea de ropa',s=>s.brand,2,2500],['Reúne 5000 espectadores',s=>s.st.best,5000,4000],['Llega a 100 000 seguidores',s=>s.fol,1e5,9000],['Gana el Mundial de Creadores',s=>s.tro.some(t=>t.n==='Mundial de Creadores')?1:0,1,30000],['Llega a un millón de seguidores',s=>s.fol,1e6,60000],['Abre tu estudio de videojuegos',s=>s.brand,5,250000],['Llega a 10 millones de seguidores',s=>s.fol,1e7,400000]];
+const GOALS=[['Llega a 100 seguidores',s=>s.fol,100,80],['Mejora 3 piezas de la PC',s=>PCS.filter(k=>s.T[k]).length,3,120],['Gana un torneo',s=>s.st.cups,1,200],['Llega a 1000 seguidores',s=>s.fol,1000,250],['Consigue 25 suscriptores',s=>s.subs,25,200],['Contrata a alguien para tu equipo',s=>Object.values(s.staff).some(v=>v)?1:0,1,300],['Mejora 5 cosas de tu cuarto',s=>Object.keys(C).filter(k=>C[k].g==='room'&&s.T[k]).length,5,400],['Llega a 10 000 seguidores',s=>s.fol,1e4,1200],['Juega Avenida 2099 a 60 FPS',s=>fps(GAMES[7])>=60&&s.st.neo?1:0,1,1500],['Lanza tu línea de ropa',s=>s.brand,2,2500],['Reúne 5000 espectadores',s=>s.st.best,5000,4000],['Llega a 100 000 seguidores',s=>s.fol,1e5,9000],['Gana el Mundial de Creadores',s=>s.tro.some(t=>t.n==='Mundial de Creadores')?1:0,1,30000],['Llega a un millón de seguidores',s=>s.fol,1e6,60000],['Abre tu estudio de videojuegos',s=>s.brand,5,250000],['Llega a 10 millones de seguidores',s=>s.fol,1e7,400000]];
 const PCS=['cpu','gpu','ram','mobo','ssd','psu','cool','case'];
 const GR={pc:'PC',per:'Periféricos',room:'Cuarto',games:'Juegos'};
 const CH={
