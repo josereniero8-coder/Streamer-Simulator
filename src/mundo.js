@@ -134,7 +134,9 @@ function pega(L,id){const D=L.d,q=L.lg[id],lim=(a,b)=>[a,b].includes('chair')?([
 const ED={on:0,ve:null,id:null,no:''};let MARCO=null;
 // lo que señala un rayo, comparando con la caja de cada objeto
 const rayo=new T.Ray,INV=new T.Matrix4;
-function apuntado(x=0,y=0){RY.setFromCamera(PV.set(x,y),CAM);let b=9e9,r=null;const v=new V3;for(const id of orden(ACT)){const g=ACT.cosa(id);if(!g||id==='cam')continue;g.updateMatrixWorld();rayo.copy(RY.ray).applyMatrix4(INV.copy(g.matrixWorld).invert());if(rayo.intersectBox(g.userData.caja,v)){const d=v.distanceTo(rayo.origin)+(GRANDE.includes(id)||id==='rug'?.12:0);if(d<b){b=d;r=id}}}return r}
+function apuntado(x=0,y=0){RY.setFromCamera(PV.set(x,y),CAM);let b=9e9,r=null;const v=new V3;for(const id of orden(ACT)){const g=ACT.cosa(id);if(!g||id==='cam')continue;g.updateMatrixWorld();rayo.copy(RY.ray).applyMatrix4(INV.copy(g.matrixWorld).invert());if(rayo.intersectBox(g.userData.caja,v)){const d=v.distanceTo(rayo.origin)+(GRANDE.includes(id)||id==='rug'?.12:0);if(d<b){b=d;r=id}}}LEJ=b;return r}
+// lo que se puede mover y tienes en la mira, a no más de 2.8 m, mientras caminas
+let LEJ=0,APU=null;function apunta(){let r=null;if(!ED.on&&!ruta&&!cine&&!fijo&&!MEN){r=apuntado();if(LEJ>2.8)r=null}if(r!==APU){APU=r;cb.apunta?.(r)}}
 // lleva lo que tienes en la mano a donde miras
 function lleva3(){const L=ACT,id=ED.id,D=L.d,X=D.W/2,o=CAM.position,d=new V3(0,0,-1).applyQuaternion(CAM.quaternion),a=L.lg[id].a||0,k=L.lg.desk;let q;
  if(PARED.includes(id)){const C=[[d.z<0?-o.z/d.z:9e9,0],[d.x<0?(-X-o.x)/d.x:9e9,1],[d.x>0?(X-o.x)/d.x:9e9,2],[d.z>0?(D.D-o.z)/d.z:9e9,3]].sort((a,b)=>a[0]-b[0])[0],t=C[0],b=L.cosas[id].userData.caja;q={t:'w',l:C[1],u:C[1]%3?o.z+d.z*t:o.x+d.x*t,y:o.y+d.y*t-(b.min.y+b.max.y)/2}}
@@ -193,10 +195,10 @@ let sucio=1;
 function paso(dt,t,ver){reloj=t;if(!listo||!ACT)return;mover(dt);const c=mirar();if(c!==cerca){cerca=c;cb.cerca?.(c?{id:c.userData.id,n:c.userData.n}:null)}
  for(const L of[ACT])L.anim=L.anim.filter(f=>f(t));
  if(!CALMA){const f=ACT.cosas.case?.userData.f;if(f)for(const m of f)m.rotation.z-=dt*9;const p=ACT.cosas.pet;if(p)p.children[0].scale.y=(ACT.sy=ACT.sy||p.children[0].scale.y)*(1+Math.sin(t*2)*.012);if(ACT.vend)ACT.vend.rotation.y=Math.atan2(CAM.position.x-ACT.vend.position.x,CAM.position.z-ACT.vend.position.z);const l=ACT.cosas._led;if(l&&E?.arco){const q=new T.Color().setHSL(t*.08%1,.9,.58);for(const l of[ACT.cosas._led,ACT.cosas._led2])l?.traverse(o=>o.material&&o.material.color.copy(q))}}
- camara(dt);edita();if(ver!==false)R.render(ES,CAM)}
+ camara(dt);edita();apunta();if(ver!==false)R.render(ES,CAM)}
 function talla(w,h,dpr){W=w;H=h;R.setPixelRatio(dpr);R.setSize(w,h,false);CAM.aspect=w/h;fov=w/h>1.9?50:56;CAM.fov=fov;CAM.updateProjectionMatrix()}
 async function init(c,o){cv=c;cb=o;CALMA=o.calma?1:0;R=new T.WebGLRenderer({canvas:c,antialias:true,powerPreference:'high-performance'});R.toneMapping=T.NeutralToneMapping;R.toneMappingExposure=1;ES=new T.Scene;ES.background=new T.Color('#0d1222');SOL=new T.DirectionalLight('#fff',1);SOL.position.set(-1.6,2.2,2);ES.add(SOL);CAM=new T.PerspectiveCamera(58,2,.04,80);MAN=await mancha();HAZ=tex(lienzo(128,128,x=>{const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'#fff');g.addColorStop(.35,'#7a7a7a');g.addColorStop(1,'#000');x.fillStyle=g;x.fillRect(0,0,128,128)}));c.addEventListener('webglcontextlost',e=>e.preventDefault());c.addEventListener('webglcontextrestored',()=>{for(const L of[CASA])if(L)L.envT=L.ambiente([0,1.3,2]);if(ACT){ES.environment=ACT.envT}});listo=1}
-window.MUNDO={editor,init,talla,paso,casa,ir,toca,caja,sentar,parar,pantalla,T,modelo,
+window.MUNDO={editor,get apunta(){return APU},init,talla,paso,casa,ir,toca,caja,sentar,parar,pantalla,T,modelo,
  joy(x,y){JOY.x=x;JOY.y=y},gira(a,b){if(cine||fijo)return;ruta=null;YO.yaw-=a;YO.pit=cl(YO.pit-b,-1.1,.9)},alto(){ruta=null},cae:id=>{const g=ACT?.cosas[id];g&&cae(ACT,g)},
  corre(x){PX=x},// menú de inicio: la cámara vuelve a la entrada y se mece despacio
  menu(on){MEN=on;if(on&&ACT){nace();YO.vx=YO.vz=0}},mirar3(m,p){if(!ACT)return;ruta={p:p&&Math.hypot(YO.x-p[0],YO.z-p[1])>.4?camino(...p)||[]:[],mira:m,t:0}},
