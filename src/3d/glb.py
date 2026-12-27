@@ -105,7 +105,7 @@ def exportar(objs,path,q=82):
     S=Matrix.Scale(.1,4);bpy.ops.object.select_all(action='DESELECT')
     for o in objs:
         if o:o.data.transform(S);o.select_set(True)
-    bpy.ops.export_scene.gltf(filepath=path,export_format='GLB',use_selection=True,export_image_format='WEBP',export_image_quality=q,export_yup=True,export_apply=False,export_animations=False,export_skins=False,export_morph=False,export_texcoords=True,export_normals=True)
+    bpy.ops.export_scene.gltf(filepath=path,export_format='GLB',use_selection=True,export_image_format='WEBP',export_image_quality=q,export_yup=True,export_apply=False,export_animations=False,export_skins=False,export_morph=False,export_texcoords=True,export_normals=True,export_vertex_color='ACTIVE')
 def pieza(k,n,v):
     if k=='case':m1.FANS.clear();m1.case(n,0,False);return
     {'mon':m1.monitor,'kb':m1.kbd,'mic':m1.mic,'mouse':m1.mouse,'head':m1.phones,'deck':m1.deck,'cam':m1.camera,'light':m1.light}.get(k,getattr(m2,k,None))(n,v)

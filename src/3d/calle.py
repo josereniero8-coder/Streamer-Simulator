@@ -111,7 +111,7 @@ def coche(x,y,c,rot=0,z=None,luz=0):
         poly([(-1.75,.98),(1.2,.96),(.42,1.46),(-1.15,1.5)],1.5,g,(0,0,0),bev=.06,seg=2);poly([(-1.25,1.44),(.5,1.41),(.30,1.52),(-1.1,1.55)],1.44,b,(0,0,0),bev=.04)
         for s in(-1,1):[box((xx,s*.735,1.22),(.07,.05,.56),b,.01,rot=(0,r,0)) for xx,r in((.82,-52),(-.32,0),(-1.42,28))];box((0,s*.885,.62),(4.0,.02,.05),k,0);[box((xx,s*.89,.86),(.2,.03,.04),cr,0) for xx in(-.75,.35)];box((.95,s*.95,1.03),(.12,.2,.13),b,.03)
         for sx in(-1.32,1.36):
-            for s in(-1,1):cyl((sx,s*.90,.34),(sx,s*.70,.34),.41,k,0);cyl((sx,s*.92,.32),(sx,s*.70,.32),.32,k,.03);cyl((sx,s*.93,.32),(sx,s*.9,.32),.21,cr,0);cyl((sx,s*.94,.32),(sx,s*.92,.32),.06,k,0)
+            for s in(-1,1):cyl((sx,s*.90,.40),(sx,s*.70,.40),.385,k,0);cyl((sx,s*.92,.32),(sx,s*.70,.32),.32,k,.03);cyl((sx,s*.93,.32),(sx,s*.9,.32),.21,cr,0);cyl((sx,s*.94,.32),(sx,s*.92,.32),.06,k,0)
         for s in(-1,1):
             f=mat('#fff4d8',e=1.0);f.name='faro';t=mat('#d8262c',e=1.0);t.name='faro';box((2.13,s*.6,.72),(.12,.42,.16),f,.03);box((-2.17,s*.62,.78),(.08,.38,.2),t,.03)
         box((2.19,0,.5),(.04,1.1,.16),k,.02);box((-2.2,0,.55),(.03,.52,.13),P('#f2f2ee'),0);box((2.21,0,.42),(.03,.52,.12),P('#f2f2ee'),0)
@@ -119,9 +119,9 @@ def poste(x,y):
     m=P('#3a3f47',.5);cyl((x,y,G),(x,y,G+.5),.12,m,.02);cyl((x,y,G),(x,y,G+5.4),.065,m,0,r2=.05);s=-1 if y>11 else 1;tube([(x,y,G+5.3),(x,y+s*.25,G+5.75),(x,y+s*1.1,G+5.85)],.045,m,smooth=True);box((x,y+s*1.35,G+5.83),(.26,.62,.12),m,.03);l=mat('#ffe2ac',e=1.0);l.name='farola';box((x,y+s*1.35,G+5.755),(.2,.5,.04),l,0);FA.append((x,y+s*1.35,G+5.6))
 FA=[]
 def cerca():
-    FA.clear();cs=mm('cesped','#7fa650','#557c36',2.2,det=12);ac=mm('acera','#b9b6ae','#a19e96',3,br=(1.2,1.2,'#77746d',.02));as_=mm('asfalto','#5b5e63','#4a4d52',6,det=12);bo=P('#c4c1b9')
+    FA.clear();ac=mm('acera','#b9b6ae','#a19e96',3,br=(1.2,1.2,'#77746d',.02));as_=mm('asfalto','#5b5e63','#4a4d52',6,det=12);bo=P('#c4c1b9')
     fr=P('#f2f0ea');X=34
-    box((0,3,G-.05),(2*X,6.2,.1),cs,0);box((0,7.1,G-.03),(2*X,1.9,.14),ac,0);box((0,8.12,G-.02),(2*X,.18,.18),bo,.02);box((0,11,G-.09),(2*X,5.8,.1),as_,0);box((0,13.88,G-.02),(2*X,.18,.18),bo,.02);box((0,14.9,G-.03),(2*X,1.9,.14),ac,0);box((0,25,G-.05),(2*X,18.4,.1),cs,0)
+    box((0,7.1,G-.03),(2*X,1.9,.14),ac,0);box((0,8.12,G-.02),(2*X,.18,.18),bo,.02);box((0,11,G-.09),(2*X,5.8,.1),as_,0);box((0,13.88,G-.02),(2*X,.18,.18),bo,.02);box((0,14.9,G-.03),(2*X,1.9,.14),ac,0)
     [box((-X+2+i*4,11,G-.035),(2,.13,.012),P('#d9d5c4'),0) for i in range(17)];[box((0,y,G-.035),(2*X,.09,.012),P('#c9c6ba'),0) for y in(8.45,13.55)];cyl((3.2,10.2,G-.04),(3.2,10.2,G-.028),.34,P('#3c3f43'),0)
     # las cinco casas de enfrente
     te=lambda a,b:mm('teja',a,b,3,br=(.34,.22,'#4c4c50',.02));tb=lambda a,b:mm('tabla',a,b,2,br=(9,.17,'#8b8b8b',.012));est=lambda a,b:mm('estuco',a,b,1.5)
@@ -142,11 +142,69 @@ def cerca():
         follaje((x,y,G+r*.7),r,(V1,V3,V2)[i%3],(1.15,1,.85),3,i+40)
         if i%2:[ball((x+rs.uniform(-r,r)*.8,y-r*.75,G+r*rs.uniform(.6,1.3)),.055,P(rs.choice(['#e85a6e','#f4d24a','#f2f2f2','#c25ad0'])),n=5) for _ in range(14)]
     for x,y in((-9.4,14.45),(10.9,14.45),(-21.6,7.6),(23.2,7.6)):poste(x,y)
-    coche(-4.2,12.9,'#b23a34',180);coche(17.6,12.9,'#e4e4e0',180);coche(3.4,17.6,'#3f6896',-90);coche(-15,9.1,'#4a5058',0)
+    coche(-4.2,12.9,'#b23a34',180,G-.04);coche(17.6,12.9,'#e4e4e0',180,G-.04);coche(3.4,17.6,'#3f6896',-90,G+.03);coche(-15,9.1,'#4a5058',0,G-.04)
     # buzón, cubos, boca de incendio
     for x,c in((-11.6,'#2f5a94'),(12.7,'#a33d33'),(-3.1,'#3b3f46')):cyl((x,15.95,G),(x,15.95,G+1.0),.045,P('#7a5c42'),0);box((x,15.95,G+1.12),(.22,.46,.26),P(c,.5),.06)
     for i,c in enumerate(('#2f6b45','#2f4d6b')):box((6.6+i*.75,19.3,G+.55),(.58,.62,1.0),P(c),.05,taper=(1.1,1.1));box((6.6+i*.75,19.3,G+1.1),(.66,.72,.1),P(c),.04)
     cyl((-7.4,14.35,G),(-7.4,14.35,G+.62),.12,P('#c4352c'),.03);ball((-7.4,14.35,G+.62),.13,P('#c4352c'),n=8);cyl((-7.62,14.35,G+.42),(-7.18,14.35,G+.42),.06,P('#d9b23a'),0)
+# pasto: (y inicial, y final, v inicial, v final) de cada franja; el dibujo de luz es un plano visto desde arriba
+FR_=[(-.1,6.12,.01,.33),(15.83,21.5,.35,.70),(21.5,34.2,.72,.94)]
+def pasto():
+    cs=mm('cesped','#86a94f','#5b7f38',.55,det=12)
+    for a,b,_,_2 in FR_:
+        bm=bmesh.new();N=68;M_=max(3,int(b-a));V=[[bm.verts.new((-34+i,a+(b-a)*j/M_,G)) for i in range(N+1)] for j in range(M_+1)];uv=bm.loops.layers.uv.new();[bm.faces.new((V[j][i],V[j][i+1],V[j+1][i+1],V[j+1][i])) for j in range(M_) for i in range(N)];bm_obj(bm,cs,smooth=0)
+    bm=bmesh.new();bm.loops.layers.uv.new();bm.faces.new([bm.verts.new((x,11+y,G+7)) for x,y in((-.4,-.4),(.4,-.4),(.4,.4),(-.4,.4))]);bm_obj(bm,P('#ececec'),smooth=0) # muestra blanca: de ahí sacan la luz las flores
+def uvp(x,y):
+    for a,b,c,d in FR_:
+        if a<=y<=b:return((x+34)/68*.98+.01,c+(d-c)*(y-a)/(b-a))
+def hierba(n,l,s_,ojos):
+    """briznas, matas y flores; toman la luz ya pintada del suelo en el punto donde nacen"""
+    from mathutils.bvhtree import BVHTree
+    dg=bpy.context.evaluated_depsgraph_get();T_=[BVHTree.FromObject(o,dg) for o in(n,l)];q=random.Random(12);AB=Vector((0,0,-1));FA_,CO=[],[]
+    def libre(x,y):
+        h=T_[0].ray_cast(Vector((x,y,G+.62)),AB,.62);return h[0] is None
+    def seve(p):
+        for e in ojos:
+            d=p-e;L=d.length
+            if all(t.ray_cast(e,d/L,L-.08)[0] is None for t in T_):return True
+        return False
+    def mata(x,y,k,alto,ancho,rad,tono):
+        u=uvp(x,y)
+        if not u or abs(x)>33.8 or not libre(x,y) or not seve(Vector((x,y,G+alto*.8))):return 0
+        for i in range(k):
+            a=q.uniform(0,2*pi);r=rad*math.sqrt(q.random());bx,by=x+math.cos(a)*r,y+math.sin(a)*r;h=alto*q.uniform(.6,1.15);w=ancho*q.uniform(.7,1.2);t=q.uniform(-.6,.6);c=(math.cos(t)*w/2,math.sin(t)*w/2);le=h*q.uniform(.15,.6);dx,dy=math.cos(a)*le,math.sin(a)*le
+            FA_.append(((bx-c[0],by-c[1],G-.02),(bx+c[0],by+c[1],G-.02),(bx+dx,by+dy,G+h)));g=q.uniform(.82,1.18)*tono[0];am=q.uniform(-.06,.12)+tono[1];tip=(g*(.80+am),g*.80,g*(.62-am));CO.append(((.30,.32,.27),(.30,.32,.27),tip,u))
+        return 1
+    TN=[(1,0),(.92,.03),(1.1,.10),(.8,-.03),(1.05,.05)];n_=[0,0,0]
+    for _ in range(9000):n_[0]+=mata(q.uniform(-16,16),q.uniform(.2,6.0),4,q.uniform(.12,.24),.032,.09,q.choice(TN))
+    for _ in range(17000):n_[1]+=mata(q.uniform(-33,33),15.9+5.4*q.random()**1.25,4,q.uniform(.12,.24),.045,.13,q.choice(TN))
+    for _ in range(1500):n_[1]+=mata(q.uniform(-33,33),q.uniform(21,34),4,q.uniform(.2,.35),.08,.2,q.choice(TN))
+    # yerbas más altas, en grupos, y crecidas al pie de cercas y senderos
+    for _ in range(150):
+        x,y=(q.uniform(-14,14),q.uniform(.6,5.6)) if q.random()<.35 else(q.uniform(-32,32),q.uniform(16,20))
+        for _ in range(q.randint(2,5)):n_[2]+=mata(x+q.gauss(0,.28),y+q.gauss(0,.22),7,q.uniform(.26,.46),.05,.10,q.choice([(1.12,.12),(.85,-.02),(1.05,.16)]))
+    for _ in range(170): # nuestro jardín, que se ve de cerca
+        x,y=q.uniform(-13,13),q.uniform(.5,5.5);t=q.choice([(1.25,.16),(1.15,.05),(.8,-.04),(1.2,.22)])
+        for _ in range(q.randint(2,6)):n_[2]+=mata(x+q.gauss(0,.2),y+q.gauss(0,.16),8,q.uniform(.30,.55),.042,.09,t)
+    for x0,x1 in((-12,-1.6),(.6,12)): # al pie del seto
+        for _ in range(int((x1-x0)*9)):mata(q.uniform(x0,x1),5.7-.42+q.uniform(-.1,.05),5,q.uniform(.2,.42),.036,.07,q.choice(TN))
+    for x0,x1,y in((-19.2,-7.6,16.02),(-19.2,-7.6,16.24),(8.6,19.6,16.02),(8.6,19.6,16.24)):
+        for _ in range(int((x1-x0)*7)):mata(q.uniform(x0,x1),y+q.uniform(-.05,.05),4,q.uniform(.16,.34),.045,.08,q.choice(TN))
+    for x,w in((-26,1.2),(-13.2,1.2),(-1.6,1.2),(14.2,1.2),(25.1,1.2),(3.4,3.0)):
+        for s in(-1,1):
+            for _ in range(60):mata(x+s*(w/2+q.uniform(.03,.14)),q.uniform(15.9,19.4),4,q.uniform(.12,.28),.045,.07,q.choice(TN))
+    BL=((0+34)/68,.975);fl=0
+    for _ in range(250):
+        x,y=(q.uniform(-13,13),q.uniform(.6,5.4)) if q.random()<.55 else(q.uniform(-31,31),q.uniform(16.3,20));c=q.choice([(.5,.5,.48),(.5,.38,.05),(.5,.42,.08),(.48,.22,.34),(.36,.26,.5)])
+        for _ in range(q.randint(2,6)):
+            a,b=x+q.gauss(0,.35),y+q.gauss(0,.25);h=q.uniform(.16,.3);z=.045 if y<8 else .06
+            if not uvp(a,b) or not libre(a,b) or not seve(Vector((a,b,G+h))):continue
+            fl+=1;P0=[(a+z*math.cos(k*pi/2+.4),b-z*.5*math.sin(k*pi/2+.4),G+h+z*.8*math.sin(k*pi/2+.4)) for k in range(4)]
+            for tr in((0,1,2),(0,2,3)):FA_.append(tuple(P0[k] for k in tr));CO.append((c,c,c,BL))
+    me=bpy.data.meshes.new('h');me.from_pydata([p for f in FA_ for p in f],[],[(i*3,i*3+1,i*3+2) for i in range(len(FA_))]);u=me.uv_layers.new(name='UVMap').data;ca=me.color_attributes.new('Color','FLOAT_COLOR','CORNER').data
+    for i,c in enumerate(CO):
+        for j in range(3):u[i*3+j].uv=c[3];ca[i*3+j].color=(*[max(0,min(1,v)) for v in c[j]],1)
+    me.color_attributes.active_color_index=0;o=bpy.data.objects.new('h',me);bpy.context.scene.collection.objects.link(o);print('hierba',n_,'flores',fl,'tri',len(FA_),flush=True);return o
 def lejos():
     fr=P('#e9e7e0');te=lambda a,b:mm('teja',a,b,3,br=(.5,.3,'#4c4c50',.02));E=[('#e4d2b4','#d2bd9b'),('#c5d0d8','#aebcc6'),('#d9b9a0','#c39f84'),('#eeeae0','#d9d3c5'),('#cdd3be','#b8bfa8')];T=[('#8b4f3c','#6e3b2d'),('#5b626c','#454b54'),('#6e5a4f','#54433a')];V=[hoja('#7fae45','#3c6b26'),hoja('#5f8f45','#2f5a2a'),hoja('#4f7a48','#264a2c')]
     box((0,75,G-.06),(170,82,.1),mm('cesped2','#7a9c50','#4f7436',.5,det=12),0);q=random.Random(8)
@@ -181,14 +239,26 @@ def fase(k):
         if m.name.split('.')[0] in('farol','farola','faro') and m.use_nodes:m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=(0 if not fa else 3 if m.name.startswith('farola') else 1.6 if m.name.startswith('farol') else .0)
     return ex
 def main():
-    s=None;reset();random.seed(3);s=bpy.context.scene;n=tomar(cerca,'n');l=tomar(lejos,'l');k=tomar(lambda:coche(0,0,'#d9a22f',0,0),'k');k.hide_render=True
+    s=None;reset();random.seed(3);s=bpy.context.scene;n=tomar(cerca,'n');l=tomar(lejos,'l');g=tomar(pasto,'s');k=tomar(lambda:coche(0,0,'#d9a22f',0,0),'k');k.hide_render=True
     ojos=[Vector((x,y,z)) for x in(-2.5,0,2.5) for y,z in((-.2,1.0),(-.2,1.8),(-3.5,1.6))]
     for o in(n,l):recortar(o,ojos)
-    reducir(n,95000);reducir(l,52000);print('tri',tris(n),tris(l),tris(k),flush=True);s.render.engine='CYCLES';s.cycles.device='CPU';s.render.threads_mode='FIXED';s.render.threads=int(os.environ.get('TH','4'));s.cycles.max_bounces=3;s.cycles.diffuse_bounces=2;s.cycles.use_denoising=PR;s.view_settings.view_transform='Standard'
+    reducir(n,95000);reducir(l,52000);u=g.data.uv_layers['orig'];u.name='UVMap'
+    for p in g.data.polygons:
+        ar=p.center.z>G+1
+        for i in p.loop_indices:
+            v=g.data.vertices[g.data.loops[i].vertex_index].co
+            if ar:u.data[i].uv=(.5+v.x*.05,.975+(v.y-11)*.03)
+            else:
+                f=next(f for f in FR_ if f[0]<=p.center.y<=f[1]);u.data[i].uv=((v.x+34)/68*.98+.01,f[2]+(f[3]-f[2])*(v.y-f[0])/(f[1]-f[0]))
+    print('tri',tris(n),tris(l),tris(k),flush=True);s.render.engine='CYCLES';s.cycles.device='CPU';s.render.threads_mode='FIXED';s.render.threads=int(os.environ.get('TH','4'));s.cycles.max_bounces=3;s.cycles.diffuse_bounces=2;s.cycles.use_denoising=PR;s.view_settings.view_transform='Standard'
     if PR:
-        c=bpy.data.cameras.new('c');c.lens=20;co=bpy.data.objects.new('c',c);co.location=(0,-.3,1.5);co.rotation_euler=(R(84),0,R(float(os.environ.get('GIRO','0'))));s.collection.objects.link(co);s.camera=co;hojas(n,16000);hojas(l,7000);s.render.resolution_x=600;s.render.resolution_y=373;s.cycles.samples=8
+        c=bpy.data.cameras.new('c');c.lens=20;co=bpy.data.objects.new('c',c);co.location=(0,-.3,1.5);co.rotation_euler=(R(84),0,R(float(os.environ.get('GIRO','0'))));s.collection.objects.link(co);s.camera=co;hojas(n,16000);hojas(l,7000);h=hierba(n,l,g,ojos);M,t,B=nodes('h');at_=t.nodes.new('ShaderNodeVertexColor');mx=t.nodes.new('ShaderNodeVectorMath');mx.operation='MULTIPLY';mx.inputs[1].default_value=(.42,.68,.17);t.links.new(at_.outputs[0],mx.inputs[0]);t.links.new(mx.outputs[0],B.inputs['Base Color']);h.data.materials.append(M);s.render.resolution_x=600;s.render.resolution_y=373;s.cycles.samples=8
         for q in ARG[1]:s.view_settings.exposure=math.log2(fase(int(q)));s.render.filepath=f'{OUT}/p{q}.png';bpy.ops.render.render(write_still=True)
         return
+    if os.environ.get('BASE'): # cambia solo la hierba de una calle ya horneada
+        h=hierba(n,l,g,ojos);M,t,b=nodes('h');h.data.materials.append(M);h.data.transform(Matrix.Scale(10,4));[bpy.data.objects.remove(v) for v in list(bpy.data.objects) if v!=h];h.name='nueva';bpy.ops.import_scene.gltf(filepath=os.environ['BASE']);N=[v for v in bpy.data.objects if v.type=='MESH' and v!=h];bpy.data.objects.remove(next(v for v in N if v.name=='h'));h.name='h';N=[v for v in bpy.data.objects if v.type=='MESH' and v!=h]
+        for v in N:v.data.transform(v.matrix_world);v.matrix_world=Matrix();v.data.transform(Matrix.Scale(10,4))
+        print('piezas',[v.name for v in N]);exportar([*N,h],f'{OUT}/calle.glb');print('OK calle',flush=True);return
     import cuartos
     for o in(n,l,k): # el dibujo de ladrillos y tejas usa las coordenadas de origen; la luz se hornea en otras nuevas
         u=o.data.uv_layers;v=u.new(name='UVMap');u.active=v;v.active_render=True;assert[k.name for k in u]==['orig','UVMap'];bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.context.view_layer.objects.active=o;bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.uv.smart_project(angle_limit=R(66),island_margin=.0008,area_weight=.3);bpy.ops.object.mode_set(mode='OBJECT')
@@ -199,21 +269,22 @@ def main():
         me=o.data;bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.context.view_layer.objects.active=o;escala_uv(o);bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.uv.select_all(action='SELECT');bpy.ops.uv.pack_islands(rotate=True,margin=.0012,scale=True);bpy.ops.object.mode_set(mode='OBJECT')
     for q in(int(c) for c in os.environ.get('FASES','0123')):
         ex=fase(q)
-        for o,nm,tam in((n,'n',TX),(l,'l',TX//2),(k,'k',256)):
-            t0=time.time();n.hide_render=l.hide_render=o==k;k.hide_render=o!=k;k.location.z=G if 0 else 0
+        for o,nm,tam in((n,'n',TX),(l,'l',TX//2),(g,'s',TX//2),(k,'k',256)):
+            t0=time.time();n.hide_render=l.hide_render=g.hide_render=o==k;k.hide_render=o!=k;k.location.z=G if 0 else 0
             im=bpy.data.images.new('h',tam,tam,alpha=False,float_buffer=True);im.colorspace_settings.name='Linear Rec.709'
             for sl in o.material_slots:t=sl.material.node_tree;h=t.nodes.get('HORNO') or t.nodes.new('ShaderNodeTexImage');h.name='HORNO';h.image=im;t.nodes.active=h
             s.cycles.samples=SPP;s.cycles.use_denoising=False;bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.context.view_layer.objects.active=o;bpy.ops.object.bake(type='COMBINED',pass_filter={'EMIT','DIRECT','INDIRECT','DIFFUSE'},margin=6,use_clear=True)
             A=pix(im);x=A[...,:3]*ex;A[...,:3]=np.where(x>.8,.8+(x-.8)/(1+(x-.8)/.5),x)*2;im.pixels.foreach_set(A.ravel());im.update();cuartos.quitar_ruido(im,tam,f'{OUT}/calle-{nm}-{q}',80);bpy.data.images.remove(im);print(nm,q,round(time.time()-t0),flush=True)
     for o in(n,l,k):o.data.uv_layers.remove(o.data.uv_layers['orig'])
-    hojas(n,16000);hojas(l,7000)
-    for nm,o in(('n',n),('l',l),('k',k)):
+    h=hierba(n,l,g,ojos);hojas(n,16000);hojas(l,7000)
+    bm=bmesh.new();bm.from_mesh(g.data);bmesh.ops.delete(bm,geom=[f for f in bm.faces if f.calc_center_median().z>G+1],context='FACES');bm.to_mesh(g.data);bm.free()
+    for nm,o in(('n',n),('l',l),('s',g),('h',h),('k',k)):
         M,t,b=nodes(nm);o.data.materials.clear();o.data.materials.append(M)
         for p in o.data.polygons:p.material_index=0
         o.data.transform(Matrix.Scale(10,4)) # exportar() divide entre 10
         o.hide_render=False
     if '0' not in os.environ.get('FASES','0123'):return
-    exportar([n,l,k],f'{OUT}/calle.glb');print('OK calle',flush=True)
+    exportar([n,l,g,h,k],f'{OUT}/calle.glb');print('OK calle',flush=True)
 def hojas(o,meta):
     """hojitas sueltas sobre copas y setos; toman su color ya iluminado de la copa"""
     me=o.data;ho={i for i,sl in enumerate(o.material_slots) if sl.material and getattr(sl.material,'name','').startswith('hoja')} if not HO.get(o.name) else None;F=[p.index for p in me.polygons if p.material_index in ho] if ho is not None else HO[o.name]
