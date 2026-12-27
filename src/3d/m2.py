@@ -237,7 +237,7 @@ def rug(n,v=0):
         for i in range(9):[box((-3.6+(i%2)*.9+j*1.8*1.0-0,-2.4+i*.6,.05),(1.79,.59,.1),wood('#a8713c','#c48a52','#d6a06a',scale=1+((i*5+j*3)%4)*.25),.01) for j in range(5)]
         return
     if n==1:
-        for i,(r,c) in enumerate(((3.2,'#1f8a84'),(2.5,'#f1ede2'),(1.75,'#ff7d6b'),(.95,'#ffd15a'))):o=cyl((0,0,0),(0,0,.12+i*.004),r,mat(c,.95,bump=.6,bs=50,sheen=.6),.05,n=96)
+        for i,(r,c) in enumerate(((3.2,'#1f8a84'),(2.5,'#f1ede2'),(1.75,'#ff7d6b'),(.95,'#ffd15a'))):o=cyl((0,0,0),(0,0,.12+i*.035),r,mat(c,.95,bump=.6,bs=50,sheen=.6),.05,n=96)
         [tube([(math.cos(a*pi/48)*3.18,math.sin(a*pi/48)*3.18,.06),(math.cos(a*pi/48)*3.5,math.sin(a*pi/48)*3.5,.02)],.03,mat('#f1ede2',.9)) for a in range(96)];return
     o=soft((0,0,.12),(6.6,4.4,.3),mat('#efe9df',.95),.12);fur(o,'#cfc4b2','#fbf7ef',.42,16000,.012)
 def leaf(L,W,m,bend=.6,split=0):

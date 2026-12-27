@@ -9,6 +9,7 @@ La página lista está en la raíz (`index.html`, `sw.js`, `manifest.webmanifest
 - `sound.js`: efectos y música
 - `game.js`, `orden.js`: reglas y pantallas
 - `mundo.js`: el mundo 3D (three.js), empaquetado en `lib/mundo.js`
+- `efectos.js`: reflejos, destellos, sombras de contacto, desenfoque de movimiento, partículas y la persona que se ve en el espejo. Los cuatro niveles de gráficos están en `NIV`
 - `casa3d.js`: une las reglas con el mundo: caminar, sentarse, dormir, cajas
 - `pc.js`, `correo.js`, `logos.js`: la PC, sus apps y sus logos
 - `horizontal.css`, `apps.css`: interfaz horizontal y apps de la PC
@@ -20,5 +21,7 @@ La fuente Fredoka se distribuye con su propia licencia (`fredoka-LICENSE.txt`).
 ## Gráficos 3D
 
 Todo se modela con Blender (`pip install bpy`) desde `src/3d/`. `glb.py` exporta cada pieza a `3d/`, y `cuartos.py` arma el cuarto. `pasillo.py` suma la cocina y el baño, y hornea la luz de toda la casa, de día y de noche (`pas-*` y `c0-*`; `python pasillo.py salida ver` saca vistas de prueba). `icons.py` y `pack.py` hacen las miniaturas de `img/`.
+
+La persona del espejo sale de `cuerpo.py` (`cu*`). `detalles.py` hace el detalle fino que se ve al acercarse (`t-det.webp`), y `clases.py` marca en los modelos del cuarto qué es madera, tela o pintura. `hojas.py` dibuja las hojas de los árboles. La calle usa `calle-nx-*` (4096) solo en Ultra.
 
 El logo sale de `logo.py`, y `logopack.py` genera los iconos, `img/logo.webp` y las pantallas de inicio de iPhone (`inicio/`).

@@ -234,7 +234,7 @@ def lejos():
                 for k in range(3):a=q.uniform(0,6.3);follaje((x+math.cos(a)*h*.2,yy+math.sin(a)*h*.2,G+h*q.uniform(.5,.72)),h*.18,m,(1,1,.9),3,i*7+k)
     for i in range(34):x=(i-17)*4.6+q.uniform(-1.5,1.5);h=q.uniform(7,12);follaje((x,88+q.uniform(-2,2),G+h*.45),h*.5,q.choice(V),(1,1,1.05),2,i+90)
 def tomar(f,nm):
-    A=set(bpy.context.scene.objects);f();bpy.context.view_layer.update();L=[o for o in set(bpy.context.scene.objects)-A if o.type in('MESH','CURVE','FONT')];
+    A=set(bpy.context.scene.objects);f();bpy.context.view_layer.update();L=[o for o in bpy.context.scene.objects if o not in A and o.type in('MESH','CURVE','FONT')] # siempre en el mismo orden: de él depende el acomodo de la textura
     for q in L:
         if q.type=='MESH' and len(q.data.uv_layers):q.data.uv_layers[0].name='orig'
     o=unir(L,nm);bpy.data.batch_remove(L);u=o.data.uv_layers;[u.remove(u[n]) for n in[v.name for v in u if v.name!='orig']];return o
