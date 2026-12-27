@@ -92,8 +92,8 @@ def pat(n):
 def flat(v):
     M=bpy.data.materials.new('f');M.use_nodes=True;t=M.node_tree;t.nodes.clear();o=t.nodes.new('ShaderNodeOutputMaterial');e=t.nodes.new('ShaderNodeEmission');e.inputs[0].default_value=(v,v,v,1);t.links.new(e.outputs[0],o.inputs[0]);return M
 DZ=7.35;MS=[.95,1,1,.86,.86] # escala de cada monitor, como en el escritorio
-R_={'desk':(-2.4,-3.4,0,0,1),'case':(-7.2,-3.2,DZ,14,1),'mon':(-2.2,-2.6,DZ,0,1),'kb':(-2.4,-5.0,DZ,0,1),'mic':(2.2,-3.6,DZ,-14,1),'light':(3.6,-1.6,DZ,-24,.9),'plant':(-15.4,-3.4,0,0,1.5),'pet':(-10.6,-9.4,0,-24,1.05),'wall':(1.2,-.12,12.2,0,.95),'neon':(-4.2,-.15,14.2,0,.9),'rug':(-.6,-9.8,0,0,1.9),'chair':(7.0,-9.6,0,-150,1),'mouse':(-.1,-5.2,DZ,-6,1.15),'head':(3.5,-5.1,DZ,-14,.85),'deck':(-4.9,-5.5,DZ,10,.8),'cam':(-2.2,-2.5,DZ+4.15,0,.8)}
-W_P={'wall':(-4.35,-.12,11.0,0,.66),'neon':(-4.3,-.3,15.2,0,.62),'plant':(4.6,-3.2,8.2,0,.8),'pet':(-4.1,-3,8.3,16,.8)}
+R_={'desk':(-2.4,-3.4,0,0,1),'case':(-7.2,-3.2,DZ,14,1),'mon':(-2.2,-2.6,DZ,0,1),'kb':(-2.4,-5.0,DZ,0,1),'mic':(2.2,-3.6,DZ,-14,1),'light':(3.6,-1.6,DZ,-24,.9),'plant':(-15.4,-3.4,0,0,1.5),'wall':(1.2,-.12,12.2,0,.95),'neon':(-4.2,-.15,14.2,0,.9),'rug':(-.6,-9.8,0,0,1.9),'chair':(7.0,-9.6,0,-150,1),'mouse':(-.1,-5.2,DZ,-6,1.15),'head':(3.5,-5.1,DZ,-14,.85),'deck':(-4.9,-5.5,DZ,10,.8),'cam':(-2.2,-2.5,DZ+4.15,0,.8)}
+W_P={'wall':(-4.35,-.12,11.0,0,.66),'neon':(-4.3,-.3,15.2,0,.62),'plant':(4.6,-3.2,8.2,0,.8)}
 def pieza(k,n,v=0):
     if k=='mon':return m1.monitor(n)
     if k=='case':m1.FANS.clear();return m1.case(n,0,True)
@@ -126,9 +126,8 @@ if __name__=='__main__':
             q=(R_ if v=='r' else W_P)[k]
             if k=='mon':q=(*q[:4],MS[n])
             with at(q[:3],(0,0,q[3]),q[4]) as g:pieza(k,n,b)
-            if k in('head','mouse','deck','pet'):g.location.z+=q[2]-min(p.z for p in bounds());bpy.context.view_layer.update()
+            if k in('head','mouse','deck'):g.location.z+=q[2]-min(p.z for p in bounds());bpy.context.view_layer.update()
             if v=='w' and k=='plant':cyl((4.6,-3.2,5),(4.6,-3.2,8.2),1.9,wd(*OAK,axis='Z'),.05)
-            if v=='w' and k=='pet':box((-4.4,-3,8.15),(5,3,.3),wd(*OAK),.04)
             P=bounds();pl=[box((0,-10,-.05),(60,40,.1),mat('#a8a29a',.7),bev=0),box((0,.05,12),(60,.1,24),mat('#c4c4c4',.9),bev=0)]
             if k in('case','mon','kb','mic','light','mouse','head','deck'):pl.append(box((-2.4,-3.4,DZ-.05),(14,6,.1),mat('#a98a66',.6),bev=0))
             for o in pl:o.is_shadow_catcher=True

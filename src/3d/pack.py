@@ -3,7 +3,7 @@ import sys,json,os,glob
 from PIL import Image,ImageChops as C
 ic,sc=sys.argv[1:3];K=3;D=os.path.dirname(os.path.abspath(__file__));O=os.path.join(D,'../../img');os.makedirs(O,exist_ok=True)
 import numpy as np
-N=dict(cpu=5,gpu=5,ram=4,mobo=3,ssd=4,psu=4,cool=4,case=4,mon=5,kb=4,mouse=4,head=4,mic=4,cam=4,light=4,deck=3,net=4,chair=4,desk=4,led=3,neon=3,wall=4,rug=3,plant=3,pet=3,home=5,dec=3)
+N=dict(cpu=5,gpu=5,ram=4,mobo=3,ssd=4,psu=4,cool=4,case=4,mon=5,kb=4,mouse=4,head=4,mic=4,cam=4,light=4,deck=3,net=4,chair=4,desk=4,led=3,neon=3,wall=4,rug=3,plant=3,home=5,dec=3)
 AL=dict(cpu=[1,2,3],gpu=[1,2,3,4],kb=[1,2,3],mouse=[1,2,3],head=[1,2,3],mic=[1,2,3],cam=[1,2,3])
 def fade(a,m): # apaga la sombra hacia el borde del recorte
     h,w=a.shape[:2];y,x=np.mgrid[0:h,0:w];f=np.ones((h,w))
@@ -18,7 +18,7 @@ for k,n in N.items():
         a=np.asarray(Image.open(f'{ic}/{f}.png').convert('RGBA')).astype(float);y,x=np.mgrid[0:a.shape[0],0:a.shape[1]];S=a.shape[0];e=np.minimum(np.minimum(x,S-1-x),np.minimum(y,S-1-y))/(S*.11);e=np.clip(e,0,1);dark=(a[...,:3].max(2)<12)&(a[...,3]<200);A=a[...,3];A=np.where(dark,np.clip(A-7,0,255)*e*e*(3-2*e),A);a[...,3]=A;im=Image.fromarray(a.astype('uint8')).resize((T,T),Image.LANCZOS);s.paste(im,(i*T,0));IC[k][2].append(im.getchannel('A').point(lambda v:255 if v>215 else 0).getbbox())
     save(s,'i-'+k)
 SP={};X={}
-for k in('case','mon','kb','mouse','head','mic','cam','light','deck','plant','pet','wall','neon','win','plq'):
+for k in('case','mon','kb','mouse','head','mic','cam','light','deck','plant','wall','neon','win','plq'):
     P=[]
     for f in sorted(glob.glob(f'{sc}/{k}[0-9]*.json')):
         n=os.path.basename(f)[:-5];J=json.load(open(f));E=[]

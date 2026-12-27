@@ -15,12 +15,16 @@ def cuerpo(f,ex=()):
     ex=tuple(dict(ex).items());V=_body(0,ex).copy();N=N0;e,d=eyec(N)
     if f:
         V1,N1=_body(1,ex),_body(1);e1,d1=eyec(N1);k=d/d1;V1=(V1-e1)*k+e;z=N[:,2]-e[2];front=1-smooth(N[:,1]-e[1],.45,.95);low=1-smooth(z,-.75,-.35);m=np.maximum(front*(1-smooth(z,.35,.8)),low)*smooth(z,-1.75,-1.35);V=V+(V1-V)*m[:,None]
+    return arregla(V,N)
+def arregla(V,N):
+    B0=N0;e=eyec(B0)[0]
     for sg,q in((1,'l'),(-1,'r')):
-        a,b=jnt(N,f'joint-{q}-shoulder'),jnt(N,f'joint-{q}-elbow');t=math.atan2(abs(b[0]-a[0]),a[2]-b[2])-R(9);w=smooth(sg*N[:,0],sg*a[0]-.45,sg*a[0]+.25)*(N[:,2]<e[2]-1.2)*brazo(N);x,zz=V[:,0]-a[0],V[:,2]-a[2];c,sn=np.cos(t*w),np.sin(t*w)*sg
+        a,b=jnt(B0,f'joint-{q}-shoulder'),jnt(B0,f'joint-{q}-elbow');t=math.atan2(abs(b[0]-a[0]),a[2]-b[2])-R(9);w=smooth(sg*N[:,0],sg*a[0]-.45,sg*a[0]+.25)*(N[:,2]<e[2]-1.2)*brazo(N);x,zz=V[:,0]-a[0],V[:,2]-a[2];c,sn=np.cos(t*w),np.sin(t*w)*sg
         V[:,0],V[:,2]=a[0]+x*c+zz*sn,a[2]-x*sn+zz*c
     z=V[:,2]-e[2];w=(1-smooth(z,-1.75,-1.25));V[:,0]*=1-.13*w;V[:,2]+=.24*(1-smooth(z,-1.75,-1.02));return V
 def brazo(N):return((N[:,2]>1.6)|((abs(N[:,0])>2.7)&(N[:,2]>-2))).astype(float)
-PE.body=cuerpo;PP.body=cuerpo
+PE.body=cuerpo;PP.body=cuerpo;PE.arregla=arregla
+import ropa;ropa.CUERPO=1
 ARM=lambda q:abs(N0[q][:,0]).min()>1.62 and (N0[q][:,2].min()>1.5 or abs(N0[q][:,0]).min()>2.7 and N0[q][:,2].min()>-2)
 LARGO=jnt(N0,'joint-l-elbow')[0];HOMB=jnt(N0,'joint-l-shoulder')[0];MANO=jnt(N0,'joint-l-hand')[0]
 CORTA=lambda q:abs(N0[q][:,0]).max()>HOMB+(LARGO-HOMB)*.72
@@ -33,7 +37,7 @@ PISO=float(cuerpo(0)[:13378,2].min())-.12
 def textura(o,Rz,nm,fondo=.35,fuera=()):
     """color x sombra en un webp aparte (con el tinte en el alfa si la ropa lo usa)"""
     for x in fuera:x.hide_render=True
-    desplegar(o);TI=[(s.material.get('tint'),s.material.get('dec'),s.material.get('img')) for s in o.material_slots];A,Ro,Me,E,O=hornear(o,Rz,24,1.4);O=desenfoque(O,1);C=srgb((A if E is None else A+E)*(fondo+(1-fondo)*O));T=None
+    desplegar(o,42 if nm.endswith('t0') else 60);bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.uv.select_all(action='SELECT');bpy.ops.uv.pack_islands(shape_method='CONVEX',margin=.004,rotate=True);bpy.ops.object.mode_set(mode='OBJECT');TI=[(s.material.get('tint'),s.material.get('dec'),s.material.get('img')) for s in o.material_slots];A,Ro,Me,E,O,_=hornear(o,Rz,24,1.4);O=desenfoque(O,1);C=srgb((A if E is None else A+E)*(fondo+(1-fondo)*O));T=None
     if any(t for t,_,_ in TI):
         im=bpy.data.images.new('T',Rz,Rz,alpha=False,float_buffer=True);im.colorspace_settings.name='Non-Color'
         for s,(t,d,i) in zip(o.material_slots,TI):
@@ -57,6 +61,8 @@ def simple(o,nm):
     for p in o.data.polygons:p.material_index=0
     return o
 def sale(L,nm,morph=False):
+    for o in L:
+        for u in [u for u in o.data.uv_layers if u.name=='esc']:o.data.uv_layers.remove(u)
     for o in L:baja(o) if not o.get('b') else 0
     if morph:
         S=Matrix.Scale(.1,4);bpy.ops.object.select_all(action='DESELECT')
@@ -68,7 +74,7 @@ def piel():
     sal=[]
     for f in(0,1):
         V0=cuerpo(f);P0=np.array(OJ);V=cuerpo(f,BASE_);C=cuerpo(f,{**BASE_,**lr('eye-*-closure',1),X+'eye-left-opened-up':0,X+'eye-right-opened-up':0});c0=lambda g:V0[sorted({i for q in FB[g] for i in q})];el,er=c0('helper-l-eye'),c0('helper-r-eye');ec=(el.mean(0)+er.mean(0))/2
-        ref=N0;keep=[q for q in FB['body'] if ref[q][:,2].min()>OJ[2]-2.3 and abs(ref[q][:,0]).max()<1.3];sk=PE.skin();o=mk(V,keep,sk,1,'piel');lip=weight('mouth/mouth-upperlip-volume-incr','mouth/mouth-lowerlip-volume-incr');mc=V0[lip>.6].mean(0);nose=V0[weight('nose/nose-point-up')>.6].mean(0)
+        ref=N0;keep=[q for q in FB['body'] if ref[q][:,2].min()>OJ[2]-2.3 and abs(ref[q][:,0]).max()<1.3];sk=ropa.piel(f);UB=[u for q,u in zip(FB['body'],base()[3]['body']) if ref[q][:,2].min()>OJ[2]-2.3 and abs(ref[q][:,0]).max()<1.3];o=mk(V,keep,sk,1,'piel',UB);paint(o,'sc',ropa.cuero_cabelludo(V0,ec));lip=weight('mouth/mouth-upperlip-volume-incr','mouth/mouth-lowerlip-volume-incr');mc=V0[lip>.6].mean(0);nose=V0[weight('nose/nose-point-up')>.6].mean(0)
         g=lambda p,r:np.exp(-(np.linalg.norm((V0-p)*np.array([1,.6,1]),axis=1)/r)**2);ch=np.array([.52,nose[1]+.35,nose[2]-.02]);red=g(nose,.2)*.7+g(ch,.32)*.6+g(ch*[-1,1,1],.32)*.6;paint(o,'lip',np.clip((lip-.25)*1.7,0,1));paint(o,'red',np.clip(red,0,1));dm=V0-mc;paint(o,'in',np.clip((dm[:,1]-.1-1.2*dm[:,0]**2)/.06,0,1)*(dm[:,1]<.75)*(np.abs(dm[:,0])<.26)*(dm[:,2]>-.2)*(dm[:,2]<.25))
         ids=o['ids'];o.shape_key_add(name='b');k=o.shape_key_add(name='cierra');[setattr(k.data[j],'co',V[i]+(C[i]-V[i])) for j,i in enumerate(ids)]
         # subdivide abierto y cerrado por separado para guardar el parpadeo
@@ -78,25 +84,21 @@ def piel():
         # ojos con iris, pestañas y cejas
         L=[]
         for s,cc in(('l',el),('r',er)):
-            c=cc.mean(0);r=(cc.max(0)-cc.min(0)).max()/2;L.append(mk(V,FB[f'helper-{s}-eye'],mat('#ece6e2',.12),1,'o'));fy=V0[sorted({i for q in FB[f'helper-{s}-eye'] for i in q})][:,1].min()
-            for rr_,co,dy in((.47,'#2a1a12',.006),(.43,'#6a4326',.012),(.2,'#0a0706',.018),(.09,'#ffffff',.024)):
-                off=np.array([-.12*r,0,.16*r]) if rr_<.1 else 0;q=ball(tuple(np.array([c[0],fy+r*rr_*rr_*.35-dy,c[2]])+off),r*rr_,mat(co,.1,e=1 if rr_<.1 else 0),s=(1,.18,1),n=20);L.append(q)
+            pass
+        L=ropa.ojos(f,V)
         for q in FB['helper-upper-teeth'][:0]:pass
         e=junta(L,'o'+'ab'[f],2600,0);textura(e,256,f'cu-o{"ab"[f]}',.8,sal);sal.append(e)
         CAP_.clear();PE.strands=atrapa;P=dict(eye=ec,l=el.mean(0),r=er.mean(0),V0=V0);[PE.lashes(V,FB[f'helper-{s}-eyelashes-{k}'],P[s],k=='2') for s in'lr' for k in'12'];q=cintas(np.concatenate(CAP_),.011,cab=[0,99,OJ[2]],osc=1);simple(q,'s'+'ab'[f]);sal.append(q)
         q=cintas(PE.brows(P,170,f),.02,cab=[0,OJ[1]+3,OJ[2]],osc=1);simple(q,'c'+'ab'[f]);sal.append(q)
-    V=cuerpo(0);sk=PE.skin();Z=N0
+    V=cuerpo(0);sk=ropa.piel(0);Z=N0
     def parte(nm,F,s,meta,Rz,ma=sk):
-        o=mk(V,F,ma,s,nm)
-        for a in('lip','red','in'):paint(o,a,np.zeros(len(V)))
+        UU=[u for q,u in zip(FB['body'],base()[3]['body']) if id(q) in {id(x) for x in F}];o=mk(V,F,ma,s,nm,UU)
+        for a in('lip','red','in','sc'):paint(o,a,np.zeros(len(V)))
         o=junta([o],nm,meta,0);textura(o,Rz,'cu-'+nm,.4,sal);sal.append(o)
     mu=MANO-.35;parte('m',[q for q in FB['body'] if ARM(q) and abs(Z[q][:,0]).min()>mu],1,7000,512);parte('r',[q for q in FB['body'] if ARM(q) and abs(Z[q][:,0]).min()>HOMB+.1 and abs(Z[q][:,0]).max()<mu+.5],0,1800,256)
     # pantalón y zapatillas
-    for nm,F,off,c,sua,meta in(('j',[q for q in FB['helper-tights'] if Z[q][:,2].min()<CINT+1.0 and Z[q][:,2].max()>-7.0 and not ARM(q) and Z[q][:,2].max()<CINT+1.3],.09,'#2b3a55',5,6000),('z',[q for q in FB['helper-tights'] if Z[q][:,2].max()<-6.75],.13,'#e9e9ec',9,1800)):
-        M=PP.cloth(c,0,.9,.2,80);o=mk(V,F,M,0,nm);d=o.modifiers;d.new('w','WELD').merge_threshold=.001;x=d.new('o','DISPLACE');x.strength=off;x.mid_level=0;s=d.new('s','SMOOTH');s.factor=.5;s.iterations=sua;u=d.new('u','SUBSURF');u.levels=u.render_levels=2
-        if nm=='j':
-            for sz,st in((.8,.09),(.3,.04)):T=bpy.data.textures.new('t','CLOUDS');T.noise_scale=sz;q=d.new('q','DISPLACE');q.texture=T;q.strength=st;q.texture_coords='LOCAL'
-        o=junta([o],nm,meta,0);textura(o,512 if nm=='j' else 256,'cu-'+nm,.35,sal);sal.append(o)
+    for nm,fn,meta,Rz in(('j',ropa.jeans,7000,1024),('z',ropa.zapatos,3600,512)):
+        o=fn();bpy.context.view_layer.update();o=junta([o],nm,meta,0);textura(o,Rz,'cu-'+nm,.35,sal);sal.append(o)
     sale(sal,'cu',True)
 def pliegues(o,n):
     """arrugas que cruzan el codo, la axila y la cintura"""
@@ -113,7 +115,7 @@ def trabajo(j):
     k,n=j[0],int(j[1:] or 0);P=Pv();PP.EZ=P['eye'][2];nm='cu-'+j
     if k=='t':
         co=n in(1,4);PP.BAJO=14;PP.EXT='REPEAT' if n==3 else 'EXTEND';PP.CORTE=lambda q:(N0[q][:,2].max()<CINT and not ARM(q)) or (N0[q][:,2].min()<CINT-.1 and not ARM(q)) or (co and CORTA(q)) or abs(N0[q][:,0]).max()>MANO-.1
-        g=PP.torso(n,P);pliegues(g[0],n);bpy.context.view_layer.update();o=junta([q for q in bpy.context.scene.objects],'t',11000,0);textura(o,1024,nm,.35);sale([o],nm)
+        g=PP.torso(n,P);bpy.context.view_layer.update();o=junta([q for q in bpy.context.scene.objects if q.type in('MESH','CURVE')],'t',12000 if n!=5 else 15000,0);textura(o,1024,nm,.35);sale([o],nm)
     elif k=='p':
         CAP_.clear();PE.strands=atrapa;PE.hair(P,n,None,{0:3600,1:2600,2:2600,3:2200,4:1300,5:2600,6:10,7:3200}[n]);L=[]
         for i,A in enumerate(CAP_[:-1] if n!=6 else []):

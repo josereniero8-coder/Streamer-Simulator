@@ -24,8 +24,8 @@ def tgt(n):
 X='expression/units/caucasian/'
 def both(n,k):return{n.replace('*','l'):k,n.replace('*','r'):k}
 def lr(n,k):return{X+n.replace('*','left'):k,X+n.replace('*','right'):k}
-FACE={0:{'chin/chin-jaw-drop-incr':.25,'head/head-square':.2,'nose/nose-point-width-decr':.25,**both('eyes/*-eye-scale-incr',.75),**both('eyes/*-eye-height2-incr',.25),'chin/chin-prominent-incr':.12,'head/head-oval':.25,'nose/nose-scale-horiz-decr':.12,'mouth/mouth-scale-horiz-incr':.1,'neck/neck-scale-horiz-decr':.1,**both('ears/*-ear-wing-decr',.3),**both('ears/*-ear-scale-decr',.2)},
- 1:{**both('eyes/*-eye-scale-incr',.95),**both('eyes/*-eye-height2-incr',.3),'chin/chin-width-decr':.15,'head/head-oval':.3,'nose/nose-scale-horiz-decr':.3,'nose/nose-scale-vert-decr':.15,'mouth/mouth-upperlip-volume-incr':.3,'mouth/mouth-lowerlip-volume-incr':.3,**both('ears/*-ear-scale-decr',.3)}}
+FACE={0:{'chin/chin-jaw-drop-incr':.25,'head/head-square':.2,'nose/nose-point-width-decr':.25,**both('eyes/*-eye-scale-incr',.22),**both('eyes/*-eye-height2-incr',.08),'chin/chin-prominent-incr':.12,'head/head-oval':.25,'nose/nose-scale-horiz-decr':.12,'mouth/mouth-scale-horiz-incr':.1,'neck/neck-scale-horiz-decr':.1,**both('ears/*-ear-wing-decr',.3),**both('ears/*-ear-scale-decr',.2)},
+ 1:{**both('eyes/*-eye-scale-incr',.42),**both('eyes/*-eye-height2-incr',.12),'chin/chin-width-decr':.15,'head/head-oval':.3,'nose/nose-scale-horiz-decr':.3,'nose/nose-scale-vert-decr':.15,'mouth/mouth-upperlip-volume-incr':.3,'mouth/mouth-lowerlip-volume-incr':.3,**both('ears/*-ear-scale-decr',.3)}}
 @functools.lru_cache(None)
 def _body(f,ex=()):
     """posición de todos los vértices para el rostro f con el gesto ex={objetivo:peso}"""
@@ -43,15 +43,18 @@ def body(f,ex=()):
     ex=tuple(dict(ex).items());V=_body(0,ex).copy();N=_body(0);e,d=eyec(N)
     if f:
         V1,N1=_body(1,ex),_body(1);e1,d1=eyec(N1);k=d/d1;V1=(V1-e1)*k+e;z=N[:,2]-e[2];front=1-smooth(N[:,1]-e[1],.45,.95);low=1-smooth(z,-.75,-.35);m=np.maximum(front*(1-smooth(z,.35,.8)),low)*smooth(z,-1.75,-1.35);V=V+(V1-V)*m[:,None]
-    # hombros más angostos y brazos abajo
+    return arregla(V,N)
+def arregla(V,N):
+    """hombros más angostos y brazos abajo; N = posición en reposo (sirve también para la ropa)"""
+    B0=_body(0);e=eyec(B0)[0]
     for sg,q in((1,'l'),(-1,'r')):
-        a,b=jnt(N,f'joint-{q}-shoulder'),jnt(N,f'joint-{q}-elbow');t=math.atan2(abs(b[0]-a[0]),a[2]-b[2])-R(9);w=smooth(sg*N[:,0],sg*a[0]-.45,sg*a[0]+.25)*(N[:,2]<e[2]-1.2);x,zz=V[:,0]-a[0],V[:,2]-a[2];c,sn=np.cos(t*w),np.sin(t*w)*sg
+        a,b=jnt(B0,f'joint-{q}-shoulder'),jnt(B0,f'joint-{q}-elbow');t=math.atan2(abs(b[0]-a[0]),a[2]-b[2])-R(9);w=smooth(sg*N[:,0],sg*a[0]-.45,sg*a[0]+.25)*(N[:,2]<e[2]-1.2);x,zz=V[:,0]-a[0],V[:,2]-a[2];c,sn=np.cos(t*w),np.sin(t*w)*sg
         V[:,0],V[:,2]=a[0]+x*c+zz*sn,a[2]-x*sn+zz*c
     w=1-smooth(V[:,2]-e[2],-1.75,-1.25);V[:,0]*=1-.17*w;V[:,2]+=.24*(1-smooth(V[:,2]-e[2],-1.75,-1.02));return V
 def mk(V,faces,ma,sub=2,name='p',uv=None):
     ids=sorted({i for q in faces for i in q});ix={a:b for b,a in enumerate(ids)};me=bpy.data.meshes.new(name);me.from_pydata([tuple(V[i]) for i in ids],[],[[ix[i] for i in q] for q in faces]);me.update()
     if uv is not None:
-        l=me.uv_layers.new();UV=base()[2];k=0
+        l=me.uv_layers.new(name='esc');UV=base()[2];k=0
         for q in uv:
             for i in q:l.data[k].uv=UV[i];k+=1
     o=bpy.data.objects.new(name,me);bpy.context.scene.collection.objects.link(o);o.data.materials.append(ma)
@@ -92,12 +95,12 @@ def head(f,ex=(),iris=True,lash=True):
     V=body(f,ex);V0=body(f);_,F,_,U=base();c0=lambda g:V0[sorted({i for q in F[g] for i in q})]
     el,er=c0('helper-l-eye'),c0('helper-r-eye');ec=(el.mean(0)+er.mean(0))/2;P=dict(eye=ec,l=el.mean(0),r=er.mean(0),er=(el.max(0)-el.min(0)).max()/2)
     keep=[(q,u) for q,u in zip(F['body'],U['body']) if V0[q][:,2].min()>ec[2]-5.2 and abs(V0[q][:,0]).max()<.98 and V0[q][:,2].min()>ec[2]-2.15]
-    o=mk(V,[q for q,_ in keep],skin(),2,'piel',[u for _,u in keep]);P['V']=V;P['V0']=V0
+    o=mk(V,[q for q,_ in keep],__import__('ropa').piel(f),2,'piel',[u for _,u in keep]);P['V']=V;P['V0']=V0
     lip=weight('mouth/mouth-upperlip-volume-incr','mouth/mouth-lowerlip-volume-incr');mc=V0[lip>.6].mean(0);P['mouth']=mc
     nose=V0[weight('nose/nose-point-up')>.6].mean(0);P['nose']=nose
     g=lambda p,r:np.exp(-(np.linalg.norm((V0-p)*np.array([1,.6,1]),axis=1)/r)**2)
     ch=np.array([.52,nose[1]+.35,nose[2]-.02]);red=g(nose,.2)*.7+g(ch,.32)*.6+g(ch*[-1,1,1],.32)*.6+np.clip((np.abs(V0[:,0])-.72)/.12,0,1)*(V0[:,2]>mc[2])*.7
-    paint(o,'lip',np.clip((lip-.25)*1.7,0,1));paint(o,'red',np.clip(red,0,1));dm=V0-mc;paint(o,'in',np.clip((dm[:,1]-.1-1.2*dm[:,0]**2)/.06,0,1)*(np.abs(dm[:,0])<.26)*(dm[:,2]>-.2)*(dm[:,2]<.25));P['skin']=o
+    paint(o,'lip',np.clip((lip-.25)*1.7,0,1));paint(o,'red',np.clip(red,0,1));dm=V0-mc;paint(o,'in',np.clip((dm[:,1]-.1-1.2*dm[:,0]**2)/.06,0,1)*(np.abs(dm[:,0])<.26)*(dm[:,2]>-.2)*(dm[:,2]<.25));paint(o,'sc',__import__('ropa').cuero_cabelludo(V0,ec));P['skin']=o
     ey=mat('#f3eeec',.12,coat=1,spec=.5,sss=.1)
     for s in'lr':
         q=mk(V,F[f'helper-{s}-eye'],ey,2,'ojo');P['o'+s]=q
@@ -112,7 +115,7 @@ def head(f,ex=(),iris=True,lash=True):
 def lights(P,rim=1):
     c=P['eye'];q=lambda x,y,z:(c[0]+x,c[1]+y,c[2]+z)
     world(.32,'#eef1f8','#7f8799');area(q(-4.4,-5.4,3.4),c,2.6,400,'#ffeedd');area(q(5.5,-4,.6),c,3.5,48,'#cfdcff');area(q(4.5,4,4),c,2.5,190*rim,'#ffffff');area(q(-4.5,4,3),c,2.5,110*rim,'#ffffff');area(q(0,-7,-3),c,3,22,'#ffe6d8')
-BASE_={**lr('eye-*-opened-up',.3),X+'mouth-corner-puller':.28}
+BASE_={**lr('eye-*-opened-up',.2),X+'mouth-corner-puller':.28}
 # ---- pelo por hebras
 def strands(P_,ma,r0=.006,r1=.0015):
     """P_: (hebras, puntos, 3)"""
@@ -224,5 +227,5 @@ def hair(P,st,ma,N=16000):
 # encuadre fijo: 100x120 unidades del juego; los ojos quedan en (50,50.5) y la distancia entre ellos marca la escala
 SC=16.6;EYEY=43
 def view(P,w=500,spp=48,exp=.1):
-    d=(P['l'][0]-P['r'][0]);k=d/SC;P['k']=k;c=Vector((0,P['eye'][1],P['eye'][2]))+Vector((0,0,(EYEY-50)*k));D=26;o=cam(c+Vector((0,-D,0)),c,36*D/(100*k));o.data.sensor_width=36
+    d=(P['l'][0]-P['r'][0]);k=d/SC;P['k']=k;print('ojo',round(P['er']/k,2)) if 'er' in P else 0;c=Vector((0,P['eye'][1],P['eye'][2]))+Vector((0,0,(EYEY-50)*k));D=26;o=cam(c+Vector((0,-D,0)),c,36*D/(100*k));o.data.sensor_width=36
     setup(w,round(w*1.2),spp,alpha=True,exp=exp);bpy.context.scene.view_settings.view_transform='Standard';bpy.context.scene.view_settings.look='None';bpy.context.scene.render.film_transparent=True;o.data.sensor_fit='HORIZONTAL';return o

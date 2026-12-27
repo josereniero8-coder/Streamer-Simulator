@@ -36,3 +36,22 @@ Muebles, telas, pisos, plantas, comida, la calle de la ventana y los cielos sale
 - `real.py`: materiales de foto y escaneos para los equipos y la decoración. `packu.py` cambia solo algunos retratos de la tienda.
 - `hondura.py` (profundidad con Depth Anything V2, solo al preparar) y `calle_foto.py`: la calle real en 360° con paralaje, en cuatro momentos del día.
 - Al hornear con `pasillo.py`, día y noche tienen que salir de la misma corrida.
+
+Los equipos (gabinetes, teclados, mouse, audífonos, micrófonos, cámaras y sillas) están en `src/3d/m3.py`, con relieves finos que `glb.py` hornea como mapa de normales. La ropa, la piel y los ojos de los personajes (`src/3d/ropa.py`, `src/3d/iris.py`) parten de los paquetes de [MakeHuman](https://static.makehumancommunity.org) con licencia CC0.
+
+## Sonidos
+
+`src/sonidos.py` corta las grabaciones y las junta en `3d/son.bin`; `src/sound.js` las reproduce y mezcla el ambiente según dónde estés. Son grabaciones CC0 de [Freesound](https://freesound.org), tomadas del conjunto FSD50K:
+
+| Para qué | Id | Autor |
+|---|---|---|
+| Pisadas en madera y en baldosa | 366111, 371015 | dkiller2204, theshuggie |
+| Teclado y mouse | 423648, 333575 | greenvwbeetle, Sillyslimeball |
+| Interruptor y botón de la PC | 249931, 414763 | hintringer, michorvath |
+| Ventiladores de la PC | 269744 | Sevin7 |
+| Puerta y llaves | 237403, 266441 | squareal, contramundum |
+| Cajón, silla y caja de cartón | 364106, 151892, 334214 | Rudmer_Rotteveel, carroll27, Sethroph |
+| Caja registradora | 209578 | Zott820 |
+| Público y aplausos | 397434, 138111 | FoolBoyMedia, snakebarney |
+| Pájaros, ciudad y grillos | 207120, 394913, 202749 | ahill86, nikviolinist97, rayjensen |
+| Heladera y reloj | 413566, 256544 | p0lter, Kodack |

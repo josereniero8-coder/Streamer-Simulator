@@ -1,10 +1,10 @@
 # uso: python icons.py carpeta pieza:n[:v] ...   (retrato de catálogo de cada pieza)
 from kit import *
-import m1
+import m1,m3
 try:import m2
 except ImportError:m2=None
-F={'case':(m1.case,-32,14),'mon':(m1.monitor,-24,10),'kb':(m1.kbd,-22,46),'mouse':(m1.mouse,-38,34),'head':(m1.phones,-30,10),'mic':(m1.mic,-22,8),'cam':(m1.camera,-30,12),'light':(lambda n,v:m1.light(n,v,1),-20,4),'deck':(m1.deck,-22,38)}
-if m2:F.update(m2.F)
+F={'case':(lambda n,v:m3.gab(n) if n else m1.case(n,v),26,12),'mon':(m1.monitor,-24,10),'kb':(m3.tecl,-22,46),'mouse':(m3.raton,-38,34),'head':(m3.cascos,-30,10),'mic':(m3.micro,-22,8),'cam':(m3.camar,-30,12),'light':(lambda n,v:m1.light(n,v,1),-20,4),'deck':(m1.deck,-22,38)}
+if m2:F.update({**m2.F,'chair':(m3.silla,*m2.F['chair'][1:])})
 S=int(os.environ.get('SZ','384'));Q=int(os.environ.get('SPP','72'));out=sys.argv[1]
 for it in sys.argv[2:]:
     k,n,*v=it.split(':');n=int(n);v=int(v[0]) if v else 0;f=F[k];name=f'{out}/{k}{n}{"b" if v else ""}.png'

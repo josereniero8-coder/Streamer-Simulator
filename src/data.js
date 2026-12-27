@@ -24,8 +24,7 @@ led:{g:'room',n:'Tiras LED',t:[['Sin LED',0,''],['Tira LED',35,'Detrás del escr
 neon:{g:'room',n:'Letrero',t:[['Pared vacía',0,''],['Rayo de neón',80,''],['Letrero LIVE',220,'']],fx:'Ambiente'},
 wall:{g:'room',n:'Pared',t:[['Sin decorar',0,''],['Pósters',30,'3 pósters'],['Pósters y repisa',130,'Con figuras'],['Panel acústico',340,'Mejora el audio']],fx:'Ambiente y audio'},
 rug:{g:'room',n:'Alfombra',t:[['Sin alfombra',0,''],['Alfombra redonda',40,''],['Alfombra felpuda',150,'']],fx:'Ambiente'},
-plant:{g:'room',n:'Plantas',t:[['Sin plantas',0,''],['Suculenta y monstera',35,''],['Rincón verde',120,'']],fx:'Ambiente y ánimo'},
-pet:{g:'room',n:'Mascota',t:[['Sin mascota',0,''],['Gato Píxel',180,'El chat pregunta por él'],['Gato y torre rascadora',420,'Vive como un rey']],fx:'Ánimo y visitas del chat'}};
+plant:{g:'room',n:'Plantas',t:[['Sin plantas',0,''],['Suculenta y monstera',35,''],['Rincón verde',120,'']],fx:'Ambiente y ánimo'}};
 const GAMES=[
 {id:'chat',n:'Solo charlando',p:0,c:1,g:1,r:4,d:'Tú, la cámara y el chat'},
 {id:'bloque',n:'Bloquelandia',p:0,c:15,g:12,r:8,d:'Construcción'},
@@ -49,4 +48,4 @@ head:{t:[0,['Lumitech L43',65,'Livianos y azules'],['SteelCore Nébula',175,'Ina
 mic:{t:[0,['Fiora K6',70,'USB, pequeño y rendidor'],['Ridge RD1',255,'Condensador con brazo'],['Electra RV2',640,'Dinámico, estándar en radio']]},
 cam:{t:[0,['Raptor Halo',95,'Full HD con aro de luz'],['Obsera Mini',280,'4K, te sigue al moverte'],['Canter C5',1050,'Sin espejo, colores cálidos']]}};
 // Ropa y accesorios: [nombre, precio]. Lo comprado queda en el armario.
-const WEAR={top:{n:'Ropa',t:[['Sudadera',0],['Camiseta',25],['Chaqueta universitaria',140],['Camisa de cuadros',60],['Camiseta de equipo',180],['Traje',650]]},gl:{n:'Lentes',t:[['Sin lentes',0],['Redondos dorados',45],['De pasta negra',35],['De sol',90],['Visor de neón',420]]},ne:{n:'Cuello',t:[['Nada',0],['Cadena de oro',900],['Bufanda',30],['Pañuelo rojo',25]]},bd:{n:'Barba',t:[['Sin barba',0],['Barba corta',0],['Bigote',0]]}};
+const WEAR={top:{n:'Ropa',t:[['Sudadera',0],['Camiseta',25],['Chaqueta de mezclilla',140],['Camisa de cuadros',60],['Camiseta de equipo',180],['Traje',650]]},gl:{n:'Lentes',t:[['Sin lentes',0],['Redondos dorados',45],['De pasta negra',35],['De sol',90],['Visor de neón',420]]},ne:{n:'Cuello',t:[['Nada',0],['Cadena de oro',900],['Bufanda',30],['Pañuelo rojo',25]]},bd:{n:'Barba',t:[['Sin barba',0],['Barba corta',0],['Bigote',0]]}};

@@ -28,7 +28,7 @@ def window():
         bm_obj(bm,f)
 def plaque(n):
     c=['#c98148','#c3ccdc','#f2bd3a','#7fe0f4'][n];box((0,.03,0),(.82,.1,1.06),mat('#17181c',.3,coat=.4),.03);box((0,-.025,0),(.68,.02,.92),mat(c,.35,.5),.01);poly([(-.17,-.05),(.2,.15),(-.17,.35)],.09,mat(c,.16,1),(0,-.07,0),bev=.02);box((0,-.045,-.3),(.44,.02,.07),mat('#f4f5f7',.4),.005)
-P={'case':(50,153,.95,14),'mon':(170,146,1,0),'cam':(170,146,.72,0),'mic':(268,157,.95,0),'light':(320,139,.82,0),'plant':(347,141,.62,0),'head':(296,169,.82,-14),'pet':(337,178,.6,0),'kb':(163,173,1,0),'mouse':(224,174,1.2,-6),'deck':(106,177,.88,10),'wall':(38,34,.56,0),'neon':(318,31,.6,0),'win':(111,27,1,0),'plq':(213,17,1,0)}
+P={'case':(50,153,.95,14),'mon':(170,146,1,0),'cam':(170,146,.72,0),'mic':(268,157,.95,0),'light':(320,139,.82,0),'plant':(347,141,.62,0),'head':(296,169,.82,-14),'kb':(163,173,1,0),'mouse':(224,174,1.2,-6),'deck':(106,177,.88,10),'wall':(38,34,.56,0),'neon':(318,31,.6,0),'win':(111,27,1,0),'plq':(213,17,1,0)}
 def monS(n):return .95 if n==0 else .82 if n>2 else 1.0
 def build(k,n,v):
     X,Y,s,rz=P[k]
@@ -43,7 +43,7 @@ def build(k,n,v):
             with at((0,-.12/s,-2.3 if k=='wall' else -2.25 if n==1 else -1.4)):getattr(m2,k)(n,v)
         elif k=='case':m1.FANS.clear();m1.case(n,v,False)
         else:{**{q:F_[0] for q,F_ in m2.F.items()},'mon':m1.monitor,'kb':m1.kbd,'mouse':m1.mouse,'head':m1.phones,'mic':m1.mic,'cam':m1.camera,'light':m1.light,'deck':m1.deck}[k](n,v)
-    if k in('head','mouse','pet','plant','kb','deck'):g.location.z-=min(q.z for q in bounds())
+    if k in('head','mouse','plant','kb','deck'):g.location.z-=min(q.z for q in bounds())
     if k=='kb':g.rotation_euler.x=R(7);bpy.context.view_layer.update();g.location.z-=min(q.z for q in bounds())
     return g
 def planes(day,k):

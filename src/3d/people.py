@@ -81,68 +81,7 @@ class Cuerpo:
 def band(pts,r,ma,flat_=1,cyc=True):
     o=tube([tuple(p) for p in pts],r,ma,cyc=cyc,smooth=True,res=8);return o
 def torso(k,P):
-    B=Cuerpo(P);e=B.e;g=[];T=cloth();D=cloth('#8c8c8c');wh=cloth('#eef0f4',0,.8,.2);E_=lambda x,z:(x,e[2]+z);a=lambda *o:g.extend(o)
-    mt=mat('#c9cdd4',.25,1)
-    if k==0:
-        R0=B.ring(.02,-1.8,-1.12);a(B.tela(T,.13,R0,.09,th=.05))
-        # capucha: rollos de tela alrededor del cuello, más altos atrás
-        for g_,zf,zb,r0,r1 in((.2,-1.86,-1.04,.13,.27),(.1,-1.74,-.9,.1,.2)):
-            R1=B.ring(g_,zf,zb,48);c=bpy.data.curves.new('c','CURVE');c.dimensions='3D';c.bevel_depth=1;c.bevel_resolution=8;c.resolution_u=10;s=c.splines.new('BEZIER');s.bezier_points.add(47);s.use_cyclic_u=True;h=(1-np.cos(np.linspace(0,2*pi,48,endpoint=False)))/2
-            for b_,p,q in zip(s.bezier_points,R1,h):b_.co=p;b_.handle_left_type=b_.handle_right_type='AUTO';b_.radius=r0+(r1-r0)*q
-            o=bpy.data.objects.new('c',c);bpy.context.scene.collection.objects.link(o);c.materials.append(T if g_>.15 else D);a(o)
-        for sx in(-1,1):
-            p=[np.array([sx*x,B.cy-2,e[2]+z]) for x,z in((.2,-1.82),(.235,-2.05),(.22,-2.3),(.25,-2.52-.05*sx))];q=[]
-            for v in p:
-                h=[o_.evaluated_get(bpy.context.evaluated_depsgraph_get()) for o_ in g[:1]][0].ray_cast(Vector(v),Vector((0,1,0)));q.append(tuple((h[1] if h[0] else Vector(v)+Vector((0,.5,0)))+Vector((0,-.035,0))))
-            a(tube(q,.024,cloth('#f0f2f6',0,.7),smooth=True));a(cyl(q[-1],tuple(Vector(q[-1])+Vector((0,0,-.12))),.03,mt,.008))
-    elif k==1:
-        def f(d,q,F_):
-            c=q(*E_(0,-2.42));d.ellipse((c[0]-120,c[1]-120,c[0]+120,c[1]+120),fill=(245,247,250,255));d.polygon([(c[0]-38,c[1]-62),(c[0]+72,c[1]),(c[0]-38,c[1]+62)],fill=(30,34,46,255))
-        R0=B.ring(.04,-1.72,-1.2);a(B.tela(cloth(dec=decal('t1',f)),.05,R0,.05));a(band(B.fit(R0,.055),.045,D))
-    elif k==2:
-        def f(d,q,F_):
-            for sx in(-1,1):d.polygon([q(*E_(sx*x,z)) for x,z in((1.12,-1.2),(1.06,-2),(1.13,-4),(2,-4),(2,-1.2))],fill=(238,240,244,255))
-            d.polygon([q(*E_(x,z)) for x,z in((-.42,-1.4),(-.16,-2.5),(-.1,-4),(.1,-4),(.16,-2.5),(.42,-1.4))],fill=(232,234,238,255));c=q(*E_(.62,-2.25));d.text(c,'S',font=F_(190),fill=(255,205,60,255),anchor='mm')
-        R0=B.ring(.04,-1.72,-1.16);a(B.tela(cloth(dec=decal('t2',f)),.12,R0,.08));a(band(B.fit(B.ring(.02,-1.7,-1.24),.06),.04,wh))
-        L=B.ring(.13,-1.8,-1.06,60);L=np.concatenate([L[4:-3]]);a(band(L,.085,D,cyc=False));a(band(L+np.array([0,-.03,.05]),.05,wh,cyc=False))
-        for sx in(-1,1):
-            p=[]
-            for x,z in((.36,-1.82),(.24,-2.1),(.17,-2.5),(.13,-3)):
-                h=g[0].evaluated_get(bpy.context.evaluated_depsgraph_get()).ray_cast(Vector((sx*x,B.cy-2.5,e[2]+z)),Vector((0,1,0)));p.append(tuple(h[1]+Vector((0,-.02,0))) if h[0] else (sx*x,B.cy-.9,e[2]+z))
-            a(tube(p,.045,D,smooth=True))
-            for z_ in(1,2):a(ball(tuple(Vector(p[z_])+Vector((sx*.09,-.03,-.1))),.035,mt,s=(1,.5,1)))
-    elif k==3:
-        def f(d,q,F_):
-            for i in range(-9,10):
-                x=q(i*.24,0)[0];d.rectangle((x-26,0,x+26,1600),fill=(20,22,34,105) if i%2 else (0,0,0,0));d.line((x,0,x,1600),fill=(255,255,255,120),width=5)
-            im=Image.new('RGBA',d._image.size,(0,0,0,0));from_=__import__('PIL.ImageDraw',fromlist=['x']);d2=from_.Draw(im)
-            for j in range(20):
-                y=j*96;d2.rectangle((0,y-26,1600,y+26),fill=(20,22,34,105) if j%2 else (0,0,0,0));d2.line((0,y,1600,y),fill=(255,255,255,120),width=5)
-            d._image.alpha_composite(im);d.rectangle((q(-.012,0)[0],0,q(.012,0)[0],1600),fill=(14,16,26,170))
-        dc=decal('t3',f);M=cloth(dec=dc);R0=B.ring(.05,-1.72,-1.16);a(B.tela(M,.08,R0,.07))
-        for z_ in(-2.02,-2.45):
-            h=g[0].evaluated_get(bpy.context.evaluated_depsgraph_get()).ray_cast(Vector((.0,B.cy-2.5,e[2]+z_)),Vector((0,1,0)))
-            if h[0]:a(cyl(tuple(h[1]+Vector((0,-.012,0))),tuple(h[1]+Vector((0,.01,0))),.035,mat('#f4f4f0',.3,coat=.5),.006,n=24))
-        a(*cuello(B,e,T))
-    elif k==4:
-        def f(d,q,F_):
-            for sx in(-1,1):
-                d.polygon([q(*E_(sx*x,z)) for x,z in((.86,-1.1),(1.1,-2),(1.12,-4),(2,-4),(2,-1.1))],fill=(18,20,30,190));d.line([q(*E_(sx*x,z)) for x,z in((.86,-1.1),(1.1,-2),(1.12,-4))],fill=(255,255,255,255),width=18)
-            d.text(q(*E_(0,-2.62)),'07',font=F_(330),fill=(250,250,252,255),anchor='mm',stroke_width=12,stroke_fill=(20,22,34,255));d.text(q(*E_(.42,-2.12)),'VÓRTICE',font=F_(44),fill=(250,250,252,255),anchor='mm')
-        R0=B.ring(.04,-1.66,-1.2,v=.28);a(B.tela(cloth(dec=decal('t4',f),r=.5,sheen=.1,weave=60),.06,R0,.05));a(band(B.fit(R0,.065),.045,wh))
-    elif k==5:
-        def f(d,q,F_):d.polygon([q(*E_(x,z)) for x,z in((-.5,-1.2),(-.4,-1.75),(-.06,-3.1),(.06,-3.1),(.4,-1.75),(.5,-1.2))],fill=(244,246,250,255))
-        R0=B.ring(.04,-1.7,-1.16);a(B.tela(cloth(dec=decal('t5',f),r=.75,sheen=.15,weave=90),.1,R0,.04));dg=lambda:g[0].evaluated_get(bpy.context.evaluated_depsgraph_get())
-        def on(x,z,o=.02):
-            h=dg().ray_cast(Vector((x,B.cy-2.5,e[2]+z)),Vector((0,1,0)));return Vector((x,(h[1].y if h[0] else B.cy-.8)-o,e[2]+z))
-        for sx in(-1,1):
-            P_=[(.44,-1.52),(.78,-1.86),(.66,-1.98),(.74,-2.04),(.07,-3.12),(.05,-3.05),(.36,-1.8)];bm=bmesh.new();v=[bm.verts.new(on(sx*x,z,.045)) for x,z in P_];bm.faces.new(v);bmesh.ops.triangulate(bm,faces=bm.faces);bmesh.ops.subdivide_edges(bm,edges=bm.edges[:],cuts=3)
-            for q in bm.verts:q.co=on(q.co.x,q.co.z-e[2],.05)
-            o=bm_obj(bm,cloth('#b4b4b4',weave=90,sheen=.1));z=o.modifiers.new('s','SOLIDIFY');z.thickness=.04;z.offset=0;a(o)
-        a(*cuello(B,e,wh,.9));red=cloth('#b0202e',0,.4,.1,200)
-        bm=bmesh.new();w=[(-.1,-1.62),(.1,-1.62),(.075,-1.82),(-.075,-1.82)];v=[bm.verts.new(on(x,z,.1)) for x,z in w];bm.faces.new(v);o=bm_obj(bm,red);o.modifiers.new('s','SOLIDIFY').thickness=.09;o.modifiers.new('b','BEVEL').width=.03;a(o)
-        bm=bmesh.new();w=[(-.07,-1.8),(.07,-1.8),(.17,-2.9),(0,-3.1),(-.17,-2.9)];v=[bm.verts.new(on(x,z,.06)) for x,z in w];bm.faces.new(v);o=bm_obj(bm,red);o.modifiers.new('s','SOLIDIFY').thickness=.04;a(o)
-    return g
+    import ropa;return ropa.top(k)
 def cuello(B,e,ma,k=1):
     """cuello de camisa: banda que sube y cae en dos puntas"""
     out=[]

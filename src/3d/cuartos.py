@@ -142,7 +142,7 @@ def tienda():
         tar(-2,34,-36,-22,'#46d977','');SL.append(dict(c='desk',n=2,x=7,y=-29,z=1.2,w=0,rot=0,paso=0));SL.append(dict(c='chair',n=3,x=25,y=-29,z=1.2,w=20,rot=0))
         # rincón del cuarto, pared izquierda
         with at((-X,-22,0),(0,0,90)):box((0,-1.6,28),(28,3.6,3.6),mat('#1b2333'),.06);text('CUARTO',2.1,(0,-3.45,27.3),mat('#ffffff',e=2),d=.06);box((0,-3.2,26),(28,.3,.25),G('#46d977'),0);[(box((0,-2.4,z-.2),(27,4.4,.4),wd(),.03),box((0,-4.65,z-.35),(27,.12,.9),nv,0)) for z in(8.6,14.6)];box((0,-2.4,.9),(27,4.6,1.8),mat('#2a2f3a'),.05);[box((s*13.8,-2.4,13),(.5,4.8,26),wd(),.05) for s in(-1,1)]
-        for u,z,an,c,k in((-8,14.6,10,'plant',2),(4,14.6,8,'led',2),(-8,8.6,10,'dec',3),(5,8.6,14,'pet',2),(0,20.4,24,'neon',2)):SL.append(dict(c=c,n=k,x=-X+2.4,y=-22+u,z=z,w=an,rot=90))
+        for u,z,an,c,k in((-8,14.6,10,'plant',2),(4,14.6,8,'led',2),(-8,8.6,10,'dec',3),(5,8.6,14,'plant',1),(0,20.4,24,'neon',2)):SL.append(dict(c=c,n=k,x=-X+2.4,y=-22+u,z=z,w=an,rot=90))
         SL.append(dict(c='wall',n=2,x=-X+2.4,y=-22,z=2,w=22,rot=90))
         box((-X+6,-43,.3),(11,10,.5),mat('#d5d8de'),.05);SL.append(dict(c='rug',n=1,x=-X+6,y=-43,z=.6,w=9,rot=90));tope(-X,-X+11.6,-48,-38)
         SL.append(dict(c='light',n=2,x=41,y=-27,z=0,w=9,rot=-30))
