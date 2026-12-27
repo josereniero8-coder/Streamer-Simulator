@@ -17,8 +17,8 @@ const appDe=t=>t==='web'||SITES[t]?'web':Object.keys(APPS).find(k=>APPS[k][0]===
  apD=k=>k==='web'&&Object.keys(SITES).some(siD);
 const slug=()=>S.name.normalize('NFD').replace(/[^\w]/g,'').toLowerCase()||'canal',urlDe=t=>t==='web'?'inicio':t==='canal'?'livaro.sim/'+(S.reg?slug():'registro'):SITES[t][3]+(t==='tienda'&&sub.c?'/'+(SHN[sub.c]||'').toLowerCase():'');
 // ---- ventanas: AB programas abiertos, WT pestañas de la Web, WL la última página, FLO ventana sin maximizar, INI menú de inicio
-let AB=[],WT=['web'],WL='web',FLO=0,INI=0;
-function anotaV(t){INI=0;if(!t||t==='pc'||!enMon(t))return;const k=appDe(t);if(!AB.includes(k))AB.push(k);if(k==='web'){WL=t;if(!WT.includes(t)){WT.push(t);const mx=clamp(Math.floor((($('#sheet').clientWidth||480)-174)/122),1,5);while(WT.length>mx)WT.splice(WT[0]===t?1:0,1)}}}
+let AB=[],WT=['web'],WL='web',FLO=1,INI=0,FILAS=0;
+function anotaV(t){INI=0;if(!t||t==='pc'||!enMon(t))return;const k=appDe(t);if(!AB.includes(k))AB.push(k);if(k==='web'){WL=t;if(!WT.includes(t)){WT.push(t);const mx=clamp(Math.floor((($('#sheet').clientWidth||700)*(FLO?.88:1)-220)/132),1,6);while(WT.length>mx)WT.splice(WT[0]===t?1:0,1)}}}
 function cierraV(t){const k=appDe(t);AB=AB.filter(a=>a!==k);if(k==='web'){WT=['web'];WL='web'}}
 const abreA=k=>k==='web'?'tab:'+(AB.includes('web')?WL:'web'):'tab:'+APPS[k][0];
 // barra de título: en la Web lleva las pestañas
@@ -41,7 +41,7 @@ const FC={},fonC=i=>{const k=i+(i===7?'c'+S.col:'');if(!FC[k]){const v=cvs(1024,
 let FW='';function ponFon(){const u=fonU(S.fon);if(u!==FW){FW=u;$('#rot').style.setProperty('--fw',`url(${u})`)}}
 // lo que se ve en el monitor desde el cuarto: el mismo fondo y los mismos íconos
 function escri(x,solo){x.drawImage(fonC(S.fon),0,0,512,288);if(solo)return;const a=S.T.mon?14:80,cu=S.T.mon>2,y=cu?226:258,ico=(c,d,X,Y,w)=>{const g=x.createLinearGradient(0,Y,0,Y+w);g.addColorStop(0,c[0]);g.addColorStop(1,c[1]);x.fillStyle=g;x.beginPath();x.roundRect(X,Y,w,w,w*.22);x.fill();x.save();x.translate(X+w*.18,Y+w*.18);x.scale(w*.0267,w*.0267);x.strokeStyle='#fff';x.lineWidth=1.9;x.lineCap=x.lineJoin='round';x.stroke(new Path2D(d));x.restore()};
- const L=[...Object.values(APPS).map(q=>[q[1],q[2],q[3]]),...juegosE().map(g=>[g.n,SITES.jue[1],SITES.jue[2]])],n=cu?3:4;L.forEach(([t,c,d],i)=>{const X=a+(i/n|0)*70,Y=(cu?44:12)+i%n*60;ico(c,d,X+12,Y,34);x.fillStyle='#fff';x.font='600 11px Rubik,sans-serif';x.textAlign='center';x.fillText(t.length>11?t.slice(0,10)+'…':t,X+29,Y+47)});
+ const L=[...Object.values(APPS).map(q=>[q[1],q[2],q[3]]),...juegosE().map(g=>[g.n,SITES.jue[1],SITES.jue[2]])],n=FILAS||(cu?4:5);L.forEach(([t,c,d],i)=>{const X=a+(i/n|0)*50,Y=(cu?38:8)+i%n*47;ico(c,d,X+10,Y,24);x.fillStyle='#fff';x.font='600 7.5px Rubik,sans-serif';x.textAlign='center';x.fillText(t.length>12?t.slice(0,11)+'…':t,X+22,Y+34)});
  x.fillStyle='#e9eef7f0';x.fillRect(0,y,512,30);x.fillStyle='#1768c4';for(let i=0;i<3;i++)x.fillRect(196+i%2*9,y+7+(i>>1)*9,7,7);x.beginPath();x.arc(208.5,y+19.5,3.7,0,7);x.fill();Object.values(APPS).forEach((q,i)=>ico(q[2],q[3],226+i*30,y+4,22));x.fillStyle='#1c2430';x.font='600 11px Rubik,sans-serif';x.textAlign='right';x.fillText(HORA(),S.T.mon?502:434,y+13);x.fillText('Día '+S.m,S.T.mon?502:434,y+25);x.textAlign='left'}
 const HORA=()=>['23:50','21:00','15:00','09:00'][S.time]||'09:00',juegosE=()=>GAMES.filter(g=>g.id!=='chat'&&S.games.includes(g.id));
 const fondoUI=()=>{const g=(a,cur,ex='')=>`<div class="fons">${ex}${FON.map(([n],i)=>`<button class="${cur===i?'on':''}" data-a="${a}:${i}"><img src="${fonU(i,256)}" alt="" width="256" height="144">${n}</button>`).join('')}</div>`;return`<p class="sec">Monitor principal</p>${g('fon',S.fon)}${S.T.mon===4?`<p class="sec">Segundo monitor</p>${g('fon2',S.fon2-1,`<button class="${S.fon2?'':'on'}" data-a="fon2:-1"><span class="fch">${gli(SITES.gente[2])}</span>Chat del canal</button>`)}`:''}`};
