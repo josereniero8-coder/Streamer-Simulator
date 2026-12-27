@@ -65,7 +65,7 @@ function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)ret
 const ST=[['Ánimo','mood'],['Salud','health'],['Carisma','car'],['Habilidad','skill']];
 const phase=()=>{const r=S.time/free();return r>.7?0:r>.35?1:r>0?2:3};
 const lastL=()=>{const l=S.log[S.log.length-1];return l?l.t:''};
-function hud(){$('#top .pf').innerHTML=`${face('me',S.mood)}<div class="g"><h1>${esc(S.name||'Canal nuevo')}</h1><p>${fmt(S.fol)} seguidores</p></div><div class="m"><div class="big ${S.money<0?'neg':''}">${usd(S.money)}</div><p>Semana ${S.m}</p></div>`;$('#sm').textContent=usd(S.money);$('#sm').className=S.money<0?'neg':'';
+function hud(){$('#top .pf').innerHTML=`${face('me',S.mood)}<div class="g"><h1>${esc(S.name||'Canal nuevo')}</h1><p>${fmt(S.fol)} ${S.fol>=1e4?'segs.':'seguidores'}</p></div><div class="m"><div class="big ${S.money<0?'neg':''}">${usd(S.money)}</div><p>${S.fol<1e4&&S.m>99?'Sem.':'Semana'} ${S.m}</p></div>`;$('#sm').textContent=usd(S.money);$('#sm').className=S.money<0?'neg':'';
  if(lastM!==null&&Math.round(S.money-lastM)&&S.name)float((S.money>lastM?'+':'')+usd(S.money-lastM),S.money>lastM?'up':'dn');lastM=S.money;
  if(!$('#stats .need'))$('#stats').innerHTML=ST.slice(0,2).map(([n,k])=>`<div class="need" role="img">${ic(k)}<div class="bar"><i></i></div></div>`).join('');
  document.querySelectorAll('#stats .need').forEach((e,x)=>{const[n,k]=ST[x];e.setAttribute('aria-label',`${n}: ${Math.round(S[k])} %`);e.querySelector('.bar i').style.width=S[k]+'%';e.classList.toggle('low',S[k]<25);e.classList.toggle('mid',S[k]>=25&&S[k]<50)});
