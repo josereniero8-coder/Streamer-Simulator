@@ -96,7 +96,7 @@ async function tienda(e){let L=TIENDA;if(!L){L=await lug('tienda');await L.luz(0
   L.zona('sec:mipc','Hablar con el vendedor',2.3,4.5,.9,1.9,4.9,6,[3.4,4.35],[3.4,1.45,5.5]);L.zona('casa','Volver a casa',-1.6,1.6,0,2.4,D.D-.15,D.D+.1,[0,D.D-.8],[0,1.4,D.D]);if(e.vendedor){const t=new T.CanvasTexture(e.vendedor);t.colorSpace=T.SRGBColorSpace;t.generateMipmaps=false;t.minFilter=T.LinearFilter;const v=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:t,transparent:true,alphaTest:.02}));v.scale.setScalar(.72);v.position.set(3.4,1.32,5.72);L.g.add(v);L.vend=v}L.envT=L.ambiente([0,1.6,3])}return L}
 // ===== MOVERSE =====
 const YO={x:0,z:2.4,yaw:0,pit:-.08,vx:0,vz:0,paso:0},JOY={x:0,y:0};let ruta=null,cine=null,fijo=null,reloj=0,cerca=null,fov=60,corr=0;
-const nace=()=>{const D=ACT.d;if(lugar==='casa'){YO.x=-.55;YO.z=Math.min(D.D-1,2.7);YO.yaw=-.12;YO.pit=-.13}else{YO.x=0;YO.z=D.D-1.1;YO.yaw=0;YO.pit=-.03}ruta=null;fijo=null;cine=null};
+const nace=()=>{const D=ACT.d;if(lugar==='casa'){YO.x=-.55;YO.z=Math.min(D.D-1,2.7);YO.yaw=-.12;YO.pit=-.24}else{YO.x=0;YO.z=D.D-1.1;YO.yaw=0;YO.pit=-.03}ruta=null;fijo=null;cine=null};
 function entrar(L){if(ACT)ES.remove(ACT.g);ACT=L;ES.add(L.g);ES.environment=L.envT;ES.environmentIntensity=1.15;SOL.intensity=L===TIENDA?.9:[1.1,1.2,.7,.35][L.fase];SOL.color.set(L.fase>1?'#ffd9a8':'#fff1dc')}
 const RA=.24,choca=(x,z,r=RA)=>{const D=ACT.d;if(x<-D.W/2+r||x>D.W/2-r||z<r||z>D.D-r)return true;for(const l of[ACT.cho,ACT.dyn])for(const[a,b,c,d]of l)if(x>a-r&&x<b+r&&z>c-r&&z<d+r)return true;return false};
 // camino hasta un punto (cuadrícula de 15 cm)
@@ -113,9 +113,13 @@ function mover(dt){let dx=0,dz=0,v=0;if(cine||fijo){return}
  else{const j=Math.hypot(JOY.x,JOY.y);if(j>.08){const s=Math.min(1,j)*2.6,c=Math.cos(YO.yaw),n=Math.sin(YO.yaw);dx=(JOY.x*c+JOY.y*n)/j*s;dz=(-JOY.x*n+JOY.y*c)/j*s}}
  YO.vx+=(dx-YO.vx)*Math.min(1,dt*12);YO.vz+=(dz-YO.vz)*Math.min(1,dt*12);const nx=YO.x+YO.vx*dt,nz=YO.z+YO.vz*dt;const dentro=choca(YO.x,YO.z);if(dentro||!choca(nx,YO.z))YO.x=nx;else YO.vx=0;if(dentro||!choca(YO.x,nz))YO.z=nz;else YO.vz=0;const D=ACT.d;YO.x=cl(YO.x,-D.W/2+.2,D.W/2-.2);YO.z=cl(YO.z,.2,D.D-.2);const m=Math.hypot(YO.vx,YO.vz);YO.paso+=m*dt*5.2}
 const RY=new T.Raycaster();
-function mirar(){// lo que tienes delante
- if(!ACT||ruta||fijo||cine)return ruta||fijo||cine?null:cerca;let m=null,b=1e9;const f=new V3(-Math.sin(YO.yaw),0,-Math.cos(YO.yaw));for(const u of ACT.usa){const c=u.position,s=u.geometry.parameters,px=cl(YO.x,c.x-s.width/2,c.x+s.width/2),pz=cl(YO.z,c.z-s.depth/2,c.z+s.depth/2),d=Math.hypot(px-YO.x,pz-YO.z);if(d>1.75)continue;const a=c.x-YO.x,e=c.z-YO.z,l=Math.hypot(a,e)||1,co=(a*f.x+e*f.z)/l;if(co<.55)continue;const q=d+(1-co)*2.2;if(q<b){b=q;m=u}}return m}
-function toca(x,y){if(!ACT||fijo||cine)return null;RY.setFromCamera(new T.Vector2(x/W*2-1,1-y/H*2),CAM);const h=RY.intersectObjects(ACT.usa.map(u=>(u.material.visible=true,u)),false);ACT.usa.forEach(u=>u.material.visible=false);if(!h.length)return null;const o=h[0].object.userData;return o.id}
+const zonas=(x,y)=>{RY.setFromCamera(PV.set(x,y),CAM);for(const u of ACT.usa)u.material.visible=true;const h=RY.intersectObjects(ACT.usa,false)[0];for(const u of ACT.usa)u.material.visible=false;return h},PV=new T.Vector2();
+function mirar(){// lo que señala el puntito del centro, con un poco de tolerancia
+ if(!ACT||ruta||fijo||cine)return null;const L=lugar==='casa'?9:4.5;for(const[a,b]of[[0,0],[0,-.07],[0,.07],[-.035,0],[.035,0]]){const h=zonas(a,b);if(h&&h.distance<L)return h.object}return null}
+// rectángulo (en puntos de pantalla) que ocupa la imagen del monitor cuando te sientas con la pose q
+function caja(q){const o=MON.p;if(!o||!CASA?.cosas.mon||!E)return null;const P=pose(q),c=CAM.clone();c.position.copy(P.p);c.quaternion.copy(mirada(P.p,P.m));c.setViewOffset(W,H,P.ox,P.oy,W,H);c.updateMatrixWorld(true);o.updateWorldMatrix(true,false);const A=o.geometry.attributes.position,V=[];for(let i=0;i<A.count;i++){const v=new V3().fromBufferAttribute(A,i).applyMatrix4(o.matrixWorld).project(c);V.push([(v.x+1)/2*W,(1-v.y)/2*H])}const X=V.map(v=>v[0]),l=Math.min(...X),r=Math.max(...X),m=(l+r)/2;// en los curvos manda la altura del centro
+ let ds=Math.min(...X.map(x=>Math.abs(x-m)))+2;const Y=V.filter(v=>Math.abs(v[0]-m)<=ds).map(v=>v[1]);return{x:l,y:Math.min(...Y),w:r-l,h:Math.max(...Y)-Math.min(...Y)}}
+function toca(x,y){if(!ACT||fijo||cine)return null;const h=zonas(x/W*2-1,1-y/H*2);return h?h.object.userData.id:null}
 // cámara de cine: sentarse frente al monitor
 function pose(q){const M=MS[E.T.mon],c=CASA.cosas.mon.position,y=DZ+MH[E.T.mon]*M/10,an=[.348,.51,.586,.782,.782][E.T.mon]*M,al=[.268,.29,.331,.327,.327][E.T.mon]*M,z=c.z+[.1,.02,.02,.02,.02][E.T.mon],asp=W/H,t=Math.tan(gr(fov/2));
  // q.w: parte del ancho de la pantalla que ocupa el monitor; q.x: dónde queda su centro (0..1)
@@ -135,7 +139,7 @@ function paso(dt,t,ver){reloj=t;if(!listo||!ACT)return;mover(dt);const c=mirar()
  camara(dt);if(ver!==false)R.render(ES,CAM)}
 function talla(w,h,dpr){W=w;H=h;R.setPixelRatio(dpr);R.setSize(w,h,false);CAM.aspect=w/h;fov=w/h>1.9?50:56;CAM.fov=fov;CAM.updateProjectionMatrix()}
 async function init(c,o){cv=c;cb=o;CALMA=o.calma?1:0;R=new T.WebGLRenderer({canvas:c,antialias:true,powerPreference:'high-performance'});R.toneMapping=T.NeutralToneMapping;R.toneMappingExposure=1;ES=new T.Scene;ES.background=new T.Color('#0d1222');SOL=new T.DirectionalLight('#fff',1);SOL.position.set(-1.6,2.2,2);ES.add(SOL);CAM=new T.PerspectiveCamera(58,2,.04,80);MAN=await mancha();HAZ=tex(lienzo(128,128,x=>{const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'#fff');g.addColorStop(.35,'#7a7a7a');g.addColorStop(1,'#000');x.fillStyle=g;x.fillRect(0,0,128,128)}));c.addEventListener('webglcontextlost',e=>e.preventDefault());c.addEventListener('webglcontextrestored',()=>{for(const L of[CASA,TIENDA])if(L)L.envT=L.ambiente([0,1.3,2]);if(ACT){ES.environment=ACT.envT}});listo=1}
-window.MUNDO={init,talla,paso,casa,ir,toca,sentar,parar,pantalla,T,modelo,
+window.MUNDO={init,talla,paso,casa,ir,toca,caja,sentar,parar,pantalla,T,modelo,
  async tienda(e){const L=await tienda(e);lugar='tienda';entrar(L);cerca=null;cb.cerca?.(null);nace()},volver(){if(!CASA)return;lugar='casa';entrar(CASA);cerca=null;cb.cerca?.(null);nace();YO.x=CASA.d.p;YO.z=CASA.d.D-.9;YO.yaw=0},
  joy(x,y){JOY.x=x;JOY.y=y},gira(a,b){if(cine||fijo)return;ruta=null;YO.yaw-=a;YO.pit=cl(YO.pit-b,-1.1,.9)},alto(){ruta=null},cae:id=>{const g=ACT?.cosas[id];g&&cae(ACT,g)},
  corre(x){PX=x},vendedor(){const v=ACT?.vend;if(v)v.material.map.needsUpdate=true},mirar3(m,p){if(!ACT)return;ruta={p:p&&Math.hypot(YO.x-p[0],YO.z-p[1])>.4?camino(...p)||[]:[],mira:m,t:0}},
