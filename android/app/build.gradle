@@ -1,0 +1,15 @@
+plugins { id 'com.android.application' }
+// La versión sale de window.VER en src/build-app.py. La firma vive fuera del repositorio: -Pfirma=/ruta/firma.properties
+def ver = (file('../../src/build-app.py').text =~ /window\.VER="(\d+)"/)[0][1] as int
+def firma = new Properties()
+if (project.hasProperty('firma')) file(project.property('firma')).withInputStream { firma.load(it) }
+android {
+    namespace 'com.simuladordestreamer.juego'
+    compileSdk 36
+    defaultConfig { applicationId 'com.simuladordestreamer.juego'; minSdk 26; targetSdk 36; versionCode ver; versionName '0.' + ver }
+    signingConfigs { subida { if (firma.archivo) { storeFile file(firma.archivo); storePassword firma.clave; keyAlias firma.alias; keyPassword firma.clave } } }
+    buildTypes { release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'); if (firma.archivo) signingConfig signingConfigs.subida } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    androidResources { noCompress 'glb', 'bin', 'webp', 'woff2' }
+    bundle { language { enableSplit false } }
+}

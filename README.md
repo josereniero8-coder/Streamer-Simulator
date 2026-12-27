@@ -59,3 +59,7 @@ Lo que va sobre la estantería y la mesita (`src/3d/repi.py`, modelos `3d/repi*.
 | Público y aplausos | 397434, 138111 | FoolBoyMedia, snakebarney |
 | Pájaros, ciudad y grillos | 207120, 394913, 202749 | ahill86, nikviolinist97, rayjensen |
 | Heladera y reloj | 413566, 256544 | p0lter, Kodack |
+
+## App de Android
+
+`android/` es la app para Play Store: muestra el mismo juego, con todos los archivos adentro y sin internet. Después de compilar el juego: `python3 android/prepara.py` y, en `android/`, `gradle -Pfirma=<firma.properties> :app:bundleRelease`. La clave de firma no está en el repositorio.
