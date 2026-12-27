@@ -28,12 +28,12 @@ function menuUI(){const c=S.name;$('#menu').innerHTML=`<div class="mt0"><img src
 // ---- ir a los lugares
 const velo=(t,f)=>{const v=$('#velo');v.textContent=t||'';v.classList.add('on');setTimeout(async()=>{try{await f()}catch(e){console.warn('sin cargar',e);toast('No se pudo cargar. Revisa tu conexión.')}finally{setTimeout(()=>v.classList.remove('on'),t?420:120)}},230)};
 // cada panel lleva la cámara a su sitio
-// ---- encendido: cada vez que te sientas la PC está apagada; al levantarte se apaga, con todas sus luces
+// ---- encendido: la PC sigue como la dejaste al levantarte; solo se apaga desde ella misma (Inicio, Apagar)
 let PCON=0,BOOT=0;const luzPC=()=>PCON||BOOT||MEN?1:0;let luzA=-1;
 function pcEst(){const c=$('#app').classList;c.toggle('pcoff',!PCON);$('#boot').classList.toggle('b',!!BOOT);p3T=p3U=0}
 function apaga(){if(BOOT)clearTimeout(BOOT);if(PCON)sfx('tap');PCON=BOOT=0;AB=[];WT=['web'];WL='web';INI=0;pcEst()}
 function enciende(ya){if(PCON||BOOT&&!ya)return;const f=()=>{BOOT=0;PCON=1;pcEst();if(tab)SPL=''};if(ya){clearTimeout(BOOT);return f()}sfx('pc');BOOT=setTimeout(f,CALM?250:1700);pcEst()}
-function lleva(t){const M=M3();if(!M)return;const ap=$('#app').classList,mon=enMon(t);ap.toggle('mon',mon);if(!mon){ap.remove('ya');if(!LV)apaga()}if(!t){LADO=0;M.corre(0);if(M.sentado&&!LV)M.parar();return}if(mon){pantallaMon();M.corre(0);if(M.sentado&&ap.contains('ya'))return;M.sentar(poseP(),.75).then(()=>{if(enMon(tab)&&!LV)ap.add('ya')})}else if(M.sentado)M.parar().then(()=>{if(tab===t)M.corre(anchoP()/2)});else M.corre(anchoP()/2)}
+function lleva(t){const M=M3();if(!M)return;const ap=$('#app').classList,mon=enMon(t);ap.toggle('mon',mon);if(!mon){ap.remove('ya')}if(!t){LADO=0;M.corre(0);if(M.sentado&&!LV)M.parar();return}if(mon){pantallaMon();M.corre(0);if(M.sentado&&ap.contains('ya'))return;M.sentar(poseP(),.75).then(()=>{if(enMon(tab)&&!LV)ap.add('ya')})}else if(M.sentado)M.parar().then(()=>{if(tab===t)M.corre(anchoP()/2)});else M.corre(anchoP()/2)}
 const USO={pc:()=>open('pc'),cama:()=>next(),armario:()=>{vs='ropa';open('vida')},logros:()=>{vs='logros';open('vida')},puerta:()=>{LADO=1;open('act')},gato:()=>gato(),cajas:()=>abreCajas()};
 function usar(id){if(!id||LV||MG.on)return;audio();USO[id]?.()}
 function ve(id){const M=M3();if(!M)return usar(id);if(!M.ir(id,()=>usar(id)))usar(id)}

@@ -2,7 +2,7 @@
 # Cada lugar: <n>.glb (m muebles, w paredes, f piso, t techo, a ventana) + <n>-m-dia/noche.webp (muebles ya iluminados) + <n>-l-dia/noche.webp (luz de paredes, piso y techo) + <n>.json (choques y medidas)
 import sys;ARG=sys.argv[1:];sys.argv=['x',ARG[0]]
 import glb;from glb import *
-import room
+import room,detalle as dt
 from room import libros,cajas,repisa,OAK,NOG,fabric
 for k_ in('cyl','box','ring','lathe'):setattr(room,k_,getattr(glb,k_+'2'))
 box,cyl,ring,lathe=box2,cyl2,ring2,lathe2
@@ -72,9 +72,16 @@ def casa(n):
     a=tomar(lambda:[box((-X-4,c,z+h/2),(.1,wd*1.9,h*1.7),mat('#ffffff',e=1),0) for p,c,wd,z,h in q['v']],'a')
     LA=[]
     def sueltos(): # lo que se puede mover va aparte, con su propia textura
-        cama(X-5.6,-9.2,0,'#7c8fae','#e6e9ee');armario(-X+3.2,-31,90,OAK,10);trofeos(X-1.6,-27,-90);cajas(X-6,-D+4.5)
-        box((X-13,-2.0,2.2),(3.4,3.2,4.4),wood(*OAK),.08);soft((X-13,-2,6.6),(1.8,1.8,2.2),mat('#fff1d6',e=.6),.5);cyl((X-13,-2,4.4),(X-13,-2,5.6),.3,mat('#c9a24a'))
+        dt.cama(X-5.6,-9.2,'#7f93b5','#dfa564');dt.armario(-X+3.2,-31,90);dt.repisa(X-1.6,-27,-90);dt.cajas(X-6,-D+4.5);dt.mesita(X-13,-2.0)
+    def muebles0():
+        dt.zocalos(X,D,px,fr);dt.puerta(px,D,fr);cu=dt.tela('#6f86ad','#5d739a',60,.7)
+        for p,c,wd,z,h in q['v']:
+            dt.ventana0(X,c,wd,z,h,fr);dt.radiador(X,c);cyl((-X+.95,c-wd/2-3.4,z+h+1.35),(-X+.95,c+wd/2+3.4,z+h+1.35),.15,mat('#3d4148',.4))
+            for s in(-1,1):dt.cortina(X,c,wd,z,h,cu,s);ball((-X+.95,c+s*(wd/2+3.5),z+h+1.35),.3,mat('#3d4148',.4),n=10);box((-X+.4,c+s*(wd/2+2.6),z+h+1.35),(.9,.2,.2),mat('#3d4148',.4),.03)
+        dt.enchufe((-14,-.02,3),'y',2);dt.enchufe((6.6,-.02,3),'y',2);dt.enchufe((px+6.6,-D,11),'-y',1);dt.enchufe((X,-20,3),'x',1)
+        dt.lampara(0,-D*.5,H);LA.append((0,-D*.5,H-4));tope(X-10.6,X,-17.6,0);tope(-X,-X+6,-36.2,-25.8);tope(X-3,X,-32,-22);tope(X-9,X,-D,-D+7);tope(X-15,X-11,-4,0)
     def muebles():
+        if n==0:return muebles0()
         for x0,x1,y0,y1 in((-X,X,-.12,0),(-X,px-4.8,-D,-D+.12),(px+4.8,X,-D,-D+.12)):box(((x0+x1)/2,(y0+y1)/2,.55),(x1-x0,y1-y0,1.1),fr,0)
         for s in(-1,1):box((s*(X-.06),-D/2,.55),(.12,D,1.1),fr,0)
         for s in(-1,1):box((px+s*4.65,-D+.05,10.6),(.5,.5,21.2),fr,.04)
@@ -153,6 +160,16 @@ def quitar_ruido(im,R_,path,q):
     M=bpy.data.materials.new('d');M.use_nodes=True;t=M.node_tree;t.nodes.clear();e=t.nodes.new('ShaderNodeEmission');i=t.nodes.new('ShaderNodeTexImage');i.image=im;i.interpolation='Closest';o=t.nodes.new('ShaderNodeOutputMaterial');t.links.new(i.outputs[0],e.inputs[0]);t.links.new(e.outputs[0],o.inputs[0]);me.materials.append(M);ob=bpy.data.objects.new('p',me);ig.collection.objects.link(ob)
     c=bpy.data.cameras.new('c');c.type='ORTHO';c.ortho_scale=2;co=bpy.data.objects.new('c',c);co.location=(0,0,2);ig.collection.objects.link(co);ig.camera=co;ig.render.engine='CYCLES';ig.cycles.samples=1;ig.cycles.use_denoising=True;ig.cycles.denoiser='OPENIMAGEDENOISE';ig.cycles.pixel_filter_type='BOX';ig.cycles.filter_width=.01;ig.render.resolution_x=ig.render.resolution_y=R_;ig.view_settings.view_transform='Standard';ig.view_settings.look='None';ig.render.image_settings.file_format='PNG';ig.render.image_settings.color_mode='RGB';ig.render.image_settings.compression=30;ig.render.filepath=path+'.png';ig.view_settings.exposure=-1;bpy.ops.render.render(write_still=True,scene='d')
     from PIL import Image;Image.open(path+'.png').save(path+'.webp',quality=q,method=6);os.remove(path+'.png');bpy.context.window.scene=bpy.data.scenes[0];bpy.data.scenes.remove(ig)
+GR=os.environ.get('GRUPO')
+def relleno(A,n=28):
+    """lo que queda dentro de otra pieza sale negro y mancha los bordes: se tapa con el color de al lado"""
+    m=A[...,:3].max(-1)<2e-3;x=m.copy()
+    for d in((1,0),(-1,0),(0,1),(0,-1)):x|=np.roll(m,d,(0,1))
+    m=x
+    for _ in range(n):
+        v=(~m).astype(np.float32);s=np.zeros_like(A[...,:3]);c=np.zeros(m.shape,np.float32)
+        for d in((1,0),(-1,0),(0,1),(0,-1)):w=np.roll(v,d,(0,1));s+=np.roll(A[...,:3],d,(0,1))*w[...,None];c+=w
+        k=m&(c>0);A[k,:3]=s[k]/c[k][:,None];m=m&~k
 def hornear_luz(nm,q,modo):
     s=bpy.data.scenes[0];O=q['o'];W,D,H=q['W'],q['D'],q['H'];dia=modo=='dia';T=nm=='tienda'
     for o in list(s.objects):
@@ -162,7 +179,7 @@ def hornear_luz(nm,q,modo):
     for p,c,wd,z,h in q['v']:
         if p=='i':
             area((-W/2-1.2,c,z+h/2),(0,c,z+h/2-(3 if dia else 0)),wd,(wd*h*(95 if dia else 5)),'#eaf1ff' if dia else '#6f86d8',sy=h)
-            if dia:
+            if dia and nm!='c0': # en c0 el sol lo pone el juego, con sombras de verdad
                 l=bpy.data.lights.new('s','SUN');l.energy=5;l.angle=.03;l.color=(1,.88,.68);o=bpy.data.objects.new('s',l);s.collection.objects.link(o);o.rotation_mode='QUATERNION';o.rotation_quaternion=Vector((1,.32,-.62)).to_track_quat('-Z','Y') if not any(k.name.startswith('s') and k!=o and k.type=='LIGHT' and k.data.type=='SUN' for k in s.objects) else Vector((1,.32,-.62)).to_track_quat('-Z','Y')
         else:area((0,-D-1,14),(0,0,8),60,60*27*(30 if dia else 3),'#eaf1ff' if dia else '#6f86d8',sy=26)
     suns=[o for o in s.objects if o.type=='LIGHT' and o.data.type=='SUN'];[bpy.data.objects.remove(o) for o in suns[1:]]
@@ -173,10 +190,11 @@ def hornear_luz(nm,q,modo):
             l=bpy.data.lights.new('b','POINT');l.energy=A*(.55 if dia else 6.2)/len(q['lamp']);l.color=(1,.80,.56);l.shadow_soft_size=1.6;o=bpy.data.objects.new('b',l);s.collection.objects.link(o);o.location=(x,y,z)
     if not T:area((0,-D*.55,H-1),(0,-D*.55,0),min(W,D)*.6,A*(3.2 if dia else .9),'#fff6ea' if dia else '#ffd9a8') # relleno suave
     s.render.engine='CYCLES';s.cycles.device='CPU';s.render.threads_mode='FIXED';s.render.threads=int(os.environ.get('TH','1'));s.cycles.samples=SPP;s.cycles.use_denoising=False;s.cycles.max_bounces=6;s.cycles.diffuse_bounces=5;s.cycles.sample_clamp_indirect=8
-    esc=1
-    for grupo,L,R_ in(('l',[O['w'],O['f'],O['t']],TL),('m',[O['m']],TM//2 if 'b' in O else TM),*([('b',[O['b']],TM)] if 'b' in O else [])):
+    esc=float(os.environ.get('ESC_'+modo,'1')) # con GRUPO se da la escala que imprimió el horneado completo
+    for grupo,L,R_ in(('l',[O['w'],O['f'],O['t']],TL),('m',[O['m']],TM),*([('b',[O['b']],TM*3//2)] if 'b' in O else [])):
         if grupo!='l' and SOLO:continue
-        if 'b' in O:O['b'].hide_render=grupo!='b'
+        if GR and grupo!=GR:continue
+        if 'b' in O:O['b'].hide_render=grupo=='l' or grupo=='m'
         im=bpy.data.images.new(nm+grupo+modo,R_,R_,alpha=False,float_buffer=True);im.colorspace_settings.name='Linear Rec.709'
         for o in L:
             for sl in o.material_slots:
@@ -184,7 +202,7 @@ def hornear_luz(nm,q,modo):
         bpy.ops.object.select_all(action='DESELECT');[o.select_set(True) for o in L];bpy.context.view_layer.objects.active=L[0];bpy.ops.object.bake(type='COMBINED' if grupo!='l' else 'DIFFUSE',pass_filter={'EMIT','DIRECT','INDIRECT','DIFFUSE'} if grupo!='l' else {'DIRECT','INDIRECT'},margin=3 if grupo=='l' else 16,use_clear=True)
         A_=pix(im);y=A_[...,:3].mean(-1)
         if grupo=='l':esc=(.60 if dia else .50)/max(1e-4,float(np.median(y[y>y.max()*.004])));print(nm,modo,'escala',round(esc,4))
-        A_[...,:3]*=esc;x=A_[...,:3];A_[...,:3]=np.where(x>1.1,1.1+(x-1.1)/(1+(x-1.1)/.85),x);im.pixels.foreach_set(A_.ravel());im.update()
+        A_[...,:3]*=esc;x=A_[...,:3];A_[...,:3]=np.where(x>1.1,1.1+(x-1.1)/(1+(x-1.1)/.85),x);relleno(A_);im.pixels.foreach_set(A_.ravel());im.update()
         quitar_ruido(im,R_,f'{OUT}/{nm}-{grupo}-{modo}',84 if grupo!='l' else 88);bpy.data.images.remove(im)
 def copiar_uv(L,ruta):
     """para rehacer solo la luz: usa el mismo acomodo de textura del modelo ya exportado"""
@@ -206,9 +224,9 @@ def copiar_uv(L,ruta):
     print('UV copiado, sin pareja:',mal,flush=True)
 def main():
     for nm in ARG[1:]:
-        t0=time.time();reset();random.seed(5);COL.clear();q=tienda() if nm=='tienda' else casa(int(nm[1]));O=q['o'];reducir(O['m'],45000 if nm=='tienda' else 42000)
+        t0=time.time();reset();random.seed(5);COL.clear();q=tienda() if nm=='tienda' else casa(int(nm[1]));O=q['o'];reducir(O['m'],45000 if nm=='tienda' else 34000 if nm=='c0' else 42000)
         desplegar(O['m'],marg=.0015)
-        if 'b' in O:reducir(O['b'],36000);desplegar(O['b'],marg=.0015)
+        if 'b' in O:reducir(O['b'],62000);desplegar(O['b'],marg=.0015)
         # paredes, piso y techo comparten una textura de luz
         L=[O['w'],O['f'],O['t']];bpy.ops.object.select_all(action='DESELECT')
         for o in L:
@@ -218,6 +236,12 @@ def main():
         if SOLO:copiar_uv(L,f'{OUT}/{nm}.glb')
         for modo in('dia','noche'):hornear_luz(nm,q,modo);print(nm,modo,round(time.time()-t0),flush=True)
         if SOLO:print('LUZ',nm);continue
+        if GR: # cambia solo esa pieza dentro del modelo que ya estaba
+            o=O[GR];M,t,b=nodes(GR);o.data.materials.clear();o.data.materials.append(M)
+            for p in o.data.polygons:p.material_index=0
+            o.name='nueva';[bpy.data.objects.remove(v) for v in list(bpy.data.objects) if v!=o];bpy.ops.import_scene.gltf(filepath=os.environ['BASE']);N=[v for v in bpy.data.objects if v.type=='MESH' and v!=o];bpy.data.objects.remove(next(v for v in N if v.name==GR));o.name=GR;N=[v for v in bpy.data.objects if v.type=='MESH' and v!=o];print('piezas',[v.name for v in N])
+            for v in N:v.data.transform(v.matrix_world);v.matrix_world=Matrix();v.data.transform(Matrix.Scale(10,4))
+            exportar([o,*N],f'{OUT}/{nm}.glb');print('OK',GR);continue
         for k,o in O.items():
             M,t,b=nodes(k);o.data.materials.clear();o.data.materials.append(M)
             for p in o.data.polygons:p.material_index=0
@@ -229,4 +253,4 @@ def uvpant2(o,q):
     u=me.uv_layers.new(name='UVMap');P=[v.co for v in me.vertices];eje=1 if q['v'][0][0]=='i' else 0;isl={}
     for l in me.loops:
         c=me.vertices[l.vertex_index].co;w=min(q['v'],key=lambda v:abs(v[1]-c[eje]));k=1.9 if eje else 80/60;h=1.7 if eje else 40/27;z0=(w[3]+w[4]/2-w[4]*h/2) if eje else -5;u.data[l.index].uv=((c[eje]-w[1])/(w[2]*k)+.5,(c.z-z0)/(w[4]*h))
-main()
+if __name__=='__main__':main()

@@ -31,8 +31,9 @@ def unir(L,nm):
         try:me=bpy.data.meshes.new_from_object(e,preserve_all_data_layers=False,depsgraph=dg)
         except Exception:continue
         if not me or not len(me.polygons):continue
-        me.transform(o.matrix_world);n=bpy.data.objects.new(nm,me);bpy.context.scene.collection.objects.link(n);N.append(n)
+        me.transform(o.matrix_world);N.append(me)
         if o.matrix_world.determinant()<0:me.flip_normals()
+    N=[bpy.data.objects.new(nm,me) for me in N];[bpy.context.scene.collection.objects.link(n) for n in N] # al final: enlazar uno por uno rehace la escena cada vez
     if not N:return None
     bpy.ops.object.select_all(action='DESELECT');[n.select_set(True) for n in N];bpy.context.view_layer.objects.active=N[0]
     if len(N)>1:bpy.ops.object.join()
