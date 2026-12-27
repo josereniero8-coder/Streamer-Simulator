@@ -28,9 +28,9 @@ const PAN={p:null,p2:null},pantalla=(q,c)=>{if(!c)return;let t=PAN[q];if(!t||t.i
 class Lugar{
  constructor(n){this.n=n;this.g=new T.Group();this.cosas={};this.usa=[];this.cho=[];this.anim=[]}
  async casco(){const n=this.n,[g,d]=await Promise.all([modelo(n),datos(n)]);this.d=d;const G=this.s=g;this.pz={};G.traverse(o=>{if(o.isMesh)this.pz[o.name]=o});const{w,f,t}=this.pz;
-  for(const o of[w,f,t]){const p=o.geometry.attributes.position,nr=o.geometry.attributes.normal,u=new Float32Array(p.count*2);o.updateWorldMatrix(true,false);const v=new V3,q=new V3,nm=new T.Matrix3().getNormalMatrix(o.matrixWorld);for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);q.fromBufferAttribute(nr,i).applyMatrix3(nm).normalize();if(Math.abs(q.y)>.7)u.set([v.x,v.z],i*2);else u.set([Math.abs(q.x)>.7?v.z:v.x,v.y],i*2)}o.geometry.setAttribute('uv1',o.geometry.attributes.uv);o.geometry.setAttribute('uv',new T.BufferAttribute(u,2))}
+  for(const o of[w,f,t]){if(o.geometry.attributes.uv1)continue;const p=o.geometry.attributes.position,nr=o.geometry.attributes.normal,u=new Float32Array(p.count*2);o.updateWorldMatrix(true,false);const v=new V3,q=new V3,nm=new T.Matrix3().getNormalMatrix(o.matrixWorld);for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);q.fromBufferAttribute(nr,i).applyMatrix3(nm).normalize();if(Math.abs(q.y)>.7)u.set([v.x,v.z],i*2);else u.set([Math.abs(q.x)>.7?v.z:v.x,v.y],i*2)}o.geometry.setAttribute('uv1',o.geometry.attributes.uv);o.geometry.setAttribute('uv',new T.BufferAttribute(u,2))}
   this.cho=d.c.map(([a,b,c,e])=>[a,b,-e,-c]);this.g.add(G);return this}
- async luz(fase,col,pat,ip,vista){const N=fase>1?'noche':'dia',n=this.n,[tm,tl]=await Promise.all([imagen(U(`${n}-m-${N}.webp`)),imagen(U(`${n}-l-${N}.webp`))]);tl.channel=1;const{m,w,f,t,a}=this.pz,k=n==='tienda'?1.2:[1,.92,1.18,1][fase],ti=new T.Color(['#fff','#ffe9cf','#ffe9d6','#fff'][fase]);
+ async luz(fase,col,pat,ip,vista){const tk=this.tk=(this.tk||0)+1,N=fase>1?'noche':'dia',n=this.n,[tm,tl]=await Promise.all([imagen(U(`${n}-m-${N}.webp`)),imagen(U(`${n}-l-${N}.webp`))]);if(tk!==this.tk)return this;tl.channel=1;const{m,w,f,t,a}=this.pz,k=n==='tienda'?1.2:[1,.92,1.18,1][fase],ti=new T.Color(['#fff','#ffe9cf','#ffe9d6','#fff'][fase]);
   const S=(o,map,c)=>{o.material.dispose?.();o.material=new T.MeshBasicMaterial({map,color:c,lightMap:tl,lightMapIntensity:2*Math.PI*k});o.material.color.multiply(ti)};
   S(w,pat===1?null:patron(pat),new T.Color(col));S(f,ip,new T.Color('#fff'));S(t,null,new T.Color('#fbfaf6'));m.material=new T.MeshBasicMaterial({map:tm,color:new T.Color(1,1,1).multiplyScalar(2*k).multiply(ti)});
   if(a){a.material=new T.MeshBasicMaterial(vista?{map:vista,color:new T.Color(1,1,1).multiplyScalar(fase>2?.8:fase>1?.95:1.7)}:{color:new T.Color(fase>1?'#1b2550':'#d8ebff').multiplyScalar(fase>1?1:1.5)});a.material.fog=false}
@@ -48,7 +48,8 @@ const DZ=.732,MS=[.95,1,1,.86,.86],TOP=[4.4,4.15,4.6,4.55,4.55],MH=[2.63,2.6,2.8
 const ZC=[{bed:[1.06,.92],arm:[-2.1,3.1,90],tro:[1.94,2.7]},{bed:[1.16,.94],arm:[-2.7,3.7,90],tro:[2.54,2.3]},{bed:[1.28,.94],arm:[3.3,2.6,-90],tro:[3.14,3.9]},{bed:[1.4,.94],arm:[4.2,2.8,-90],tro:[4.04,4.3]},{bed:[1.6,.94],arm:[4.8,2.9,-90],tro:[4.64,4.5]}];
 let E=null,CASA=null,TIENDA=null,quien=0;
 const WCOL=['#ffe3b8','#cfeee4','#cfe2ff','#eab09b','#e6dcc8'];
-const lug=async n=>{const L=new Lugar(n);await L.casco();return L};
+// una sola carga por lugar aunque lo pidan varias veces seguidas (con internet lento pasaba y la luz quedaba mal puesta)
+const lug=n=>pide('lugar'+n,async()=>{const L=new Lugar(n);await L.casco();return L});
 async function casa(e){// e: T,V,home,fase,pared,pat,led,plq,tro,cajas
  const yo=++quien,n='c'+e.home;let L=CASA,nuevo=!L||L.n!==n;if(nuevo){L=await lug(n)}if(yo!==quien)return;
  const k=JSON.stringify([e.fase,e.pared,e.pat]);if(nuevo||L.kl!==k){const v=await vista(e.home,e.fase);await L.luz(e.fase,e.pared||WCOL[e.home],e.pat,piso(e.home),v);if(yo!==quien)return;L.kl=k;L.nv=1}
