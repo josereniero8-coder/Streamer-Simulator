@@ -83,12 +83,19 @@ async function casa(e){// e: T,V,home,fase,pared,pat,led,plq,tro,cajas
  if(e.led){const g=new T.Group,m=brillo(2.6,1.5,e.led,[.4,.45,.55,.75][e.fase]),tira=new T.Mesh(new T.BoxGeometry(dh*2-.1,.012,.012),new T.MeshBasicMaterial({color:e.led}));m.position.y=.95;tira.position.set(0,.69,-.3);g.add(m,tira);g.userData={led:1,luz:m};L.g.add(g);L.cosas._led=g;if(t.led>1){const h=new T.Group,q=brillo(D.W*1.1,1.4,e.led,[.35,.4,.5,.7][e.fase]),u=new T.Mesh(new T.BoxGeometry(D.W-.1,.02,.02),tira.material);q.position.set(0,D.H,.014);u.position.set(0,D.H-.03,.05);h.add(q,u);L.g.add(h);L.cosas._led2=h}}
  if(t.neon&&!L.cosas.neon.userData.br){const m=brillo(1.5,1.2,t.neon>1?'#ff4d9a':'#ffd23a',.5);m.position.set(0,.18,-.01);L.cosas.neon.add(m);L.cosas.neon.userData.br=1}
  if(t.light&&!L.cosas.light.userData.br){const n=t.light-1,m=brillo([1.6,1.9,2.4][n],[1.6,1.9,2.4][n],'#ffe9c8',[.24,.27,.31][n]);m.position.set(0,[1.46,1.52,1.54][n],-.055);L.cosas.light.children[0].add(m);L.cosas.light.traverse(o=>{if(o.isMesh&&o.material.emissiveMap){o.material.emissiveIntensity=2.6;o.material.toneMapped=false}});L.cosas.light.userData.br=1}
- premios(L,e);cajas(L,e);
+ premios(L,e);cajas(L,e);brilla(L);
  L.zona('puerta','Salir',D.p-.5,D.p+.5,0,2.1,D.D-.12,D.D+.05,[D.p,D.D-.75],[D.p,1.35,D.D]);
  L.pos=e.pos||{};L.nc=e.cajas.length;acomoda(L);zonas3(L);for(const g of caen)cae(L,g);
  if(e.cajas.length)L.zona('cajas','Abrir tus cajas',D.p+.6,D.p+1.25,0,.35+.3*Math.min(3,e.cajas.length),D.D-1.05,D.D-.45,[D.p+.9,D.D-1.55],[D.p+.9,.4,D.D-.7]);else L.sinZona('cajas');
  if(L.nv||nuevo){L.nv=0;L.envT=L.ambiente([0,1.3,Math.min(2,D.D/2)])}
  if(CASA&&CASA!==L)ES.remove(CASA.g);const otra=CASA!==L;CASA=L;E=e;if(ACT!==L)entrar(L);else ES.environment=L.envT;if(otra)nace()}
+// ---- luces conectadas a la PC (teclado, aro, neón, tiras, torre): LT encendidas o no, LZ brillo de ahora
+let LZ=0,LT=0;const APA=new T.Color('#4a4d58'),SINPC=['pet','plant','plq','chair','rug'];
+function brilla(L=CASA){if(!L)return;for(const id in L.cosas){if(SINPC.includes(id))continue;const led=id.startsWith('_led');L.cosas[id].traverse(o=>{const m=o.material;if(!m)return;const u=m.userData;if(m.emissiveMap){u.e0??=m.emissiveIntensity;m.emissiveIntensity=u.e0*LZ}else if(m.blending===T.AdditiveBlending){u.o0??=m.opacity;m.opacity=u.o0*LZ}else if(led){u.c0??=m.color.clone();m.color.lerpColors(APA,u.c0,LZ)}})}}
+function luces(v,ya){LT=v?1:0;if(ya||CALMA){LZ=LT;brilla()}}
+// ---- lo que ve la webcam de verdad: el cuarto desde la cámara, hacia donde apunta el monitor
+let C2;function foto(x,w,h){const c=CASA?.cosas.cam;if(!c||ACT!==CASA||!listo)return false;const k=Math.min(1,cv.width/w,cv.height/h),pw=Math.floor(w*k),ph=Math.floor(h*k),pr=R.getPixelRatio(),a=c.rotation.y,s=CASA.cosas.chair,m=[c.visible,s?.visible,MARCO?.visible];C2=C2||new T.PerspectiveCamera(50,16/9,.05,60);C2.aspect=w/h;C2.updateProjectionMatrix();C2.position.set(c.position.x+Math.sin(a)*.08,c.position.y+.05,c.position.z+Math.cos(a)*.08);C2.lookAt(C2.position.x+Math.sin(a),C2.position.y-.06,C2.position.z+Math.cos(a));
+ c.visible=false;if(s)s.visible=false;if(MARCO)MARCO.visible=false;R.setViewport(0,0,pw/pr,ph/pr);R.setScissor(0,0,pw/pr,ph/pr);R.setScissorTest(true);R.render(ES,C2);x.drawImage(cv,0,cv.height-ph,pw,ph,0,0,w,h);R.setScissorTest(false);R.setViewport(0,0,W,H);c.visible=m[0];if(s)s.visible=m[1];if(MARCO)MARCO.visible=m[2];R.render(ES,CAM);return true}
 const vista=async(h,f)=>{const t=await imagen('img/views.webp');const q=t.clone();q.flipY=false;q.repeat.set(1/4,1/5);q.offset.set(f/4,h/5);q.needsUpdate=true;return q};
 function cae(L,g){const y=g.position.y,t0=reloj;g.position.y=y+.5;L.anim.push(t=>{const u=cl((t-t0)/.55,0,1);g.position.y=y+.5*(1-u)**2*Math.abs(Math.cos(u*4.2));if(u>=1)g.position.y=y;return u<1})}
 // trofeos en la repisa y placas en la pared
@@ -194,11 +201,12 @@ function camara(dt){if(cine){const c=cine;c.t+=dt/c.ms;const u=cl(c.t,0,1),e=u*u
 let sucio=1;
 function paso(dt,t,ver){reloj=t;if(!listo||!ACT)return;mover(dt);const c=mirar();if(c!==cerca){cerca=c;cb.cerca?.(c?{id:c.userData.id,n:c.userData.n}:null)}
  for(const L of[ACT])L.anim=L.anim.filter(f=>f(t));
- if(!CALMA){const f=ACT.cosas.case?.userData.f;if(f)for(const m of f)m.rotation.z-=dt*9;const p=ACT.cosas.pet;if(p)p.children[0].scale.y=(ACT.sy=ACT.sy||p.children[0].scale.y)*(1+Math.sin(t*2)*.012);if(ACT.vend)ACT.vend.rotation.y=Math.atan2(CAM.position.x-ACT.vend.position.x,CAM.position.z-ACT.vend.position.z);const l=ACT.cosas._led;if(l&&E?.arco){const q=new T.Color().setHSL(t*.08%1,.9,.58);for(const l of[ACT.cosas._led,ACT.cosas._led2])l?.traverse(o=>o.material&&o.material.color.copy(q))}}
+ if(!CALMA){const f=ACT.cosas.case?.userData.f;if(f)for(const m of f)m.rotation.z-=dt*9*LZ;const p=ACT.cosas.pet;if(p)p.children[0].scale.y=(ACT.sy=ACT.sy||p.children[0].scale.y)*(1+Math.sin(t*2)*.012);if(ACT.vend)ACT.vend.rotation.y=Math.atan2(CAM.position.x-ACT.vend.position.x,CAM.position.z-ACT.vend.position.z);const l=ACT.cosas._led;if(l&&E?.arco&&LZ){const q=new T.Color().setHSL(t*.08%1,.9,.58);for(const l of[ACT.cosas._led,ACT.cosas._led2])l?.traverse(o=>{const m=o.material;if(m)m.blending===T.AdditiveBlending?m.color.copy(q):m.color.lerpColors(APA,q,LZ)})}}
+ if(LZ!==LT){LZ=LT>LZ?Math.min(1,LZ+dt*1.6):Math.max(0,LZ-dt*2.6);brilla()}
  camara(dt);edita();apunta();if(ver!==false)R.render(ES,CAM)}
 function talla(w,h,dpr){W=w;H=h;R.setPixelRatio(dpr);R.setSize(w,h,false);CAM.aspect=w/h;fov=w/h>1.9?50:56;CAM.fov=fov;CAM.updateProjectionMatrix()}
 async function init(c,o){cv=c;cb=o;CALMA=o.calma?1:0;R=new T.WebGLRenderer({canvas:c,antialias:true,powerPreference:'high-performance'});R.toneMapping=T.NeutralToneMapping;R.toneMappingExposure=1;ES=new T.Scene;ES.background=new T.Color('#0d1222');SOL=new T.DirectionalLight('#fff',1);SOL.position.set(-1.6,2.2,2);ES.add(SOL);CAM=new T.PerspectiveCamera(58,2,.04,80);MAN=await mancha();HAZ=tex(lienzo(128,128,x=>{const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'#fff');g.addColorStop(.35,'#7a7a7a');g.addColorStop(1,'#000');x.fillStyle=g;x.fillRect(0,0,128,128)}));c.addEventListener('webglcontextlost',e=>e.preventDefault());c.addEventListener('webglcontextrestored',()=>{for(const L of[CASA])if(L)L.envT=L.ambiente([0,1.3,2]);if(ACT){ES.environment=ACT.envT}});listo=1}
-window.MUNDO={editor,get apunta(){return APU},init,talla,paso,casa,ir,toca,caja,sentar,parar,pantalla,T,modelo,
+window.MUNDO={editor,luces,foto,get luz(){return LZ},get apunta(){return APU},init,talla,paso,casa,ir,toca,caja,sentar,parar,pantalla,T,modelo,
  joy(x,y){JOY.x=x;JOY.y=y},gira(a,b){if(cine||fijo)return;ruta=null;YO.yaw-=a;YO.pit=cl(YO.pit-b,-1.1,.9)},alto(){ruta=null},cae:id=>{const g=ACT?.cosas[id];g&&cae(ACT,g)},
  corre(x){PX=x},// menú de inicio: la cámara vuelve a la entrada y se mece despacio
  menu(on){MEN=on;if(on&&ACT){nace();YO.vx=YO.vz=0}},mirar3(m,p){if(!ACT)return;ruta={p:p&&Math.hypot(YO.x-p[0],YO.z-p[1])>.4?camino(...p)||[]:[],mira:m,t:0}},

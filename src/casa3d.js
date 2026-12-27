@@ -28,7 +28,12 @@ function menuUI(){const c=S.name;$('#menu').innerHTML=`<div class="mt0"><img src
 // ---- ir a los lugares
 const velo=(t,f)=>{const v=$('#velo');v.textContent=t||'';v.classList.add('on');setTimeout(async()=>{try{await f()}catch(e){console.warn('sin cargar',e);toast('No se pudo cargar. Revisa tu conexión.')}finally{setTimeout(()=>v.classList.remove('on'),t?420:120)}},230)};
 // cada panel lleva la cámara a su sitio
-function lleva(t){const M=M3();if(!M)return;const ap=$('#app').classList,mon=enMon(t);ap.toggle('mon',mon);if(!mon)ap.remove('ya');if(!t){LADO=0;M.corre(0);if(M.sentado&&!LV)M.parar();return}if(mon){pantallaMon();M.corre(0);if(M.sentado&&ap.contains('ya'))return;M.sentar(poseP(),.75).then(()=>{if(enMon(tab)&&!LV)ap.add('ya')})}else if(M.sentado)M.parar().then(()=>{if(tab===t)M.corre(anchoP()/2)});else M.corre(anchoP()/2)}
+// ---- encendido: cada vez que te sientas la PC está apagada; al levantarte se apaga, con todas sus luces
+let PCON=0,BOOT=0;const luzPC=()=>PCON||BOOT||MEN?1:0;let luzA=-1;
+function pcEst(){const c=$('#app').classList;c.toggle('pcoff',!PCON);$('#boot').classList.toggle('b',!!BOOT);p3T=p3U=0}
+function apaga(){if(BOOT)clearTimeout(BOOT);if(PCON)sfx('tap');PCON=BOOT=0;AB=[];WT=['web'];WL='web';INI=0;pcEst()}
+function enciende(ya){if(PCON||BOOT&&!ya)return;const f=()=>{BOOT=0;PCON=1;pcEst();if(tab)SPL=''};if(ya){clearTimeout(BOOT);return f()}sfx('pc');BOOT=setTimeout(f,CALM?250:1700);pcEst()}
+function lleva(t){const M=M3();if(!M)return;const ap=$('#app').classList,mon=enMon(t);ap.toggle('mon',mon);if(!mon){ap.remove('ya');if(!LV)apaga()}if(!t){LADO=0;M.corre(0);if(M.sentado&&!LV)M.parar();return}if(mon){pantallaMon();M.corre(0);if(M.sentado&&ap.contains('ya'))return;M.sentar(poseP(),.75).then(()=>{if(enMon(tab)&&!LV)ap.add('ya')})}else if(M.sentado)M.parar().then(()=>{if(tab===t)M.corre(anchoP()/2)});else M.corre(anchoP()/2)}
 const USO={pc:()=>open('pc'),cama:()=>next(),armario:()=>{vs='ropa';open('vida')},logros:()=>{vs='logros';open('vida')},puerta:()=>{LADO=1;open('act')},gato:()=>gato(),cajas:()=>abreCajas()};
 function usar(id){if(!id||LV||MG.on)return;audio();USO[id]?.()}
 function ve(id){const M=M3();if(!M)return usar(id);if(!M.ir(id,()=>usar(id)))usar(id)}
@@ -71,9 +76,9 @@ const K={},T={w:[0,-1],ArrowUp:[0,-1],s:[0,1],ArrowDown:[0,1],a:[-1,0],ArrowLeft
 let p3T=0,p3U=0,p3L=0,lento=0,PC3=null,CH3=null;
 // en el monitor curvo asoma un borde arriba y abajo del panel: se pinta como continuación del directo
 function fondoLV(x){const g=x.createLinearGradient(0,0,512,0);x.fillStyle=CCOL[S.col|0];x.fillRect(0,0,512,60);g.addColorStop(0,'#1a144059');g.addColorStop(1,'#1a1440e0');x.fillStyle=g;x.fillRect(0,0,512,60);x.fillStyle='#262a52';x.fillRect(0,60,512,228);const s=$('#scr');if(s)x.drawImage(s,95,60,299,228);x.fillStyle='#fff';x.fillRect(394,60,118,228)}
-function cuadro3(dt,t,now){const M=M3();if(!M)return;const seat=M.sentado,box=$('#modal').classList.contains('open')||$('#party').classList.contains('on')||$('#mini').classList.contains('full');
- if(now-p3T>(seat?200:600)){p3T=now;PC3=PC3||cvs(640,360);const x=PC3.getContext('2d');x.setTransform(1.25,0,0,1.25,0,0);if(LV)fondoLV(x);else escri(x,$('#app').classList.contains('mon'));M.pantalla('p',PC3)}
- if(visto3().T.mon===4&&now-p3U>400){p3U=now;CH3=CH3||cvs(180,316);const y=CH3.getContext('2d');y.setTransform(1,0,0,1,0,0);if(S.fon2&&!LV){const f=fonC(S.fon2-1);y.drawImage(f,(1024-328)/2,0,328,576,0,0,180,316)}else chatS(y,180,316,CALM?2:t);M.pantalla('p2',CH3)}
+function cuadro3(dt,t,now){const M=M3();if(!M)return;{const l=luzPC();if(l!==luzA){M.luces(l,luzA<0);luzA=l}}const seat=M.sentado,box=$('#modal').classList.contains('open')||$('#party').classList.contains('on')||$('#mini').classList.contains('full');
+ if(now-p3T>(seat?200:600)){p3T=now;PC3=PC3||cvs(640,360);const x=PC3.getContext('2d');x.setTransform(1.25,0,0,1.25,0,0);if(LV)fondoLV(x);else if(!PCON&&!MEN){x.fillStyle='#04060b';x.fillRect(0,0,512,288)}else escri(x,$('#app').classList.contains('mon'));M.pantalla('p',PC3)}
+ if(visto3().T.mon===4&&now-p3U>400){p3U=now;CH3=CH3||cvs(180,316);const y=CH3.getContext('2d');y.setTransform(1,0,0,1,0,0);if(!PCON&&!MEN&&!LV){y.fillStyle='#04060b';y.fillRect(0,0,180,316)}else if(S.fon2&&!LV){const f=fonC(S.fon2-1);y.drawImage(f,(1024-328)/2,0,328,576,0,0,180,316)}else chatS(y,180,316,CALM?2:t);M.pantalla('p2',CH3)}
  // quieto y con algo encima: la mitad de cuadros para no calentar el teléfono
  if((box||seat||tab)&&now-p3L<30)return;const d=Math.min(.1,(now-p3L)/1000);p3L=now;M.paso(d,t)}
 // si el teléfono no llega, baja la resolución del 3D

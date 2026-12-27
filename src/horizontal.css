@@ -183,3 +183,14 @@ html,body{height:100%;background:#0d1222!important}
 /* carga al continuar */
 #carga.ent{animation:cent .2s}@keyframes cent{from{opacity:0}}
 @media(max-height:380px){.ultra.m3 #live.on{--iz:216px}.ultra.m3 .acts4{grid-auto-rows:60px;padding:3px 8px 8px!important}.ultra.m3 .acts4 button{font-size:17px;padding:2px}.ultra.m3 .acts4 .ico{width:22px;height:22px}.ultra.m3 #hy{padding:6px 10px 5px!important}.ultra.m3 #fc{margin:7px 8px 0}}
+
+/* encendido de la PC: la pantalla negra tapa el escritorio hasta que arranca */
+#boot{display:none}.mon.ya.pcoff #boot{display:grid;place-items:center;position:absolute;z-index:7;left:var(--mx);top:var(--my);width:var(--mw);height:var(--mh);transform:scale(var(--me,1));transform-origin:0 0;border-radius:var(--mr);overflow:hidden;background:linear-gradient(115deg,#ffffff14,#fff0 26%),#04060b;color:#fff}
+#app.mon.pcoff #sheet.open{opacity:0;pointer-events:none}
+#boot svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}#boot .enc{display:grid;justify-items:center;gap:12px;font-size:23px;padding:18px 34px;color:#fff}#boot .enc svg{width:92px;height:92px;padding:20px;border-radius:50%;background:#18213a;box-shadow:0 0 0 2px #5b8cff,0 0 34px #3f76ff80;animation:late 2s ease-in-out infinite}@keyframes late{50%{box-shadow:0 0 0 2px #8fb0ff,0 0 52px #3f76ffc0}}#boot .enc:active svg{background:#2a4bb0}
+#boot .lev{position:absolute;right:16px;bottom:14px;min-height:54px;padding:0 20px;font-size:18px;color:#c3cbe0}
+#boot .bt{display:none;justify-items:center;gap:20px;font-size:19px;color:#c3cbe0}#boot .bt img{width:170px;height:auto}#boot .bt i{width:38px;height:38px;border-radius:50%;border:4px solid #ffffff2b;border-top-color:#5b8cff;animation:gira .8s linear infinite}@keyframes gira{to{transform:rotate(1turn)}}
+#boot.b .enc,#boot.b .lev{display:none}#boot.b .bt{display:grid;animation:cent .4s .15s backwards}
+/* charlando: tu cámara ocupa toda la vista */
+.m3 .irl #gc{left:12px}.ultra.m3 .irl #gc{left:calc(var(--iz) + 12px)}
+.ultra.m3 #live.irl.on{grid-template-rows:54px auto minmax(0,1fr)}.ultra.m3 #live.irl #hy{grid-area:2/1}.ultra.m3 #live.irl .acts4{grid-area:3/1;grid-template-rows:1fr 1fr;grid-auto-rows:auto}.ultra.m3 #live.irl :is(#scr,#cam){grid-area:2/2/4/3}.ultra.m3 #live.irl #chat{grid-area:2/3/4/4}
