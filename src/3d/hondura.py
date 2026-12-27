@@ -1,4 +1,4 @@
-import numpy as np,onnxruntime as ort,sys,math
+import numpy as np,onnxruntime as ort,sys,math,os
 from PIL import Image;Image.MAX_IMAGE_PIXELS=None
 S=os.environ['TR']+'/';P=np.asarray(Image.open(S+'ph/h/urban_street_03.jpg').convert('RGB'));H,W=P.shape[:2]
 o=ort.SessionOptions();o.intra_op_num_threads=2;s=ort.InferenceSession(S+'dep/da.onnx',o);C0=float(sys.argv[1]) # azimut central en vueltas

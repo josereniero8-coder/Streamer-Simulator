@@ -1,3 +1,4 @@
+# t-piso, t-lad y t-mad del juego ahora salen de foto.py (fotos reales); de aquí se usan t-yeso-n y t-det
 # uso: python texturas.py salida  -> texturas repetibles (color y relieve) de piso y paredes, y los cuatro cielos de la ventana
 import sys,numpy as np
 from PIL import Image,ImageFilter
