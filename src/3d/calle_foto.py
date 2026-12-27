@@ -1,5 +1,5 @@
 # La vista de la ventana: una calle real en 360° (Poly Haven, CC0) con la profundidad que estimó hondura.py, pasada a malla para que tenga paralaje.
-# uso: python calle_foto.py salida   -> calle.bin/json (malla), calle-<0..3>.webp (día, tarde, atardecer, noche; alfa = cielo), cielo<0..3>.webp, coche.webp
+# uso: python calle_foto.py salida   -> calle.bin/json (malla), calle-<0..3>.webp (día, tarde, atardecer, noche; alfa = cielo), cielo<0..3>.webp
 import numpy as np,math,sys,os,json
 from PIL import Image;Image.MAX_IMAGE_PIXELS=None
 from scipy.ndimage import map_coordinates as mc,gaussian_filter as gf,binary_dilation as dil,binary_erosion as ero,zoom

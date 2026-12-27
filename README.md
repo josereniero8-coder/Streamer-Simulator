@@ -29,10 +29,10 @@ El logo sale de `logo.py`, y `logopack.py` genera los iconos, `img/logo.webp` y 
 
 ## Fotos y modelos escaneados
 
-Muebles, telas, pisos, plantas, comida, la calle de la ventana, los cielos y el auto salen de fotos y escaneos de [Poly Haven](https://polyhaven.com) (licencia CC0). `src/3d/baja.py` los descarga a la carpeta `PH`.
+Muebles, telas, pisos, plantas, comida, la calle de la ventana y los cielos salen de fotos y escaneos de [Poly Haven](https://polyhaven.com) (licencia CC0). `src/3d/baja.py` los descarga a la carpeta `PH`.
 
 - `foto.py`: texturas `f-*` y pisos/paredes `t-*`; en la casa cada malla usa un material por familia (madera, lino, lana, pintura, atlas de escaneos), el tinte va en el color de vértice y la luz en su propia textura.
 - `telas.py`: ropa de cama simulada (`CAMA`).
 - `real.py`: materiales de foto y escaneos para los equipos y la decoración. `packu.py` cambia solo algunos retratos de la tienda.
-- `hondura.py` (profundidad con Depth Anything V2, solo al preparar) y `calle_foto.py`: la calle real en 360° con paralaje, en cuatro momentos del día. `coche.py`: el auto que pasa.
+- `hondura.py` (profundidad con Depth Anything V2, solo al preparar) y `calle_foto.py`: la calle real en 360° con paralaje, en cuatro momentos del día.
 - Al hornear con `pasillo.py`, día y noche tienen que salir de la misma corrida.
