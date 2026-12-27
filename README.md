@@ -26,3 +26,13 @@ Todo se modela con Blender (`pip install bpy`) desde `src/3d/`. `glb.py` exporta
 La persona del espejo sale de `cuerpo.py` (`cu*`). `detalles.py` hace el detalle fino que se ve al acercarse (`t-det.webp`), y `clases.py` marca en los modelos del cuarto qué es madera, tela o pintura. `hojas.py` dibuja las hojas de los árboles. La calle usa `calle-nx-*` (4096) solo en Ultra.
 
 El logo sale de `logo.py`, y `logopack.py` genera los iconos, `img/logo.webp` y las pantallas de inicio de iPhone (`inicio/`).
+
+## Fotos y modelos escaneados
+
+Muebles, telas, pisos, plantas, comida, la calle de la ventana, los cielos y el auto salen de fotos y escaneos de [Poly Haven](https://polyhaven.com) (licencia CC0). `src/3d/baja.py` los descarga a la carpeta `PH`.
+
+- `foto.py`: texturas `f-*` y pisos/paredes `t-*`; en la casa cada malla usa un material por familia (madera, lino, lana, pintura, atlas de escaneos), el tinte va en el color de vértice y la luz en su propia textura.
+- `telas.py`: ropa de cama simulada (`CAMA`).
+- `real.py`: materiales de foto y escaneos para los equipos y la decoración. `packu.py` cambia solo algunos retratos de la tienda.
+- `hondura.py` (profundidad con Depth Anything V2, solo al preparar) y `calle_foto.py`: la calle real en 360° con paralaje, en cuatro momentos del día. `coche.py`: el auto que pasa.
+- Al hornear con `pasillo.py`, día y noche tienen que salir de la misma corrida.

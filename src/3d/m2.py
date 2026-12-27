@@ -1,6 +1,10 @@
 # Piezas internas, internet, muebles y decoración
 from kit import *
-import m1
+import m1,real
+from mathutils.noise import noise
+from real import FO,scan,lamina
+wood=real.madera
+AF=lambda k:f'{real.PH}/af-{k}.png'
 ST=lambda r=.3:mat('#c3c8d0',r,1,var=.06)
 GOLD=lambda:mat('#e0b04a',.28,1)
 def pins(n,x0,x1,y,z,w=.03,h=.12):
@@ -141,6 +145,7 @@ def base5(z,r,m,wm,w=.16):
 def chair(n,v=0):
     wm=mat('#17181b',.6)
     if n==0:
+        scan('plastic_monobloc_chair_01',(0,0,0),0);return
         w=mat('#e6e8ea',.45,coat=.1);[tube([(x*1.6,y*1.5-.1,4.2),(x*1.9,y*2.0-.1,0)],.16,w) for x in(-1,1) for y in(-1,1)];poly(rr(3.9,3.7,.7),.22,w,(0,-.1,4.3),rot=(0,0,0),bev=.08)
         with at((0,1.7,4.3),(-14,0,0)):
             poly(rr(3.9,4.2,.9,z=2.2),.18,w,holes=[rr(.32,2.5,.15,x=(i-2)*.62,z=2.2) for i in range(5)],bev=.06)
@@ -148,11 +153,11 @@ def chair(n,v=0):
         return
     m=[0,mat('#c3c8d0',.3,.9),mat('#1b1c20',.4,.5),mat('#c9cdd4',.25,1)][n];base5(1.05,2.9,m,wm,.28);cyl((0,0,.9),(0,0,3.6),.2,mat('#1a1b1f',.3,.7),.02)
     if n==1:
-        f=mat('#38506e',.95,bump=.5,bs=80,sheen=.5);soft((0,0,4.2),(4.3,4.2,.95),f,.3)
+        f=FO('jersey_melange','#38506e',.29,.95);soft((0,0,4.2),(4.3,4.2,.95),f,.3)
         with at((0,1.95,4.4),(-10,0,0)):soft((0,0,2.2),(3.6,.7,3.6),f,.3);tube([(0,.3,-.8),(0,.45,.8)],.18,m)
         for s in(-1,1):tube([(s*1.7,.3,3.9),(s*2.5,.3,4.2),(s*2.5,.2,5.5)],.1,wm,smooth=True);soft((s*2.5,-.1,5.6),(.5,2.3,.25),wm,.5)
     elif n==2:
-        L=mat('#17181c',.42,coat=.15,bump=.12,bs=35);Q=mat('#d8232f',.42,coat=.15,bump=.12,bs=35);soft((0,-.1,4.3),(3.2,4.3,.95),L,.3);[soft((s*1.85,-.2,4.5),(1.0,4.3,1.0),Q,.45,rot=(0,s*-14,0)) for s in(-1,1)]
+        L=FO('leather_white','#1d1e21',.3,.5,sat=0);Q=FO('leather_white','#9c1f28',.3,.5,sat=0);soft((0,-.1,4.3),(3.2,4.3,.95),L,.3);[soft((s*1.85,-.2,4.5),(1.0,4.3,1.0),Q,.45,rot=(0,s*-14,0)) for s in(-1,1)]
         with at((0,1.9,4.5),(-13,0,0)):
             poly([(-1.75,0),(1.75,0),(2.2,2.2),(2.35,4.3),(1.75,4.9),(1.65,6.6),(1.1,7.3),(-1.1,7.3),(-1.65,6.6),(-1.75,4.9),(-2.35,4.3),(-2.2,2.2)],.75,L,holes=[rr(.75,.4,.18,x=s*.75,z=5.75) for s in(-1,1)],bev=.3,seg=6);[soft((s*1.75,-.35,3.0),(.75,.6,3.8),Q,.55) for s in(-1,1)];soft((0,-.62,6.2),(2.2,.6,.95),Q,.55);soft((0,-.65,1.4),(2.6,.65,1.25),Q,.5);text('V',.55,(0,-.94,6.2),mat('#ffffff',.5),d=.01);[box((x,-.385,2.8),(.035,.02,3.2),mat('#d8232f',.6),0) for x in(-.7,0,.7)]
         for s in(-1,1):tube([(s*2.0,.3,3.9),(s*2.65,.3,4.1),(s*2.65,.2,5.7)],.14,m,smooth=True);soft((s*2.65,-.1,5.85),(.62,2.4,.28),wm,.4)
@@ -216,11 +221,10 @@ def wall(n,v=0):
     def B():text('GG',.95,(0,-.02,.15),mat('#101218',.5),d=.004);text('BUENA PARTIDA',.15,(0,-.02,-.6),mat('#101218',.5),d=.004)
     def C_():P(rr(1.35,.85,.35),'#f4f6fa');P(circ(.12,x=-.35,z=.0),'#d8232f',-.02);P(circ(.12,x=.35,z=.0),'#2f7bff',-.02);P(rr(.4,.1,.03,x=-.35,z=.2),'#22262e',-.02);text('PLAYER 1',.2,(0,-.02,-.8),mat('#ffffff',.5),d=.004)
     if n==0:box((0,.1,2.2),(4.4,.2,4.4),mat('#dccfb6',.9,bump=.3,bs=10),.02);tube([(-.6,-.01,4.2),(-.3,-.01,3.4),(-.7,-.01,2.8),(-.2,-.01,2.1)],.016,mat('#7a6a50',.9));box((.9,-.005,2.6),(1.1,.01,1.5),mat('#e9dfca',.9),0);[cyl((x,0,3.25),(x,-.03,3.25),.03,ST(),0) for x in(.45,1.35)];return
-    if n==1:poster(-1.35,2.7,2,2.7,grad('#ff7a4a','#d8234f','#5a1a5a'),A,-3);poster(.95,3.1,1.7,2.3,grad('#35d6ff','#5aa0ff'),B,2);poster(1.15,.95,2.2,1.6,grad('#7a4bd8','#3a2a8a'),C_,-1);return
+    if n==1:lamina(-1.35,2.7,2,2.7,AF('a'),-1);lamina(.95,3.1,1.7,2.3,AF('b'),.5);lamina(1.15,.95,2.2,1.6,AF('c'));return
     if n==2:
-        poster(-1.5,3.6,1.6,2.1,grad('#ff7a4a','#d8234f','#5a1a5a'),A);poster(1.0,3.75,2.6,1.7,grad('#1d3a6b','#ff9a6a'),lambda:(P([(-1.2,-.75),(-.5,.35),(0,-.2),(.55,.5),(1.2,-.75)],'#16243f'),P([(.4,.3),(.55,.5),(.72,.27)],'#f4f6fa',-.02)));box((0,-.45,1.3),(5,1,.18),wood('#6f4226','#8a5836','#a06c45'),.03);[box((s*1.9,-.2,1.05),(.12,.5,.35),mat('#17181b',.4,.7),.02) for s in(-1,1)]
-        [box((-2.1+i*.2,-.4,1.85+random.random()*.12),(.17,.6,.9+random.random()*.25),mat(c,.6),.02) for i,c in enumerate(('#d8232f','#e8ebf0','#2f7bff','#f2bd3a','#2f9f58'))]
-        ball((-.5,-.45,1.72),.3,mat('#7c5cff',.35,coat=.6));ball((-.5,-.45,2.2),.26,mat('#f1c9a0',.4,coat=.3));ball((-.5,-.42,2.3),.27,mat('#d8232f',.4,coat=.4),(1,1,.75));[ball((-.5+s*.09,-.7,2.17),.035,mat('#111111',.1)) for s in(-1,1)]
+        lamina(-1.5,3.6,1.6,2.1,AF('a'));lamina(1.0,3.75,2.4,1.75,AF('c'));box((0,-.45,1.3),(5,1,.18),wood('#6f4226','#8a5836','#a06c45'),.03);[box((s*1.9,-.2,1.05),(.12,.5,.35),mat('#17181b',.4,.7),.02) for s in(-1,1)]
+        scan('book_encyclopedia_set_01',(-1.45,-.45,1.39),0,.62);scan('ceramic_vase_03',(-.3,-.45,1.39),20,.42)
         lathe([(0,0),(.4,0),(.4,.18),(.12,.24),(.09,.5),(.28,.62),(.42,.95),(.44,1.35),(.38,1.35),(.34,.95),(0,.7)],mat('#e0b04a',.18,1),(.65,-.45,1.39));[ring((.65+s*.5,-.45,2.45),.2,.035,mat('#e0b04a',.18,1)) for s in(-1,1)]
         box((1.75,-.45,1.75),(.85,.6,.72),mat('#22252b',.35),.06);box((1.75,-.755,1.8),(.68,.01,.5),m1.SC(e=2),.02);return
     cs=['#7a4bd8','#2b2e36','#ff5fa2','#2b2e36','#35b8d8','#2b2e36','#7a4bd8','#2b2e36','#ff5fa2']
@@ -236,10 +240,15 @@ def rug(n,v=0):
     if n==0:
         for i in range(9):[box((-3.6+(i%2)*.9+j*1.8*1.0-0,-2.4+i*.6,.05),(1.79,.59,.1),wood('#a8713c','#c48a52','#d6a06a',scale=1+((i*5+j*3)%4)*.25),.01) for j in range(5)]
         return
-    if n==1:
-        for i,(r,c) in enumerate(((3.2,'#1f8a84'),(2.5,'#f1ede2'),(1.75,'#ff7d6b'),(.95,'#ffd15a'))):o=cyl((0,0,0),(0,0,.12+i*.035),r,mat(c,.95,bump=.6,bs=50,sheen=.6),.05,n=96)
-        [tube([(math.cos(a*pi/48)*3.18,math.sin(a*pi/48)*3.18,.06),(math.cos(a*pi/48)*3.5,math.sin(a*pi/48)*3.5,.02)],.03,mat('#f1ede2',.9)) for a in range(96)];return
-    o=soft((0,0,.12),(6.6,4.4,.3),mat('#efe9df',.95),.12);fur(o,'#cfc4b2','#fbf7ef',.42,16000,.012)
+    if n==1: # lana tejida con borde
+        cr,az=FO('poly_wool_herringbone','#c9bda6',.34,.97,sat=.4),FO('poly_wool_herringbone','#3f4c58',.34,.97,sat=.4);cyl((0,0,0),(0,0,.13),3.4,az,.05,n=96);cyl((0,0,.1),(0,0,.145),2.95,cr,.02,n=96);ring((0,0,.13),2.62,.05,az,rot=(0,0,0),n=96);ring((0,0,.13),2.45,.025,az,rot=(0,0,0),n=96);return
+    bm=bmesh.new();random.seed(3);nx,ny=70,48;W,H=3.3,2.2 # felpa: superficie irregular con la foto del pelo rizado
+    def alt(x,y):
+        d=min(W-abs(x),H-abs(y));k=min(1,max(0,d/.35));return .06+.24*k**.5+(noise(Vector((x*3.1,y*3.1,0)))*.05+noise(Vector((x*8,y*8,4)))*.035)*k
+    V=[[bm.verts.new((x+noise(Vector((y*2,1,x)))*.05,y+noise(Vector((x*2,7,y)))*.05,alt(x,y))) for y in[(-1+2*j/ny)*H for j in range(ny+1)]] for x in[(-1+2*i/nx)*W for i in range(nx+1)]]
+    for i in range(nx):
+        for j in range(ny):bm.faces.new((V[i][j],V[i+1][j],V[i+1][j+1],V[i][j+1]))
+    bm_obj(bm,FO('curly_teddy_natural','#cfc3b0',.55,.97,sat=.8));box((0,0,.03),(6.5,4.3,.06),mat('#8d8272',.95),.02)
 def leaf(L,W,m,bend=.6,split=0):
     bm=bmesh.new();N=14;V=[]
     for i in range(N+1):
@@ -264,7 +273,8 @@ def plant(n,v=0):
             for j in range(4):
                 for i in range(9-j*2):
                     with at((0,0,.72+j*.1),(0,0,i*360/(9-j*2)+j*20)):soft((0,-.42+j*.1,.08+j*.05),(.26,.6-j*.09,.14),mat(['#7fb8a0','#8cc4ab','#9fd0b6','#c9d8a8'][j],.5,sss=.1),.7,rot=(-22-j*14,0,0))
-    if n==1:monstera(1);succ(1.75,-.9,.8,'#c9763f');return
+    if n==1:scan('potted_plant_02',(-.3,.3,0),20,.8);scan('potted_plant_04',(2.7,-2.3,0),0,1.15);return
+    scan('potted_plant_02',(2.0,.2,0),200,.85);scan('potted_plant_01',(-2.0,.5,0),40,.95);scan('potted_plant_04',(-.2,-2.3,0),70,1.1);return
     with at((.6,.4,0)):monstera(1.25,'#2f3a45',5,14)
     with at((-1.6,.2,0)):
         pot(.7,1.0,mat('#e8e4da',.45))

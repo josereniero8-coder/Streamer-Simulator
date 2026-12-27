@@ -2,7 +2,8 @@
 # Se hornea todo junto para que la luz pase por las puertas. BASE = c0.glb anterior: de ahí salen los muebles movibles, que no cambian.
 # pas.glb: w paredes, s techo, q piso de la cocina, r piso del baño, z azulejo (comparten la luz pas-l), k muebles ya iluminados (pas-k), c metal, g vidrio, e espejo
 from cuartos import *
-import cuartos as C
+import cuartos as C,foto as F;from foto import esc,paño,marmol
+for M_ in(sys.modules[__name__],C,dt):M_.unir=F.unir
 MODO=ARG[1];EDIA,ENOCHE=.5922,.7441 # escala de luz del cuarto, para que los muebles movibles sigan iguales
 H=25;X0,X1,Y0,Y1=-21,5,-41.4,-91.4;B0,B1,BY=6.4,27,-65;EX=-5;VC=(-65.5,12,11.5,9);PB=-50.5
 LAMP=[(-6,-54,H),(-6,-79,H),(16.5,-53,H)]
@@ -51,13 +52,13 @@ def planta(x,y,z,k=1,c='#c9704a',se=3):
     for i in range(16):
         a=g.uniform(0,6.28);l=g.uniform(1.3,2.5)*k;t=g.uniform(.25,.95);p=Vector((x,y,z+1.1*k));q=p+Vector((math.cos(a)*l*t,math.sin(a)*l*t,l*(1.15-t*.55)));tube([p,(p+q)/2+Vector((0,0,.2*k)),q],.035*k,mat('#4f7a3c',.8),res=1);ball(q,.42*k,mat(g.choice(['#4c8a43','#5f9d4d','#3c7539']),.8),s=(1,.75,.22),rot=(g.uniform(-30,30),g.uniform(-30,30),math.degrees(a)),n=6)
 def cocina():
-    ba=mat('#7d9488',.55);al=mat('#eeeee9',.5);cn=mat('#3a4640',.8);en=mat('#e4e0d8',.4,bump=.1,bs=9);md=lambda s=1:wood(*dt.OAK,scale=s,axis='Y');ac=mat('#aab0b6',.45);ng=mat('#17181b',.3)
+    ba=mat('#6f8076',.6);al=mat('#e9e8e2',.6);cn=mat('#3a4640',.8);en=marmol('#e2ded5');md=lambda s=1:wood(*dt.OAK,scale=s,axis='Y');ac=mat('#aab0b6',.45);ng=mat('#17181b',.3)
     with at((X0,0,0),(0,0,90)): # x local = y del mundo, el frente mira hacia -y local
         box((-60,-2.75,4.75),(31.9,5.3,7.7),ba,0);box((-60,-2.5,.45),(31.9,4.9,.9),cn,0)
         # cajones, fregadero, lavaplatos, horno, puerta
         for z0,z1 in((.9,3.7),(3.7,6.4),(6.4,8.6)):tapaz(-73,6,z0,z1,-5.5,ba,('h',-73,(z0+z1)/2+.0,2.4))
         for s in(-1,1):tapaz(-65.5+s*2.25,4.5,.9,8.6,-5.5,ba,('v',-65.5+s*.55,6.6,2))
-        box((-58,-5.55,4.4),(5.8,.3,6.9),ac,.05);box((-58,-5.6,8.05),(5.8,.34,.95),ng,.04);[cyl((-60+i*.5,-5.75,8.1),(-60+i*.5,-5.82,8.1),.09,mat('#c9ccd0',.5),0) for i in range(4)];box((-56.6,-5.78,8.1),(1.3,.03,.45),mat('#5fd0a0',.5,e=1.2),0);cyl((-60.2,-6.05,7.1),(-55.8,-6.05,7.1),.13,MT());[cyl((-58+s*2,-5.7,7.1),(-58+s*2,-6.0,7.1),.08,MT()) for s in(-1,1)]
+        box((-58,-5.55,4.4),(5.8,.3,6.9),ac,.05);box((-58,-5.6,8.05),(5.8,.34,.95),ng,.04);[cyl((-60+i*.5,-5.75,8.1),(-60+i*.5,-5.82,8.1),.09,mat('#c9ccd0',.5),0) for i in range(4)];box((-56.6,-5.78,8.1),(1.3,.03,.45),mat('#8fd8c8',.5,e=.5),0);cyl((-60.2,-6.05,7.1),(-55.8,-6.05,7.1),.13,MT());[cyl((-58+s*2,-5.7,7.1),(-58+s*2,-6.0,7.1),.08,MT()) for s in(-1,1)]
         box((-52,-5.55,4.0),(5.8,.3,5.9),ng,.05);box((-52,-5.72,4.1),(4.5,.05,3.5),mat('#2c2623',.3),0);box((-52,-5.55,7.9),(5.8,.34,1.3),ac,.05);cyl((-54.2,-6.05,6.5),(-49.8,-6.05,6.5),.13,MT());[cyl((-52+s*2,-5.7,6.5),(-52+s*2,-6.0,6.5),.08,MT()) for s in(-1,1)]
         for i in range(5):u=-54.2+i*1.1;cyl((u,-5.7,7.9),(u,-6.02,7.9),.27,ng,.03);box((u,-6.05,8.05),(.05,.03,.2),mat('#ffffff'),0)
         box((-52,-5.5,1.0),(5.8,.2,.9),ac,.03);tapaz(-46.5,5,.9,8.6,-5.5,ba,('v',-48.2,6.6,2))
@@ -70,9 +71,7 @@ def cocina():
         box((-52,-3.1,9.12),(5.6,4.7,.12),mat('#121316',.25),.03)
         for a,b,r in((-53.4,-2.0,.75),(-50.6,-2.0,.6),(-53.4,-4.2,.6),(-50.6,-4.2,.8)):
             cyl((a,b,9.18),(a,b,9.36),r*.6,mat('#2a2b2f',.6),.03);[box((a,b,9.5),(r*2.3,.13,.14),ng,0,rot=(0,0,g)) for g in(0,90)];ring((a,b,9.44),r,.07,ng,rot=(0,0,0))
-        # olla con tapa, y una sartén
-        cyl((-50.6,-4.2,9.58),(-50.6,-4.2,11.1),1.05,mat('#b2422f',.4),.08);cyl((-50.6,-4.2,11.1),(-50.6,-4.2,11.28),1.1,mat('#9c3727',.4),.06);ball((-50.6,-4.2,11.5),.2,ng,n=8);[ring((-50.6+s*1.15,-4.2,10.6),.26,.08,mat('#9c3727',.4),rot=(0,0,0)) for s in(-1,1)]
-        lathe([(0,0),(.8,0),(1.0,.4),(.95,.4),(.76,.06),(0,.06)],ng,(-53.4,-2.0,9.58));box((-54.9,-2.7,9.95),(1.7,.24,.12),ng,.04,rot=(0,0,25))
+        esc('pot_enamel_01',(-50.6,-4.2,9.56),35,1.0,2500,centro=True);esc('brass_pan_01',(-53.4,-2.35,9.56),205,.92,1500)
         # campana
         box((-52,-2.35,16.1),(5.9,4.6,.5),ac,.05);poly([(-2.9,0),(2.9,0),(1.3,1.9),(-1.3,1.9)],3.6,ac,(-52,-1.9,16.35),bev=.04);box((-52,-1.35,21.3),(2.5,2.6,6.3),ac,.04);box((-52,-2.4,15.83),(3,1.2,.05),mat('#fff0d4',e=5),0)
         # alacenas
@@ -81,31 +80,21 @@ def cocina():
         # repisas abiertas junto a la heladera
         for z in(14.6,18.2):
             box((-74.2,-1.3,z),(3.6,2.5,.28),md(1.3),.04);[box((-74.2+s*1.3,-1.1,z-.5),(.16,1.9,.16),NG(),0) for s in(-1,1)]
-        for i,(c,h) in enumerate((('#d8a24a',1.7),('#8c4a32',1.4),('#dcd2bd',1.9),('#5d7a4a',1.3))):frasco(-75.5+i*.88,-1.25,14.75,.36,h,c)
-        for i in range(3):lathe([(0,0),(.4,0),(.44,.9),(.38,.9),(.35,.08),(0,.08)],mat(['#e8e4da','#7fa0b8','#d98a5a'][i],.5),(-75.4+i*1.1,-1.3,18.35));ring((-75.4+i*1.1+.05,-1.75,18.8),.22,.05,mat(['#e8e4da','#7fa0b8','#d98a5a'][i],.5),rot=(0,90,0))
+        esc('jug_01',(-75.1,-1.3,14.74),200,.85,1500,centro=True);esc('ceramic_vase_03',(-73.5,-1.25,14.74),0,.5,800,centro=True);esc('cleaner_tin_01',(-72.9,-1.2,14.74),40,1.0,600,centro=True) if 'cleaner_tin_01' in F.ESC_ else None
+        esc('tea_set_01',(-75.1,-1.3,18.34),0,1.0,1400,'cup_small_01',centro=True);esc('tea_set_01',(-73.7,-1.3,18.34),50,1.0,1400,'cup_small_02',centro=True);esc('tea_set_01',(-72.95,-1.0,18.34),0,.8,700,'sugar_cup_01$',centro=True)
         # sobre la encimera
-        lathe([(0,0),(.85,0),(.95,.2),(.8,1.6),(.55,1.95),(0,2.05)],MT(),(-46.2,-2.4,9.1));tube([(-47,-2.4,9.6),(-47.6,-2.4,10.2),(-47.4,-2.4,10.9),(-46.7,-2.4,11)],.1,ng,smooth=True);cyl((-46.2,-2.4,11.1),(-46.2,-2.4,11.35),.18,ng)
-        soft((-57.2,-2.3,10.05),(2.9,1.7,1.9),mat('#d9d4c8',.4),.2);[box((-57.2,-2.3+s*.32,11.0),(2.1,.3,.05),mat('#26221f'),0) for s in(-1,1)];box((-55.68,-2.3,10.3),(.12,.4,.25),ng,.03)
-        box((-60.4,-.9,11.0),(2.2,.22,3.2),wood(*dt.OAK2,axis='Z'),.12,rot=(-9,0,0));box((-61.6,-.7,10.6),(1.8,.2,2.6),wood('#6f4526','#8f5f39','#a8754a',axis='Z'),.12,rot=(-7,0,0))
-        with at((-71.6,-2.2,9.1),(0,0,-8)): # tostada, cuchillos
-            box((0,0,1.0),(1.3,1.5,2),wood(*dt.OAK2,axis='Z'),.1,rot=(-12,0,0));[box((-.4+i*.27,-.1,2.4),(.14,.3,1.0),ng,.03,rot=(-12,0,0)) for i in range(4)]
-        lathe([(0,0),(.7,0),(1.35,.75),(1.3,.8),(.65,.1),(0,.1)],wood(*dt.OAK),(-74.2,-3.6,9.1));[ball((-74.2+a,-3.6+b,9.75),.45,mat(c,.6),n=10) for a,b,c in((-.45,.2,'#d4452f'),(.45,.25,'#e8a02c'),(.05,-.45,'#7fae3a'),(0,.1,'#e8a02c'))]
-        [cyl((-62.2+.0,-.9-i*0,9.1),(-62.2,-.9,10.6),.28,mat('#8fc5a4',.3),.06) for i in range(1)];cyl((-62.2,-.9,10.6),(-62.2,-.9,11.0),.1,mat('#ffffff'));box((-68.8,-2.4,9.18),(1.0,.6,.24),mat('#f2c12e',.9),.06);box((-68.8,-2.4,9.34),(1.0,.6,.1),mat('#3f7a4a',.95),.03)
-        # colgados: barra con utensilios
-        cyl((-58.6,-.35,14.2),(-55.4,-.35,14.2),.08,NG())
-        for i,(c,h) in enumerate((('#8f5f39',2.0),('#1d1e21',2.2),('#b98d5a',1.9),('#1d1e21',2.1))):
-            u=-58.4+i*.85;cyl((u,-.45,14.15),(u,-.45,14.15-h),.075,mat(c,.5));z=14.15-h
-            if i==0:soft((u,-.45,z-.35),(.55,.16,.9),mat(c,.6),.5)
-            elif i==1:ball((u,-.62,z-.2),.36,mat(c,.4),s=(1,.8,.8),n=8)
-            elif i==2:box((u,-.45,z-.45),(.62,.09,1.1),mat(c,.6),.04)
-            else:[tube([(u,-.45,z+.05),(u+k*.3,-.45,z-.5),(u,-.45,z-1.0)],.03,mat('#9aa0a6',.4),smooth=True,res=1) for k in(-1,-.4,.4,1)]
+        esc('vintage_electric_kettle',(-46.3,-2.5,9.07),150,.82,3500,centro=True)
+        esc('wooden_cutting_board',(-60.4,-.95,9.1),0,.78,900,rot=(-81,0,90));esc('wooden_cutting_board',(-57.6,-3.3,9.07),12,.7,900);esc('lemon',(-57.1,-3.2,9.35),30,1.0,500,centro=True);esc('lemon',(-57.8,-3.0,9.35),110,.95,500,centro=True)
+        esc('tea_set_01',(-55.9,-1.6,9.07),0,1.0,2600,'teapot',centro=True)
+        esc('wooden_bowl_01',(-73.6,-3.3,9.07),0,.95,1600,centro=True);[esc('food_apple_01',(-73.6+a,-3.3+b,9.35+h),r,.82,450,centro=True) for a,b,h,r in((-.5,.25,.05,0),(.45,.3,.05,80),(0,-.5,.05,150),(.05,.1,.55,200))];esc('bananas',(-71.0,-2.6,9.07),25,.9,2200,'bunch',centro=True)
+        esc('multi_cleaner_bottle',(-62.3,-.95,9.07),160,.9,1200,centro=True);esc('ceramic_vase_03',(-69.0,-1.1,9.07),0,.5,700,centro=True);[esc('wooden_spoon',(-69.0+a,-1.1,10.2),0,.85,350,rot=(80+b,0,c)) for a,b,c in((-.1,8,20),(.12,-4,200),(0,6,110))];box((-67.6,-1.2,9.2),(1.0,.6,.24),mat('#c9ad3a',.95),.06)
         # ventana: alféizar con macetas
-        planta(-69.4,.35,11.75,.72,'#c9704a',3);planta(-61.9,.35,11.75,.66,'#e4e0d6',8)
+        esc('potted_plant_04',(-69.2,.35,11.68),0,.78,2600,centro=True);esc('potted_plant_04',(-62.1,.35,11.68),130,.66,2200,centro=True)
         # heladera
         g=mat('#cfd3d7',.4);g2=mat('#d9dce0',.4);n_=mat('#43474d',.6)
         box((-79.7,-3.0,9.3),(6.7,5.6,17.9),g,.12);box((-79.7,-3,.3),(6.4,5.4,.6),n_,0);box((-79.7,-5.98,13.1),(6.6,.42,10.2),g2,.14);box((-79.7,-5.98,4.2),(6.6,.42,7.3),g2,.14);[cyl((-77.2,-6.5,z-l/2),(-77.2,-6.5,z+l/2),.13,MT()) for z,l in((11.6,4.2),(5.6,3.2))];[cyl((-77.2,-6.1,z),(-77.2,-6.5,z),.09,MT()) for z in(9.9,13.3,4.4,6.8)]
-        for a,z,w,h,c,r in((-80.8,14.6,1.5,1.9,'#fff2b0',4),(-79,15.4,1.3,1.3,'#ff9d8a',-6),(-80.4,12.2,1.9,1.4,'#a9d4ee',2)):box((a,-6.21,z),(w,.03,h),mat(c,.9),0,rot=(0,r,0));ball((a,-6.24,z+h/2-.18),.17,mat('#d8232f',.5),n=8);[box((a,-6.23,z+.1-i*.3),(w*.65,.01,.05),mat('#5a5a5a'),0,rot=(0,r,0)) for i in range(3)]
-        box((-81.2,-3,19.5),(2.6,3.4,2.4),wood('#a87a48','#c49a66','#d6b07c'),.05);box((-78.4,-2.6,19.2),(1.9,.7,1.9+.0),mat('#d8502f',.7),.02);box((-78.3,-3.5,19.45),(1.9,.7,2.4),mat('#3b6fb0',.7),.02)
+        for a,z,w,h,c,r in((-80.8,14.6,1.1,1.4,'#ece7d8',3),(-79.2,14.9,1.0,1.0,'#e8dc9a',-4)):box((a,-6.2,z),(w,.02,h),mat(c,.9),0,rot=(0,r,0));cyl((a,-6.2,z+h/2-.14),(a,-6.27,z+h/2-.14),.13,mat('#2b2d31',.4),0)
+        esc('wicker_basket_01',(-80.6,-3,18.27),4,.85,2200,centro=True);esc('cardboard_box_01',(-78.2,-3,18.27),80,.5,900,centro=True)
 def ventanac(fr):
     c,wd,z,h=VC;X=21
     dt.ventana0(X,c,wd,z,h,fr)
@@ -113,6 +102,7 @@ def ventanac(fr):
     cu=dt.tela('#f1ece0','#e6dfd0',60,.5);cyl((-X+.7,c-wd/2-.9,z+h+.9),(-X+.7,c+wd/2+.9,z+h+.9),.11,mat('#3d4148',.4))
     def f(a,b):u=a*pi*2*17;return Vector((-X+.7+math.sin(u+fb2(a,b))*.16,c-wd/2-.6+(wd+1.2)*a,z+h+.8-2.6*b+(.08*math.sin(a*pi*20) if b>.95 else 0)))
     dt.malla(130,6,f,cu,.05)
+_ale=lambda i:math.sin(i*12.9898)*43758.5453%1*2-1
 fb2=lambda a,b:dt.fb((a*6,b,2),2)*1.2
 def derecha(fr):
     """lado de enfrente: mesa angosta, percheros, zapatos"""
@@ -123,35 +113,29 @@ def derecha(fr):
             x=u+s*2.5;y=-3.6;cyl((x,y,6.7),(x,y,7.1),1.55,w,.12)
             for a in range(4):t=pi/4+a*pi/2;tube([(x+math.cos(t)*1.0,y+math.sin(t)*1.0,6.7),(x+math.cos(t)*1.55,y+math.sin(t)*1.55,.05)],.13,NG(),res=2)
             ring((x,y,2.4),1.32,.08,NG(),rot=(0,0,0))
-        # sobre la mesa: taza, revista, florero
-        lathe([(0,0),(.36,0),(.42,.85),(.36,.85),(.32,.08),(0,.08)],mat('#d98a5a',.5),(u-2.6,-2.6,10.53));box((u+2.4,-2.3,10.6),(2.2,1.6,.12),mat('#4d86b8',.6),0,rot=(0,0,12));box((u+2.4,-2.3,10.68),(1.4,.35,.01),mat('#ffffff'),0,rot=(0,0,12))
-        planta(u-.2,-1.1,10.53,.85,'#e8e4da',11)
-        # cuadros y reloj
-        for a,z,c1,c2,wd,hh in((u-2.9,17.2,'#e8b98a','#c9583f',3.6,4.8),(u+2.9,17.6,'#b9d0c4','#3f6f62',3.6,4.8)):
-            box((a,-.14,z),(wd,.26,hh),ng,.04);box((a,-.29,z),(wd-.45,.04,hh-.45),mat('#f4f1ea',.8),0);box((a,-.32,z-.2),(wd-1.2,.02,hh-1.5),mat(c1,.8),0);cyl((a-.1,-.33,z+.35),(a-.1,-.35,z+.35),.75,mat('#f7e3b0',.8),0);poly([(-1.15,-1.6),(1.15,-1.6),(1.15,-.4),(.4,.15),(-.3,-.6),(-1.15,-.1)],.02,mat(c2,.8),(a,-.36,z-.2),bev=0)
+        esc('tea_set_01',(u-2.7,-2.6,10.53),20,1.0,1400,'(cup_small_01)',centro=True);dt.libros(u+2.5,-2.3,10.53,(4,5),.95,'#c8d0d6',78,1);esc('potted_plant_04',(u-.2,-1.25,10.53),40,1.15,3400,centro=True)
+        esc('hanging_picture_frame_01',(u-3.4,-.02,17.4),0,.72,900);esc('hanging_picture_frame_02',(u+2.6,-.02,17.6),0,.78,1100)
         # llaves de luz, portero eléctrico
         for a in(59.6,87.6):box((a,-.06,11.2),(.82,.12,1.2),mat('#f6f5f1',.4),.04);box((a,-.14,11.2),(.4,.06,.62),mat('#ffffff',.4),.03,rot=(5,0,0))
         box((89.2,-.25,14.4),(1.1,.5,2.3),mat('#f2f2ef',.4),.1);box((89.2,-.52,15),(.75,.04,.7),mat('#22303c',.3),0);[cyl((89.0+i*.22,-.5,13.9),(89.0+i*.22,-.54,13.9),.07,mat('#9aa0a6'),0) for i in range(3)]
         # perchero con abrigo y mochila, banco para zapatos
         box((81,-.2,17.5),(9,.4,1.2),w,.06);[ (cyl((77.6+i*1.7,-.4,17.4),(77.6+i*1.7,-1.0,17.55),.1,NG()),ball((77.6+i*1.7,-1.05,17.58),.17,NG(),n=8)) for i in range(5)]
-        ab=dt.tela('#4a5a72','#3d4c62',50,.6)
+        ab=dt.tela('#2e333b','#2e333b',50,.6)
         def ropa(a,b):
             t=a*2*pi;r=.62+.75*min(1,b*2.4)+.25*b;return Vector((77.8+math.cos(t)*r*1.25+dt.fb((a*3,b*2,1),2)*.16,-1.0-.62*(math.sin(t)*.72*min(1.0,r))+math.cos(t*7)*.07*b,17.3-9.3*b+(-.5*abs(math.cos(t)) if b<.2 else 0)))
         dt.malla(44,16,ropa,ab,.12);[tube([(77.8+s*1.15,-1.0,16.2),(77.8+s*1.75,-1.05,13.5),(77.8+s*1.6,-1.15,10.4)],.42,ab,smooth=True,res=3) for s in(-1,1)]
-        soft((82.7,-1.05,13.6),(2.7,1.4,3.7),mat('#b5532e',.9,bump=.3,bs=40),.3);soft((82.7,-1.75,12.8),(1.9,.6,1.7),mat('#a24927',.9,bump=.3,bs=40),.3);tube([(82.1,-.9,15.3),(82.7,-1.0,17.1),(83.3,-.9,15.3)],.12,mat('#7a3318',.9),smooth=True,res=2);box((82.7,-2.03,13.1),(1.5,.05,.07),ng,0)
+        def ropa2(a,b):
+            q=ropa(a,b);return Vector((q.x+4.9,q.y+dt.fb((a*4,b*3,9),2)*.12,17.3-(17.3-q.z)*.78))
+        dt.malla(44,14,ropa2,paño('#7a6a52'),.12)
         box((81,-1.6,4.2),(9.4,3.0,.45),w,.06);[box((81+s*4.4,-1.6,2.1),(.4,2.9,4.1),w2,.04) for s in(-1,1)];box((81,-1.6,1.7),(8.4,2.8,.25),w,.02)
-        for i,(c,s_) in enumerate((('#e9e9e6','#c9c9c4'),('#2b2d33','#f2f2ef'),('#a03a2c','#efe9dd'))): # pares de zapatos
-            for q in(-.5,.5):
-                x=78.3+i*2.6+q*1.0;soft((x,-1.75,2.35),(.8,2.2,.75),mat(c,.8),.35,f=lambda a,b,z_:(a,b,z_*(1 if b>-.1 else .62)+(0 if b>-.1 else -.1)));box((x,-1.75,2.0),(.84,2.3,.2),mat(s_,.7),.05)
+        esc('rubber_boots',(78.6,-1.75,1.83),180,(.95,.95,.62),2600,'boots_[lr]$',centro=True);esc('wicker_basket_01',(83.2,-1.6,1.83),0,.8,2000,centro=True)
         soft((81,-1.6,4.75),(8.8,2.7,.7),dt.tela('#c9b48e','#b9a27a',50,.5),.15)
         # tacho
-        lathe([(0,0),(1.15,0),(1.35,4.2),(1.25,4.25),(0,4.3)],mat('#8b9096',.4),(59.6,-1.7,0));cyl((59.6,-1.7,4.2),(59.6,-1.7,4.55),1.4,mat('#2b2d31',.5),.1)
+        esc('metal_trash_can',(59.6,-1.9,0),90,.52,2600,'can$|can_handle',centro=True)
     # alfombra larga y felpudo
-    a=mat('#b4573f',.95,bump=.4,bs=60);b=mat('#e6d9bf',.95,bump=.4,bs=60);n=mat('#3d5560',.95,bump=.4,bs=60)
-    box((-8.6,-65,.06),(6.4,25,.12),b,.03);box((-8.6,-65,.075),(5.6,24.2,.12),a,0)
-    for i in range(11):y=-75.5+i*2.1;poly([(-1.9,0),(0,.8),(1.9,0),(0,-.8)],.02,b,(-8.6,y,.145),rot=(0,0,0),bev=0);poly([(-1.1,0),(0,.42),(1.1,0),(0,-.42)],.02,n,(-8.6,y,.16),rot=(0,0,0),bev=0)
-    for s in(-1,1):[tube([(-11.7+i*.42,-65+s*12.5,.05),(-11.7+i*.42+.05,-65+s*13.05,.04)],.05,b,res=1) for i in range(16)]
-    box((EX,-87.9,.1),(8,4.6,.2),mat('#5a4a38',.98,bump=.8,bs=90),.05);box((EX,-87.9,.12),(7.2,3.8,.2),mat('#6d5b45',.98,bump=.8,bs=90),0)
+    a=paño('#6d3b30','alf');b=paño('#cdbfa3','alf');box((-8.6,-65,.05),(6.4,25,.1),b,.03);box((-8.6,-65,.058),(5.7,24.2,.1),a,0);box((-8.6,-65,.064),(5.2,23.6,.1),b,0);box((-8.6,-65,.07),(5.0,23.4,.1),a,0)
+    for s in(-1,1):[tube([(-11.75+i*.2,-65+s*12.5,.05),(-11.75+i*.2+_ale(i)*.08,-65+s*(13.0+_ale(i+9)*.12),.03)],.035,b,res=1) for i in range(32)]
+    box((EX,-87.9,.1),(8,4.6,.2),paño('#4a3d2e','alf'),.05)
 def puertas(fr):
     d=mat('#ece6d8',.5)
     with at((0,Y0,0),(0,0,0)):marco(-9,9,fr)
@@ -162,7 +146,7 @@ def puertas(fr):
     # umbrales de madera
     u=wood('#6f4c2c','#8a6238','#a2794a');box((-9,-40.7,.03),(8.9,1.42,.1),u,0);u2=wood('#6f4c2c','#8a6238','#a2794a',axis='Y');box((5.7,PB,.03),(1.42,8.9,.1),u2,0)
     # puerta de salida: maciza, con cerradura y mirilla
-    r=mat('#7c3b2a',.45);y=Y1
+    r=mat('#5a2f24',.5);y=Y1
     for s in(-1,1):box((EX+s*4.75,y+.1,10.45),(.95,.30,20.9),fr,.05);box((EX+s*4.45,y+.2,10.6),(.25,.36,21),fr,.05)
     box((EX,y+.1,21.4),(10.5,.32,.95),fr,.07);box((EX,y+.14,21.95),(10.9,.5,.2),fr,.05);box((EX,y-.32,10.45),(8.75,.5,20.9),r,.03)
     for zc,h in((15.9,8),(5.6,8.4)):
@@ -175,11 +159,11 @@ def bano(fr):
     # mueble con lavabo, frente a la puerta
     with at((B1,-50.2,0),(0,0,-90)):
         box((0,-2.4,5.7),(9,4.6,5.2),w,.05);[box((s*2.2,-4.78,5.7),(4.2,.2,4.9),wood(*dt.OAK2,scale=1.3,axis='Y'),.05) for s in(-1,1)];[cyl((s*.5,-5.15,5.2),(s*.5,-5.15,7.2),.09,NG()) for s in(-1,1)];[cyl((s*.5,-4.85,z),(s*.5,-5.15,z),.06,NG()) for s in(-1,1) for z in(5.5,6.9)]
-        box((0,-2.5,8.5),(9.4,5,.4),mat('#e9e6df',.4),.06)
+        box((0,-2.5,8.5),(9.4,5,.4),marmol('#e6e3dc'),.04)
         lathe([(0,.18),(1.0,.2),(1.6,.75),(1.78,1.25),(1.9,1.25),(1.75,.6),(1.1,0),(0,0)],bl,(0,-2.7,8.7));cyl((0,-2.7,8.9),(0,-2.7,8.94),.25,m)
         cyl((0,-.55,8.7),(0,-.55,11),.2,m);tube([(0,-.55,10.9),(0,-1.2,11.1),(0,-2.0,10.75)],.14,m,smooth=True);tube([(0,-.55,11),(0,-.45,11.5)],.08,m)
-        cyl((-3.3,-1.4,8.7),(-3.3,-1.4,9.8),.4,mat('#8fb6c4',.4),.05);[tube([(-3.35+s*.1,-1.4,9),(-3.35+s*.45,-1.35,11)],.07,mat(c,.5),res=1) for s,c in((-1,'#e8604a'),(1,'#3f8fd0'))]
-        cyl((3.1,-1.5,8.7),(3.1,-1.5,10),.36,mat('#d9b98c',.4),.05);cyl((3.1,-1.5,10),(3.1,-1.5,10.5),.09,ng);tube([(3.1,-1.5,10.5),(3.1,-2,10.5)],.08,ng,res=1);planta(4.0,-3.3,8.7,.5,'#e4e0d6',5)
+        cyl((-3.3,-1.4,8.7),(-3.3,-1.4,9.8),.4,mat('#8fb6c4',.4),.05);[tube([(-3.35+s*.1,-1.4,9),(-3.35+s*.45,-1.35,11)],.07,mat(c,.5),res=1) for s,c in((-1,'#b9b4a8'),(1,'#6f8791'))]
+        cyl((3.1,-1.5,8.7),(3.1,-1.5,10),.36,mat('#5b4634',.4),.05);cyl((3.1,-1.5,10),(3.1,-1.5,10.5),.09,ng);tube([(3.1,-1.5,10.5),(3.1,-2,10.5)],.08,ng,res=1);esc('potted_plant_04',(3.9,-3.2,8.7),20,.62,2200,centro=True)
         # espejo con borde de luz
         box((0,-.12,15.6),(8.4,.2,8.0),mat('#fff4de',e=2.2),.05);box((0,-.25,15.6),(8,.16,7.6),mat('#9fb0b8',.3),0);quad('x',-.36,-3.95,3.95,11.85,19.35,esp('espejo','#aab6bc'),1)
     # inodoro, contra la pared del fondo
@@ -190,7 +174,7 @@ def bano(fr):
         with at((0,-2.05,4.25),(-80,0,0)):poly([(math.cos(a)*1.8,2.3+math.sin(a)*2.3) for a in[i/28*2*pi for i in range(28)]],.22,bl,bev=.06)
         cyl((-3.9,-1.0,0),(-3.9,-1.0,1.3),.5,bl,.08);cyl((-3.9,-1.0,1.3),(-3.9,-1.0,3.9),.09,m)
         box((3.4,-.2,7.4),(1.5,.3,.3),m,.05);cyl((2.8,-.7,7.2),(4.0,-.7,7.2),.55,mat('#fbfaf6',.95),.05);cyl((2.6,-.7,7.2),(4.2,-.7,7.2),.08,m)
-        box((0,-.6,14.5),(6,1.5,.28),wood(*dt.OAK),.04);[soft((-1.6,-.65,14.95+i*.62),(2.3,1.3,.62),dt.tela(c,None,60,.5),.25) for i,c in enumerate(('#d98a5a','#f1ece0','#7d9488'))];planta(1.6,-.65,14.65,.62,'#c9704a',7)
+        box((0,-.6,14.5),(6,1.5,.28),wood(*dt.OAK),.04);[soft((-1.6,-.65,14.95+i*.62),(2.3,1.3,.62),dt.tela(c,None,60,.5),.25) for i,c in enumerate(('#d98a5a','#f1ece0','#7d9488'))];esc('potted_plant_04',(1.6,-.65,14.64),200,.6,2200,centro=True)
     # ducha en la esquina
     x0,x1,y0,y1=17.6,27,BY,-56.2;cx,cy=(x0+x1)/2,(y0+y1)/2
     box((cx,cy,.3),(x1-x0,y1-y0,.6),bl,.08);box((cx,cy,.58),(x1-x0-1,y1-y0-1,.1),mat('#e4e6e6',.5),.03);cyl((cx,cy,.62),(cx,cy,.68),.5,m)
@@ -200,16 +184,16 @@ def bano(fr):
     vd=esp('vidrio','#ffffff');box((x0+.1,cy,10.4),(.08,y1-y0-.4,19.2),vd,0);box((cx,y1-.1,10.4),(x1-x0-.4,.08,19.2),vd,0);cyl((x0+5.3,y1+.25,8.6),(x0+5.3,y1+.25,11.6),.12,m);[cyl((x0+5.3,y1-.1,z),(x0+5.3,y1+.25,z),.08,m) for z in(9,11.2)]
     tube([(x1-.3,cy,8.5),(x1-.3,cy,20.6),(x1-.9,cy,21.3),(x1-3.2,cy,21.3)],.16,m,smooth=False);cyl((x1-3.2,cy,20.7),(x1-3.2,cy,21.1),1.35,m,.05);cyl((x1-.45,cy-1.3,10.4),(x1-.45,cy+1.3,10.4),.28,m);tube([(x1-.6,cy+.8,10.2),(x1-1.2,cy+1.6,7),(x1-1.0,cy+1.8,10),(x1-.8,cy+1.4,14.6)],.08,m,smooth=True,res=2)
     for z in(10.6,13.4):box((x1-1.0,y0+1.0,z),(1.9,1.9,.12),m,.03)
-    for i,(c,z,h) in enumerate((('#3f7fa8',10.7,1.9),('#e8a03c',10.7,1.5),('#7fae6a',13.5,1.8))):cyl((x1-1.4+i%2*.75,y0+.8+i%2*.4,z),(x1-1.4+i%2*.75,y0+.8+i%2*.4,z+h),.32,mat(c,.4),.06)
+    for i,(c,z,h) in enumerate((('#39454c',10.7,1.9),('#c9c2b2',10.7,1.5),('#5d6a58',13.5,1.8))):cyl((x1-1.4+i%2*.75,y0+.8+i%2*.4,z),(x1-1.4+i%2*.75,y0+.8+i%2*.4,z+h),.32,mat(c,.4),.06)
     # lavarropas, canasto y toallero junto a la pared del cuarto
     with at((14.8,Y0,0),(0,0,0)):
         box((0,-3.05,4.4),(6,5.8,8.5),bl,.12);box((0,-5.98,7.75),(5.8,.08,1.4),gr,.02);box((-1.7,-6.04,7.75),(1.9,.05,.8),bl,.02);cyl((.4,-6.0,7.75),(.4,-6.3,7.75),.42,gr,.05);box((1.95,-6.04,7.8),(1.2,.04,.5),mat('#1c3a4a',.3,e=.4),0)
         ring((0,-6.02,3.9),2.0,.26,gr);cyl((0,-5.9,3.9),(0,-6.02,3.9),1.8,mat('#2a3238',.3),0);lathe([(0,.5),(1.1,.42),(1.75,0)],mat('#46525a',.3),(0,-6.02,3.9),rot=(90,0,0))
-        lathe([(0,0),(1.6,0),(1.9,2.6),(1.75,2.6),(1.5,.2),(0,.2)],mat('#c9a676',.95,bump=.8,bs=30),(-.9,-3,8.65));soft((-.9,-3,10.9),(2.9,2.7,1.3),dt.tela('#f1ece0','#d9e2e6',40,.6),.5);cyl((2,-2.6,8.65),(2,-2.6,10.9),.55,mat('#4d8fd0',.5),.12);cyl((2,-2.6,10.9),(2,-2.6,11.3),.34,mat('#f2f2ef',.5),.05)
+        esc('wicker_basket_01',(-.9,-3,8.65),0,1.0,2200,centro=True);soft((-.9,-3,9.8),(3.1,2.4,.9),dt.tela('#e8e3d6'),.5);esc('multi_cleaner_bottle',(2,-2.6,8.65),20,1.1,1200,centro=True)
     with at((22.6,Y0,0),(0,0,0)):
         for i in range(8):cyl((-2.4,-.7,3.4+i*1.6),(2.4,-.7,3.4+i*1.6),.13,m)
         for s in(-1,1):cyl((s*2.4,-.7,2.6),(s*2.4,-.7,15.6),.17,m);[cyl((s*2.4,-.02,z),(s*2.4,-.7,z),.1,m) for z in(3.4,14.6)]
-        tt=dt.tela('#d98a5a','#c97a4a',60,.7)
+        tt=paño('#8d9a8c')
         def to(a,b):
             t=b*2-1;y=-.7-(.24 if t>0 else -.22)*min(1,abs(t)*9);return Vector((-1.9+3.8*a,y+dt.fb((a*3,b*4,3),2)*.07,14.8+.14-abs(t)*(6.4 if t>0 else 5.2)))
         dt.malla(16,40,to,tt,.1)
@@ -295,7 +279,7 @@ def hornea(nm,L,R_,modo,comb,marg):
     s=bpy.context.scene;esc=EDIA if modo=='dia' else ENOCHE;bpy.ops.object.select_all(action='DESELECT');[o.select_set(True) for o in L];bpy.context.view_layer.objects.active=L[0];spp=s.cycles.samples;t0=time.time()
     I=pasada(L,R_,type='DIFFUSE',pass_filter={'DIRECT','INDIRECT'});s.cycles.samples=1;P=pasada(L,R_,type='POSITION');N=pasada(L,R_,type='NORMAL',normal_space='OBJECT');val=N.max(-1)>1e-4;s.cycles.samples=4
     if comb:A=pasada(L,R_,type='DIFFUSE',pass_filter={'COLOR'});E=pasada(L,R_,type='EMIT')
-    s.cycles.samples=spp;t1=time.time();vis=val&(I.max(-1)>2e-3);I=vecinos(suaviza(rellena(I,vis,20)),P,N*2-1,val,vis);X=I*A+E if comb else I
+    s.cycles.samples=spp;t1=time.time();vis=val&(I.max(-1)>2e-3);I=vecinos(suaviza(rellena(I,vis,20)),P,N*2-1,val,vis);X=I+np.where(E>1e-3,E/np.maximum(A,.02),0) if comb==2 else I*A+E if comb else I
     y=X[val].mean(-1);print(nm,modo,'mediana',round(float(np.median(y))*esc,3),'hornea',round(t1-t0),'limpia',round(time.time()-t1));X=X*esc;X=np.where(X>1.1,1.1+(X-1.1)/(1+(X-1.1)/.85),X)
     rellena(X,val,marg+4)
     # el juego usa la textura a media exposición
@@ -321,28 +305,21 @@ def main2():
     if MODO=='ver':
         alumbra(q,os.environ.get('LUZ','dia'),os.environ.get('LUZ','dia')=='dia');ajusta(int(os.environ.get('SPP','24')),4);s=bpy.context.scene;s.cycles.use_denoising=True;s.render.resolution_x,s.render.resolution_y=(960,540);s.view_settings.view_transform='Standard';s.view_settings.exposure=-.6;s.render.image_settings.file_format='JPEG'
         if 'g' in P:P['g'].hide_render=True
-        V={'a':((-9,-38,16),(-9,-80,8)),'b':((-6,-89,16),(-12,-50,9)),'c':((-3,-60,16),(-21,-58,9)),'d':((-14,-74,16),(5,-72,9)),'e':((8,-50,16),(27,-53,9)),'f':((20,-49,16),(12,-65,6)),'g':((-6,-60,16),(-5,-91,9)),'h':((24,-56,16),(8,-44,8))}
+        V={'m':((-9,-36,16),(9,-8,6)),'n':((4,-16,15),(-21,-16,11)),'o':((10,-20,14),(21,-12,3)),'p':((0,-8,15),(18,-34,7)),'q':((6,-12,15),(-18,-33,9)),'a':((-9,-38,16),(-9,-80,8)),'b':((-6,-89,16),(-12,-50,9)),'c':((-3,-60,16),(-21,-58,9)),'d':((-14,-74,16),(5,-72,9)),'e':((8,-50,16),(27,-53,9)),'f':((20,-49,16),(12,-65,6)),'g':((-6,-60,16),(-5,-91,9)),'h':((24,-56,16),(8,-44,8))}
         for k in(ARG[2] if len(ARG)>2 else ''.join(V)):
             p,m_=V[k];c=bpy.data.cameras.new('c');c.lens=20;o=bpy.data.objects.new('c',c);s.collection.objects.link(o);o.location=p;o.rotation_mode='QUATERNION';o.rotation_quaternion=(Vector(m_)-Vector(p)).to_track_quat('-Z','Y');s.camera=o;s.render.filepath=f'{OUT}/v{k}.jpg';bpy.ops.render.render(write_still=True)
         return
-    reducir(O['m'],34000);desplegar(O['m'],marg=.0015);reducir(P['k'],int(os.environ.get('TRIK','60000')));desplegar(P['k'],marg=.0012);[reducir(P[k],n) for k,n in(('c',9000),)];luzuv([O['w'],O['f'],O['t']]);LP=[P[k] for k in 'wzsqr'];luzuv(LP)
-    O['b'].hide_render=True;P['g'].hide_render=True;P['e'].hide_render=True;SPP_=int(os.environ.get('SPP','22'));TH=int(os.environ.get('TH','4'))
-    tapa=box((-23,-12,14),(.1,40,30),mat('#202020'),0);tapa.hide_render=True
-    for modo in('dia','noche'):
-        if MODO=='hornea':
-            tapa.hide_render=True;alumbra(q,modo);ajusta(SPP_,TH);hornea('c0-l',[O['w'],O['f'],O['t']],1024,modo,0,3);hornea('c0-m',[O['m']],2048,modo,1,16);print('cuarto',modo,round(time.time()-t0),flush=True)
-        tapa.hide_render=False;alumbra(q,modo,modo=='dia');ajusta(SPP_,TH);hornea('pas-l',LP,1024,modo,0,3);hornea('pas-k',[P['k']],int(os.environ.get('TK','2560')),modo,1,14);print('pasillo',modo,round(time.time()-t0),flush=True)
-    bpy.data.objects.remove(tapa);limpiamat({k:v for k,v in O.items() if k!='b'});limpiamat(P);[setattr(o,'hide_render',False) for o in(*O.values(),*P.values())]
-    exportar(list(P.values()),f'{OUT}/pas.glb');json.dump(dict(s=TOP_),open(f'{OUT}/pas.json','w'))
-    if MODO=='hornea':
-        N0={k:O[k] for k in 'mwfta'}
-        for v in list(bpy.data.objects):
-            if v not in N0.values():bpy.data.objects.remove(v)
-        for k,v in N0.items():v.name='n_'+k
-        antes=set(bpy.data.objects);bpy.ops.import_scene.gltf(filepath=os.environ['BASE']);b=next(v for v in bpy.data.objects if v not in antes and v.type=='MESH' and v.name.split('.')[0]=='b');b.data.transform(b.matrix_world);b.matrix_world=Matrix();b.data.transform(Matrix.Scale(10,4))
-        for v in list(bpy.data.objects):
-            if v not in antes and v!=b:bpy.data.objects.remove(v)
-        for k,v in N0.items():v.name=k
-        C_=[*N0.values(),b];b.name='b';exportar(C_,f'{OUT}/c0.glb')
-    print('OK',round(time.time()-t0),flush=True)
+    [reducir(P[k],n) for k,n in(('c',9000),) if k in P];KM=[O['m']];KB=[O['b']];KK=[P['k']];print('caras',{n:tris(o) for n,o in(('m',O['m']),('b',O['b']),('k',P['k']))},flush=True)
+    for o in(O['m'],O['b'],P['k']):F.empaca(o)
+    luzuv([O['w'],O['f'],O['t']]);LP=[P[k] for k in 'wzsqr'];luzuv(LP);print('uv',round(time.time()-t0),flush=True)
+    for k in 'ge':P[k].hide_render=True
+    SPP_=int(os.environ.get('SPP','22'));TH=int(os.environ.get('TH','4'));tapa=box((-23,-12,14),(.1,40,30),mat('#202020'),0)
+    for modo in os.environ.get('MODOS','dia,noche').split(','):
+        if MODO!='hornea':break
+        tapa.hide_render=True;alumbra(q,modo);ajusta(SPP_,TH);O['b'].hide_render=True
+        hornea('c0-l',[O['w'],O['f'],O['t']],1024,modo,0,3);hornea('c0-m',KM,1024,modo,2,8);O['b'].hide_render=False;hornea('c0-b',KB,1024,modo,2,8);O['b'].hide_render=True;print('cuarto',modo,round(time.time()-t0),flush=True)
+        tapa.hide_render=False;alumbra(q,modo,modo=='dia');ajusta(SPP_,TH);hornea('pas-l',LP,1024,modo,0,3);hornea('pas-k',KK,2048,modo,2,8);print('pasillo',modo,round(time.time()-t0),flush=True)
+    bpy.data.objects.remove(tapa);[setattr(o,'hide_render',False) for o in(*O.values(),*P.values())]
+    for D in(O,P):limpiamat({k:v for k,v in D.items() if not (k in 'mbk' and F.cierra(v))})
+    exportar(list(P.values()),f'{OUT}/pas.glb');json.dump(dict(s=TOP_),open(f'{OUT}/pas.json','w'));exportar(list(O.values()),f'{OUT}/c0.glb');print('OK',round(time.time()-t0),flush=True)
 main2()

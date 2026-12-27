@@ -2,67 +2,52 @@
 from kit import *
 import kit,room
 from mathutils import noise as NZ
+import foto as F;from foto import esc,paño
 OAK=('#a87a48','#c9995f','#dcb27c');OAK2=('#9c6f40','#bd8d55','#d2a66f')
 def fb(p,o=4):return NZ.fractal(Vector(p),1.0,2.0,o)
-def tela(c,c2=None,s=70,b=.5):
-    """tela con trama: dos tonos muy cercanos y relieve fino"""
-    k=('tela',c,c2,s)
-    if k in kit._m:return kit._m[k]
-    M,t,B=nodes('tela');L=t.links.new;co=t.nodes.new('ShaderNodeTexCoord');n=t.nodes.new('ShaderNodeTexNoise');n.inputs['Scale'].default_value=s*.08;n.inputs['Detail'].default_value=8;n.inputs['Roughness'].default_value=.7;L(co.outputs['Object'],n.inputs['Vector']);r=ramp(t,[(.3,c2 or c),(.62,c)]);L(n.outputs[0],r.inputs[0]);L(r.outputs[0],B.inputs['Base Color']);B.inputs['Roughness'].default_value=.95
-    w=t.nodes.new('ShaderNodeTexNoise');w.inputs['Scale'].default_value=s;w.inputs['Detail'].default_value=2;L(co.outputs['Object'],w.inputs['Vector']);u=t.nodes.new('ShaderNodeBump');u.inputs['Strength'].default_value=b;u.inputs['Distance'].default_value=.03;L(w.outputs[0],u.inputs['Height']);L(u.outputs[0],B.inputs['Normal']);kit._m[k]=M;return M
+def tela(c,c2=None,s=70,b=.5,fam='tel'):return paño(c,fam)
+def tela_uv(o):o['tela_uv']=1;return o
 def malla(nu,nv,f,ma,grosor=0,cerrar=0):
     bm=bmesh.new();V=[[bm.verts.new(f(i/nu,j/nv)) for j in range(nv+1)] for i in range(nu+1)]
     for i in range(nu):
         for j in range(nv):bm.faces.new((V[i][j],V[i+1][j],V[i+1][j+1],V[i][j+1]))
-    o=bm_obj(bm,ma)
+    # uv en metros a lo largo de la tela, para que la trama siga los pliegues
+    u=bm.loops.layers.uv.new('UVMap');du=[0];dv=[0];n2=nv//2
+    for i in range(nu):du.append(du[-1]+(V[i+1][n2].co-V[i][n2].co).length/10)
+    for j in range(nv):dv.append(dv[-1]+(V[0][j+1].co-V[0][j].co).length/10)
+    ix={V[i][j]:(du[i],dv[j]) for i in range(nu+1) for j in range(nv+1)}
+    for f_ in bm.faces:
+        for l in f_.loops:l[u].uv=ix[l.vert]
+    o=tela_uv(bm_obj(bm,ma))
     if grosor:s=o.modifiers.new('g','SOLIDIFY');s.thickness=grosor;s.offset=-1
     return o
-def manta(hw,y0,y1,top,cae,ma,arr=.16,sem=0,pie=True,r=.7,alto=0):
-    """tela que cae por los lados y a los pies de la cama, con arrugas"""
-    def perfil(u,m):  # recorre m de plano, una curva y la caída
-        a=abs(u);s=1 if u>0 else -1;q=m-r
-        if a<=q:return s*a,0,0
-        t=a-q;L=r*pi/2
-        if t<L:g=t/r;return s*(q+math.sin(g)*r),r*(1-math.cos(g)),g/(pi/2)
-        return s*m,r+t-L,1
-    tot=hw+cae
-    def f(a,b):
-        x,dx,kx=perfil((a*2-1)*tot,hw);v=b*(y1-y0+(cae if pie else 0));y=y1-v;dy=ky=0
-        if pie and y<y0+r:
-            t=y0+r-y;L=r*pi/2
-            if t<L:g=t/r;y=y0+r-math.sin(g)*r;dy=r*(1-math.cos(g));ky=g/(pi/2)
-            else:y=y0;dy=r+t-L;ky=1
-        z=top-max(dx,dy);k=max(kx,ky);n=fb((x*.35+sem,y*.28,z*.3),4)*1.1+abs(fb((x*.9+sem*2,y*.5+4,1),3))*.7-.25;n*=arr*(1+k*.9);on=math.sin((y if kx>ky else x)*1.5+fb((x*.4,y*.4,sem),2)*2.6)*.16*k
-        n+=on;return Vector((x+(1 if x>0 else -1)*kx*(n+.06),y-ky*(n+.06),z+(1-k)*n+alto))
-    return malla(56,72,f,ma,.12)
-def almohada(x,y,z,ma,rz=0,rx=0,s=(3.7,2.3,1.05)):
-    with at((x,y,z),(rx,0,rz)):
-        o=soft((0,0,0),s,ma,.62,sub=4)
-        tx=bpy.data.textures.new('a','CLOUDS');tx.noise_scale=.9;tx.noise_depth=3;d=o.modifiers.new('d','DISPLACE');d.texture=tx;d.strength=.22;d.mid_level=.5;d.texture_coords='GLOBAL'
-        tube([(s[0]/2*math.copysign(abs(math.cos(a))**.35,math.cos(a))*.985,s[1]/2*math.copysign(abs(math.sin(a))**.35,math.sin(a))*.985,0) for a in[i/40*2*pi for i in range(40)]],.045,ma,cyc=True)
+CAMA=os.environ.get('CAMA','')
 def cama(x,y,c1,c2):
+    """madera y ropa de cama simulada (telas.py)"""
     with at((x,y,0)):
-        w=wood(*OAK,scale=1.1);wz=wood(*OAK2,axis='Y',scale=1.1);sab=tela('#f3f2ee','#e6e4de',60,.3);cob=tela(c1,'#6c80a1',55,.6)
-        for s in(-1,1):box((s*4.55,-.1,1.75),(.35,16,1.5),wz,.08);box((s*4.35,-7.8,.5),(.5,.5,1),w,.05);box((s*4.35,7.7,.5),(.5,.5,1),w,.05)
-        box((0,-8.05,1.75),(9.45,.35,1.5),w,.08);box((0,8.1,2.9),(9.7,.38,5.8),w,.1);box((0,7.86,4.55),(8.7,.1,1.7),wood(*OAK2,scale=1.5),.04);box((0,7.86,2.55),(8.7,.1,1.7),wood(*OAK2,scale=1.4),.04);box((0,8.1,5.88),(9.9,.55,.2),w,.05)
-        soft((0,-.1,2.85),(8.75,15.6,1.9),sab,.16);manta(4.55,-7.95,2.4,4.0,1.55,cob,.2,3);manta(4.6,1.35,3.1,4.12,1.35,sab,.1,8,pie=False,r=.75)
-        for s in(-1,1):almohada(s*2.15,5.85,4.45,tela('#f6f5f1','#e9e7e1',60,.3),s*-4,16)
-        almohada(.3,4.35,4.75,tela(c2,'#c98a4a',60,.5),7,34,(2.6,1.9,.95))
+        w=wood(*OAK2,scale=1.1);wy=wood(*OAK2,axis='Y')
+        for s in(-1,1):box((s*4.62,-.1,1.75),(.3,16,1.5),wy,.05);box((s*4.4,-7.75,.5),(.55,.55,1),w,.04);box((s*4.4,7.7,.5),(.55,.55,1),w,.04)
+        box((0,-8.05,1.75),(9.54,.3,1.5),w,.05);box((0,8.12,3.1),(9.7,.34,6.2),w,.05)
+        for s in(-1,1):box((s*2.35,7.9,4.75),(4.5,.34,2.3),paño('#8a8378'),.14)
+        with bpy.data.libraries.load(CAMA) as (a,b):b.objects=['alm1','alm2','edredon','manta','colchon']
+        for o,(c,f,g) in zip(b.objects,(('#efece4','tel',0),('#efece4','tel',0),(c1,'tel',.24),('#ffffff','lan',.07),('#e9e6de','tel',0))):
+            me=o.data;me.materials.clear();me.materials.append(paño(c,f));q=bpy.data.objects.new(o.name,me);bpy.context.scene.collection.objects.link(q);q.parent=PAR[0];q.scale=(10,10,10)
+            if o.name!='colchon':tela_uv(q)
+            if g:z=q.modifiers.new('g','SOLIDIFY');z.thickness=g/10;z.offset=1
+            if o.name.startswith('edredon'):
+                t=bpy.data.textures.new('a','CLOUDS');t.noise_scale=.16;t.noise_depth=2;d=q.modifiers.new('d','DISPLACE');d.texture=t;d.strength=.022;d.mid_level=.5
+            if o.name.startswith('manta'):q.location=(0,0,.30);q.scale=(10.75,10,10)
+        o=bpy.data.objects.new('cojin',next(v for v in b.objects if v.name.startswith('alm1')).data.copy());bpy.context.scene.collection.objects.link(o);o.parent=PAR[0];o.data.materials.clear();o.data.materials.append(paño(c2));tela_uv(o);o.data.transform(Matrix.Translation((.215,-.605,-.462)));o.matrix_local=Matrix.Translation((.1,4.55,5.15))@Euler((R(12),0,R(9))).to_matrix().to_4x4()@Matrix.Diagonal((7.4,9.4,11,1))
 def tirador(p,h,eje='z'):
     k=mat('#25272c',.35);v=Vector((0,0,1)) if eje=='z' else Vector((1,0,0));p=Vector(p);cyl(p-v*h/2,p+v*h/2,.085,k);[cyl(p+v*s*h*.4,p+v*s*h*.4+Vector((0,.3,0)),.06,k,0) for s in(-1,1)]
 def armario(x,y,rot,w=10):
     with at((x,y,0),(0,0,rot)):
-        m=wood(*OAK,axis='Z');d=wood(*OAK2,axis='Z',scale=1.25);h=wood(*OAK,scale=1.3);n=mat('#2b2018',.9)
-        box((0,.1,10.3),(w,5.2,19.4),m,.06);box((0,0,.45),(w-.3,5.2,.9),n,.03);box((0,-.05,20.2),(w+.4,5.8,.45),h,.08);box((0,0,20.5),(w+.1,5.5,.2),h,.04)
+        m=wood(*OAK2,axis='Z');h=wood(*OAK2);n=mat('#14110e',.9);k=mat('#1b1c1f',.38)
+        box((0,.1,10.35),(w,5.1,19.3),m,.03);box((0,.1,.35),(w-.5,4.6,.7),n,0);box((0,0,20.1),(w+.1,5.5,.3),h,.03);box((0,-2.5,10.35),(w-.1,.12,19),n,0)
         for s in(-1,1):
-            cx=s*w/4;aw=w/2-.16;box((cx,-2.72,10.35),(aw,.3,18.9),d,.05)
-            for zc,hh in((15.2,8.2),(5.6,8.4)):
-                for q in(-1,1):box((cx+q*(aw/2-.42),-2.95,zc),(.62,.18,hh),m,.05);box((cx,-2.95,zc+q*(hh/2-.31)),(aw-.24,.17,.62),h,.05)
-                box((cx,-2.9,zc),(aw-2.1,.1,hh-1.9),d,.04)
-            tirador((s*.42,-3.32,10.4),2.6)
-        box((0,-2.6,10.35),(.1,.2,18.9),n,0)
-        # encima: una maleta y una caja
-        box((-2,.2,21.7),(4.6,3.4,2.1),mat('#3c4f5e',.6),.3);[box((-2+s*1.3,.2,21.7),(.3,3.46,2.16),mat('#7a4e2c',.6),.04) for s in(-1,1)];box((2.6,.3,21.35),(3,2.8,1.5),mat('#b98d5f',.9),.05);box((2.6,.3,22.12),(3.04,.35,.03),mat('#d9c39a',.6),0)
+            box((s*w/4,-2.66,10.33),(w/2-.09,.22,19.1),m,.025);cyl((s*.5,-3.0,8),(s*.5,-3.0,13),.07,k);[cyl((s*.5,-2.75,z),(s*.5,-3.0,z),.055,k,0) for z in(8.4,12.6)]
+        esc('vintage_suitcase',(-1.9,.2,20.27),0,(.62,.62,.62),2500,'suitcase_02',rot=(90,0,8),centro=True)
+        esc('cardboard_box_01',(2.7,.3,20.3),94,.62,900,centro=True)
 def libro_fila(x0,x1,y,z,rs):
     C=['#a63d3d','#2f5a94','#d6a23c','#3f7a58','#ded8c8','#6a4d92','#273244','#c97a4a','#1f6f78','#8a2f55'];x=x0;rs=random.Random(rs)
     while x<x1-.22:
@@ -72,25 +57,29 @@ def libro_fila(x0,x1,y,z,rs):
             if rs.random()<.6:[box((0,-d/2-.006,h*q),(w*.95,.02,.07),mat('#e8cf8a',.5),0) for q in(.2,.8)]
             elif rs.random()<.6:box((0,-d/2-.006,h*.62),(w*.6,.02,h*.3),mat('#f3efe4',.8),0)
         x+=w+(.12 if inc else .004)
+def libros(x,y,z,q,s=1,col='#ffffff',rz=0,acostados=0):
+    """grupo de libros escaneados: q = números de la colección"""
+    p='book(%s)$'%'|'.join('%02d'%i for i in q)
+    if acostados:esc('book_encyclopedia_set_01',(x,y,z),0,s,220*len(q),p,rot=(0,90,rz),col=col,centro=True)
+    else:esc('book_encyclopedia_set_01',(x,y,z),rz,s,260*len(q),p,col=col,centro=True)
 def repisa(x,y,rot):
     with at((x,y,0),(0,0,rot)):
-        w=wood(*OAK);v=wood(*OAK,axis='Z');bk=wood('#8f673c','#a87c4b','#b98d5a',axis='Z',scale=.8)
-        for s in(-1,1):box((s*4.6,0,8),(.32,2.7,16),v,.04)
-        for i in range(5):box((0,.02,.4+i*3.85),(8.95,2.6,.3),w,.04)
-        box((0,1.27,8),(9.2,.1,15.8),bk,0);box((0,0,16.1),(9.7,2.9,.25),w,.06);box((0,-1.1,.12),(8.9,.2,.3),w,0)
-        libro_fila(-4.3,.3,.1,.56,1);libro_fila(1.5,3.2,.1,.56,2);[box((-1.2+4.6,.1,.75+i*.34),(1.7,1.5,.32),mat(c,.6),.03,rot=(0,0,r)) for i,(c,r) in enumerate((('#a63d3d',4),('#ded8c8',-6),('#2f5a94',9)))]
-        libro_fila(.4,4.2,.1,8.26,3);box((-2.8,.2,8.95),(1.9,1.4,1.4),mat('#1d1f24',.6),.12);ring((-2.8,-.52,9.0),.42,.06,mat('#5b6068',.4));cyl((-2.8,-.5,9.0),(-2.8,-.54,9.0),.36,mat('#33363d',.7),0)
+        w=wood(*OAK2);k=mat('#1a1b1e',.45)
+        for s in(-1,1):
+            for q in(-1,1):box((s*4.62,q*1.18,8.1),(.22,.22,16.2),k,.02)
+            for z in(.3,16.05):box((s*4.62,0,z),(.2,2.3,.2),k,.02)
+        for i in range(5):box((0,0,.4+i*3.85),(9.1,2.62,.3),w,.03)
+        for s in(-1,1):o=box((0,1.16,8.1),(.07,.07,17.8),k,0,rot=(0,s*30,0))
+        libros(-2.6,.1,.55,range(1,10),.98);libros(3.2,.0,.55,(13,14),1.0,'#b9c6d8',90,1);esc('wicker_basket_01',(1.3,0,.55),0,.62,1500,centro=True)
+        libros(2.6,.1,8.25,range(11,18),.98,'#cfd6c6');esc('boombox',(-2.4,.1,8.25),0,.52,2200,centro=True)
+        esc('ceramic_vase_03',(3.6,0,16.2),0,.62,900,centro=True);esc('standing_picture_frame_01',(1.6,0,16.2),-80,1.1,500,centro=True);libros(-1.6,0,16.2,(6,7,8),.95,'#d8c4b0',90,1);esc('gamepad',(-1.6,-.1,17.05),20,.42,1500,centro=True)
 def mesita(x,y):
     with at((x,y,0)):
-        w=wood(*OAK);d=wood(*OAK2,scale=1.4);box((0,0,2.35),(3.3,3.1,3.7),wood(*OAK,axis='Z'),.06);box((0,-.02,4.3),(3.6,3.4,.24),w,.07);[box((sx*1.4,sy*1.3,.25),(.3,.3,.5),w,.03) for sx in(-1,1) for sy in(-1,1)]
-        for z in(3.25,1.5):box((0,-1.6,z),(2.95,.16,1.55),d,.05);cyl((0,-1.68,z),(0,-1.95,z),.13,mat('#25272c',.4));ball((0,-1.98,z),.17,mat('#25272c',.4),n=8)
-        br=mat('#b08a45',.4);lathe([(0,0),(.75,0),(.72,.12),(.2,.25),(.13,.5),(.34,.85),(.38,1.15),(.13,1.6),(.1,2.0),(0,2.0)],br,(-.15,.35,4.42));lathe([(1.3,0),(.92,1.75),(.88,1.75),(1.26,0)],mat('#ffe9c4',.9,e=.75),(-.15,.35,6.1));box((1.05,-.7,4.56),(1.0,1.4,.24),mat('#2f5a94',.6),.03,rot=(0,0,14));box((1.05,-.7,4.76),(.95,1.3,.16),mat('#ded8c8',.6),.03,rot=(0,0,6))
+        esc('side_table_01',(0,.05,0),0,(.70,.80,.80),2200,centro=True);z=4.38
+        br=mat('#6f5a34',.35);cyl((-.55,.35,z),(-.55,.35,z+.16),.62,br,.04);cyl((-.55,.35,z+.1),(-.55,.35,z+2.5),.07,br,0);o=lathe([(1.25,0),(.95,1.75),(.92,1.75),(1.22,0)],paño('#efe2c8'),(-.55,.35,z+1.75),n=40);ball((-.55,.35,z+2.35),.3,mat('#ffe9c4',.9,e=3),n=8)
+        esc('alarm_clock_01',(.95,.45,z),-14,.72,2200,centro=True);libros(.75,-.75,z,(3,),.72,'#c9b8a0',74,1)
 def cajas(x,y):
-    c=mat('#b48a5c',.9,bump=.3,bs=30);c2=mat('#a67c4f',.9,bump=.3,bs=30);ci=mat('#cdb48a',.5);et=mat('#eceae4',.7);tn=mat('#3a2f25',.8)
-    for dx,dy,z,s,r in((0,0,1.3,2.6,8),(2.9,.6,1.1,2.2,-12),(.6,.2,3.5,1.9,20)):
-        with at((x+dx,y+dy,z),(0,0,r)):
-            box((0,0,0),(s*1.25,s,s),c,.05);[box((0,q*s*.252,s/2+.012),(s*1.25,s*.49,.03),c2,.012) for q in(-1,1)];box((0,0,s/2+.035),(s*1.262,.34,.02),ci,0);[box((q*(s*.627),0,s*.3),(.02,.34,s*.42),ci,0) for q in(-1,1)];box((-s*.3,s/2+.012,-.1*s),(s*.42,.02,s*.3),et,0)
-            [box((-s*.3-s*.05+i*.02,s/2+.026,-.05*s-i*.13),(s*(.28-.05*(i%2)),.01,.045),tn,0) for i in range(3)];[box((s*.36+i*.2,s/2+.014,-s*.2),(.07,.012,.42),tn,0) for i in(0,1)]
+    esc('cardboard_box_01',(x+.2,y+.3,0),8,.9,1800,centro=True);esc('cardboard_box_01',(x+3.6,y+.6,0),-78,.72,1300,centro=True);esc('cardboard_box_01',(x+.5,y+.4,3.05),24,.62,1300,centro=True)
 def cortina(X,c,wd,z,h,cu,s):
     """media cortina con pliegues que se abren hacia abajo"""
     a0=c+s*(wd/2-.7);a1=c+s*(wd/2+3.0);zt=z+h+1.05;zb=z-3.4
@@ -138,4 +127,5 @@ def enchufe(p,eje,n=1):
         elif eje=='-y':box((x+o,y+.05,z),(.82,.1,.82),b,.05);box((x+o,y+.12,z),(.42,.08,.62),b,.03,rot=(6,0,0))
         else:box((x-.05,y+o,z),(.1,.82,.82),b,.05);[cyl((x-.1,y+o+q*.13,z),(x-.11,y+o+q*.13,z),.045,k,0) for q in(-1,1)]
 def lampara(x,y,H):
-    br=mat('#b08a45',.4);cyl((x,y,H-.25),(x,y,H),.7,br,.05);cyl((x,y,H-1.1),(x,y,H-.2),.09,br);lathe([(2.5,0),(2.45,.2),(2.1,.95),(1.2,1.3),(0,1.35)],mat('#f3ead6',.8),(x,y,H-2.3));lathe([(0,-.42),(1.3,-.3),(2.1,-.05),(2.4,.05)],mat('#fff0d0',e=5),(x,y,H-2.25));ring((x,y,H-2.25),2.46,.07,br,rot=(0,0,0))
+    br=mat('#2a2a2c',.4);cyl((x,y,H-.25),(x,y,H),.62,br,.05);cyl((x,y,H-1.1),(x,y,H-.2),.07,br);te=paño('#efe6d2')
+    lathe([(2.45,0),(2.45,1.45),(2.41,1.45),(2.41,0)],te,(x,y,H-2.35),n=56);cyl((x,y,H-2.3),(x,y,H-2.24),2.38,mat('#fff0d6',.9,e=4.5),0,n=48);[ring((x,y,H-2.35+z),2.45,.035,br,rot=(0,0,0)) for z in(0,1.45)]

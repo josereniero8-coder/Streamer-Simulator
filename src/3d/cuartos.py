@@ -72,9 +72,9 @@ def casa(n):
     a=tomar(lambda:[box((-X-4,c,z+h/2),(.1,wd*1.9,h*1.7),mat('#ffffff',e=1),0) for p,c,wd,z,h in q['v']],'a')
     LA=[]
     def sueltos(): # lo que se puede mover va aparte, con su propia textura
-        dt.cama(X-5.6,-9.2,'#7f93b5','#dfa564');dt.armario(-X+3.2,-31,90);dt.repisa(X-1.6,-27,-90);dt.cajas(X-6,-D+4.5);dt.mesita(X-13,-2.0)
+        dt.cama(X-5.6,-9.2,'#66748c','#b98a4c');dt.armario(-X+3.2,-31,90);dt.repisa(X-1.6,-27,-90);dt.cajas(X-6,-D+4.5);dt.mesita(X-13,-2.0)
     def muebles0():
-        dt.zocalos(X,D,px,fr);dt.puerta(px,D,fr);cu=dt.tela('#6f86ad','#5d739a',60,.7)
+        dt.zocalos(X,D,px,fr);dt.puerta(px,D,fr);cu=dt.tela('#8d8f8c')
         for p,c,wd,z,h in q['v']:
             dt.ventana0(X,c,wd,z,h,fr);dt.radiador(X,c);cyl((-X+.95,c-wd/2-3.4,z+h+1.35),(-X+.95,c+wd/2+3.4,z+h+1.35),.15,mat('#3d4148',.4))
             for s in(-1,1):dt.cortina(X,c,wd,z,h,cu,s);ball((-X+.95,c+s*(wd/2+3.5),z+h+1.35),.3,mat('#3d4148',.4),n=10);box((-X+.4,c+s*(wd/2+2.6),z+h+1.35),(.9,.2,.2),mat('#3d4148',.4),.03)

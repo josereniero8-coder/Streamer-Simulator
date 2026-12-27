@@ -16,7 +16,7 @@ def ring2(p,r,w,ma,rot=(90,0,0),n=72,m=20,s=(1,1,1),arc=(0,360)):return _r(p,r,w
 def lathe2(prof,ma,p=(0,0,0),rot=(0,0,0),n=64,sub=0):return _l(prof,ma,p,rot,min(n,28),sub)
 for M_ in(kit,m1,m2):M_.cyl,M_.box,M_.ring,M_.lathe=cyl2,box2,ring2,lathe2
 TRI={'case':14000,'mon':6000,'kb':12000,'mouse':5000,'head':8000,'mic':7000,'cam':6000,'light':6000,'deck':5000,'chair':9000,'desk':5000,'rug':3000,'plant':9000,'pet':12000,'neon':5000,'wall':7000,'cpu':3500,'gpu':7000,'ram':4000,'mobo':8000,'ssd':3000,'psu':4000,'cool':9000,'net':5000,'led':5000,'home':8000,'dec':2000}
-RES=dict(case=2048,kb=2048,desk=2048,chair=2048,wall=2048) # el resto, 1024
+RES=dict(rug=2048,case=2048,kb=2048,desk=2048,chair=2048,wall=2048) # el resto, 1024
 def fuentes(m):
     """enchufes del material: color, rugosidad, metal, emisión"""
     t=m.node_tree;return t,next((n for n in t.nodes if n.type=='BSDF_PRINCIPLED'),None)
@@ -87,12 +87,13 @@ def final(o,nm,A,Ro,Me,E,O,R,roR=None):
     ti=t.nodes.new('ShaderNodeTexImage');ti.image=imagen(nm+'_c',srgb(A*(.25+.75*O)));L(ti.outputs[0],b.inputs['Base Color'])
     q=np.concatenate([O,Ro,Me],-1);tr=t.nodes.new('ShaderNodeTexImage');tr.image=imagen(nm+'_r',q,'Non-Color',roR or R//2);se=t.nodes.new('ShaderNodeSeparateColor');L(tr.outputs[0],se.inputs[0]);L(se.outputs[1],b.inputs['Roughness']);L(se.outputs[2],b.inputs['Metallic'])
     if E is not None:te=t.nodes.new('ShaderNodeTexImage');te.image=imagen(nm+'_e',srgb(E),'sRGB',R//2);L(te.outputs[0],b.inputs['Emission Color']);b.inputs['Emission Strength'].default_value=1
+    if 'esc' in o.data.uv_layers:o.data.uv_layers.remove(o.data.uv_layers['esc'])
     o.data.materials.clear();o.data.materials.append(M)
     for p in o.data.polygons:p.material_index=0
 def desplegar(o,ang=60,marg=.003):
     bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.context.view_layer.objects.active=o
-    for u in list(o.data.uv_layers):o.data.uv_layers.remove(u)
-    o.data.uv_layers.new(name='UVMap');bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.uv.smart_project(angle_limit=R(ang),island_margin=marg,area_weight=.3);bpy.ops.object.mode_set(mode='OBJECT')
+    for u in [u for u in o.data.uv_layers if u.name!='esc']:o.data.uv_layers.remove(u)
+    o.data.uv_layers.active=o.data.uv_layers.new(name='UVMap');o.data.uv_layers['UVMap'].active_render=True;bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.uv.smart_project(angle_limit=R(ang),island_margin=marg,area_weight=.3);bpy.ops.object.mode_set(mode='OBJECT')
 def reducir(o,meta):
     n=tris(o)
     if n>meta:
@@ -117,6 +118,19 @@ def main():
         try:
             reset();random.seed(n*7+3);pieza(k,n,1 if b else 0);bpy.context.view_layer.update()
             L=[o for o in bpy.context.scene.objects if o.type in('MESH','CURVE','FONT')];P1,P2,V,B=[],[],[],[]
+            if L and all('scan' in o for o in L): # ya trae sus fotos: solo se achican y se junta
+                T=sum(tris(o) for o in L);meta=TRI.get(k,9000)
+                for o in L:
+                    if T>meta:bpy.context.view_layer.objects.active=o;d=o.modifiers.new('d','DECIMATE');d.ratio=meta/T;bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.ops.object.modifier_apply(modifier='d')
+                    for s_ in o.material_slots:
+                        t,b=fuentes(s_.material)
+                        for l in list(b.inputs['Normal'].links):t.links.remove(l)
+                bpy.ops.object.select_all(action='DESELECT');[o.select_set(True) for o in L];bpy.context.view_layer.objects.active=L[0]
+                if len(L)>1:bpy.ops.object.join()
+                m=bpy.context.view_layer.objects.active;m.name='m';m.data.shade_smooth()
+                for im in bpy.data.images:
+                    if im.size[0]>1024 or 'arm' in im.name and im.size[0]>256:z=256 if 'arm' in im.name else 1024;im.scale(z,z);im.pack()
+                exportar([m],f'{OUT}/{nm}.glb');json.dump({'t':tris(m)},open(f'{OUT}/{nm}.json','w'));print('OK',it,tris(m),os.path.getsize(f'{OUT}/{nm}.glb')//1024,'KB',flush=True);continue
             for o in L:
                 ms=[s.material for s in o.material_slots if s.material]
                 if k=='mon' and ms and (ms[0].name.startswith('scr') or n==0 and len(L) and ms[0]==kit._m.get(('#0c1712',.06,0,0,0,1,0,60,0,0,1,.5,0,1.45))):(P2 if (o.matrix_world.translation.x>4) else P1).append(o)
