@@ -164,17 +164,9 @@ html,body{height:100%;background:#0d1222!important}
 .ultra.m3 #gc{left:calc(var(--iz) + 12px)}.ultra.m3 #rs{right:calc(var(--ch) + 12px)}.ultra.m3 #live #alert{left:var(--iz)!important;right:var(--ch)!important}
 .ultra.m3:has(#live.on) #mini:not(.full){width:min(calc(var(--rw)*.77),calc(var(--rw) - 230px*var(--me)));display:none;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) 9px;background:linear-gradient(#2f3a86,#1d2146)}.ultra.m3:has(#live.on) #mini.on:not(.full){display:grid}
 .ultra.m3:has(#live.on) #mini:not(.full) .mh{display:grid;align-content:center;gap:8px;padding:10px}.ultra.m3:has(#live.on) #mini:not(.full) .mh h2{font-size:18px}.ultra.m3:has(#live.on) #mini:not(.full) .mh p{font-size:13.5px}.ultra.m3:has(#live.on) #mini:not(.full) #mc{grid-area:1/2/3/3;height:var(--rh);width:calc(var(--rh)*1.44)}
-/* logos animados */
 .api svg *,.livl *{transform-box:fill-box;transform-origin:center}
-.a-rec{fill:#fff!important;stroke:none;animation:arec 1.4s ease-in-out infinite}@keyframes arec{50%{opacity:.15;transform:scale(.7)}}
-.a-dib{stroke-dasharray:1;animation:adib 3.2s ease-in-out infinite}@keyframes adib{0%{stroke-dashoffset:1}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
-.a-car{animation:acar 3s ease-in-out infinite}@keyframes acar{0%,55%,100%{transform:none}65%{transform:translateX(-2px) rotate(-5deg)}80%{transform:translateX(2px) rotate(3deg)}}
-.a-sac{animation:asac 2.8s ease-in-out infinite}@keyframes asac{0%,60%,100%{transform:none}68%,84%{transform:rotate(-11deg)}76%,92%{transform:rotate(11deg)}}
-.a-pt{stroke-width:3.2;animation:apt 1.5s ease-in-out infinite}.a-pt.b{animation-delay:.2s}.a-pt.c{animation-delay:.4s}@keyframes apt{0%,60%,100%{transform:none;opacity:1}30%{transform:translateY(-2px);opacity:.5}}
-.a-sol{animation:asol 4.5s ease-in-out infinite}@keyframes asol{0%,100%{transform:translateY(5px);opacity:0}25%,75%{transform:none;opacity:1}}
-.a-lat{animation:alat 1.6s ease-in-out infinite}@keyframes alat{50%{transform:scale(1.22)}}
 #task .cen button:not(.on) svg *{animation:none}
-.spl{position:absolute;inset:0;z-index:6;display:grid;place-content:center;justify-items:center;gap:14px;color:#fff;font-size:26px;pointer-events:none;animation:spl .85s ease-in forwards}.spl .api{width:120px;height:120px;animation:pop .28s cubic-bezier(.2,1.5,.4,1)}.spl b{font-weight:700}@keyframes spl{0%,62%{opacity:1}100%{opacity:0}}#app.mon #body{position:relative}
+.spl{position:absolute;inset:0;z-index:6;display:grid;place-content:center;justify-items:center;gap:14px;color:#fff;font-size:26px;pointer-events:none;animation:spl .85s ease-in forwards}.spl .api{width:120px;height:120px;animation:pop .22s ease-out}.spl b{font-weight:700}@keyframes spl{0%,62%{opacity:1}100%{opacity:0}}#app.mon #body{position:relative}
 /* carga al continuar */
 #carga.ent{animation:cent .2s}@keyframes cent{from{opacity:0}}
 @media(max-height:380px){.ultra.m3 #live.on{--iz:216px}.ultra.m3 .acts4{grid-auto-rows:60px;padding:3px 8px 8px!important}.ultra.m3 .acts4 button{font-size:17px;padding:2px}.ultra.m3 .acts4 .ico{width:22px;height:22px}.ultra.m3 #hy{padding:6px 10px 5px!important}.ultra.m3 #fc{margin:7px 8px 0}}
