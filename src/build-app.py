@@ -15,7 +15,7 @@ r('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:w
 L3=sorted(f for f in os.listdir(O+'/3d') if f.endswith(('.glb','.webp','.json')))
 H3={f:hashlib.md5(open(O+'/3d/'+f,'rb').read()).hexdigest()[:6] for f in L3}
 r('</head>','''<style>html:has(#carga),html:has(#carga) body{background:#16339a!important}</style>
-<script>window.VER="27";window.H3=%s;
+<script>window.VER="28";window.H3=%s;
 // iPhone como app: iOS informa mal el alto; el juego usa la pantalla completa
 if(navigator.standalone===true||/iPhone/.test(navigator.userAgent)&&matchMedia("(display-mode:standalone)").matches)document.documentElement.classList.add("ios")
 </script></head>'''%json.dumps(H3,separators=(',',':')))

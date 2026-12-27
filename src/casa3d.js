@@ -13,7 +13,7 @@ const anchoP=()=>Math.min(390,Math.max(300,RO.W*.42))+RO.sr;
 // los menús se ven dentro del monitor: la imagen del monitor llena la pantalla y el panel va justo encima
 let LADO=0;const enMon=t=>!!t&&!!M3()&&t!=='vida'&&t!=='inv'&&t!=='ajus'&&!(t==='act'&&LADO);
 const poseP=()=>{const a=Math.max(RO.sl,RO.sr)+6;return{w:(RO.W-a*2)/RO.W*(S.T.mon>2?.885:1),h:.935,x:.5,y:.5}};
-function pantallaMon(){ponFon();const c=M3()?.caja(poseP()),s=$('#rot').style;if(!c)return;const e=clamp(c.h/560,.62,1);/* el escritorio se arma a unos 560 px de alto y se reduce al tamaño del monitor */for(const[k,v]of[['x',c.x],['y',c.y],['w',c.w/e],['h',c.h/e]])s.setProperty('--m'+k,v.toFixed(1)+'px');s.setProperty('--me',e.toFixed(4));s.setProperty('--rw',c.w.toFixed(1)+'px');s.setProperty('--rh',c.h.toFixed(1)+'px');FILAS=Math.max(1,Math.floor((c.h/e-64)/92));$('#app').classList.toggle('ancho',c.w/e>900);s.setProperty('--mr',S.T.mon?'4px':Math.round(c.h/e*.045)+'px')}
+function pantallaMon(){ponFon();const c=M3()?.caja(poseP()),s=$('#rot').style;if(!c)return;const e=clamp(c.h/560,.62,1);/* el escritorio se arma a unos 560 px de alto y se reduce al tamaño del monitor */for(const[k,v]of[['x',c.x],['y',c.y],['w',c.w/e],['h',c.h/e]])s.setProperty('--m'+k,v.toFixed(1)+'px');s.setProperty('--me',e.toFixed(4));s.setProperty('--rw',c.w.toFixed(1)+'px');s.setProperty('--rh',c.h.toFixed(1)+'px');FILAS=Math.max(1,Math.floor((c.h/e-64)/92));$('#app').classList.toggle('ancho',c.w/e>900);$('#app').classList.toggle('ultra',c.w/c.h>2.2);s.setProperty('--mr',S.T.mon?'4px':Math.round(c.h/e*.045)+'px')}
 function encuadre(){const M=M3();if(!M)return;if(M.sentado){M.sentar(poseP(),.01);pantallaMon()}M.corre(MEN?-RO.W*.2:tab&&!M.sentado?anchoP()/2:0)}
 // ---- lo que se ve: las compras esperan en su caja hasta que las abres
 const visto3=()=>{const T={...S.T},V={...S.V};for(const b of S.nb||[]){T[b.k]=b.n;if(b.v)V[b.k]=1;else delete V[b.k]}return{T,V}};
@@ -69,8 +69,10 @@ const fin=e=>{const p=P.get(e.pointerId),M=M3();if(!p)return;P.delete(e.pointerI
 const K={},T={w:[0,-1],ArrowUp:[0,-1],s:[0,1],ArrowDown:[0,1],a:[-1,0],ArrowLeft:[-1,0],d:[1,0],ArrowRight:[1,0]},mv=()=>{let x=0,y=0;for(const k in K)if(K[k]){x+=T[k][0];y+=T[k][1]}M3()?.joy(clamp(x,-1,1),clamp(y,-1,1))};addEventListener('keydown',e=>{if(e.target.matches?.('input'))return;if(T[e.key]&&!tab&&!LV){K[e.key]=1;mv()}else if(e.key==='e'&&!tab&&!LV)A.uso()});addEventListener('keyup',e=>{if(T[e.key]){K[e.key]=0;mv()}})}
 // ---- un cuadro del mundo: pantallas del monitor y cámara
 let p3T=0,p3U=0,p3L=0,lento=0,PC3=null,CH3=null;
+// en el monitor curvo asoma un borde arriba y abajo del panel: se pinta como continuación del directo
+function fondoLV(x){const g=x.createLinearGradient(0,0,512,0);x.fillStyle=CCOL[S.col|0];x.fillRect(0,0,512,60);g.addColorStop(0,'#1a144059');g.addColorStop(1,'#1a1440e0');x.fillStyle=g;x.fillRect(0,0,512,60);x.fillStyle='#262a52';x.fillRect(0,60,512,228);const s=$('#scr');if(s)x.drawImage(s,95,60,299,228);x.fillStyle='#fff';x.fillRect(394,60,118,228)}
 function cuadro3(dt,t,now){const M=M3();if(!M)return;const seat=M.sentado,box=$('#modal').classList.contains('open')||$('#party').classList.contains('on')||$('#mini').classList.contains('full');
- if(now-p3T>(seat?200:600)){p3T=now;PC3=PC3||cvs(640,360);const x=PC3.getContext('2d');x.setTransform(1.25,0,0,1.25,0,0);if(LV){x.fillStyle='#0e1119';x.fillRect(0,0,512,288)}else escri(x,$('#app').classList.contains('mon'));M.pantalla('p',PC3)}
+ if(now-p3T>(seat?200:600)){p3T=now;PC3=PC3||cvs(640,360);const x=PC3.getContext('2d');x.setTransform(1.25,0,0,1.25,0,0);if(LV)fondoLV(x);else escri(x,$('#app').classList.contains('mon'));M.pantalla('p',PC3)}
  if(visto3().T.mon===4&&now-p3U>400){p3U=now;CH3=CH3||cvs(180,316);const y=CH3.getContext('2d');y.setTransform(1,0,0,1,0,0);if(S.fon2&&!LV){const f=fonC(S.fon2-1);y.drawImage(f,(1024-328)/2,0,328,576,0,0,180,316)}else chatS(y,180,316,CALM?2:t);M.pantalla('p2',CH3)}
  // quieto y con algo encima: la mitad de cuadros para no calentar el teléfono
  if((box||seat||tab)&&now-p3L<30)return;const d=Math.min(.1,(now-p3L)/1000);p3L=now;M.paso(d,t)}

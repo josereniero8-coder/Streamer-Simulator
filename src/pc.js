@@ -12,13 +12,27 @@ const SITES={canal:[LIVN],tienda:['Tienda',['#ffb03a','#db6a00'],'M3 4h3l2.500 1
  act:['Agenda',['#ff8a5c','#d1432a'],'M4 6h16v14H4zM4 10h16M8 3.500V8M16 3.500V8M8 14h3M14 14h2','agenda.sim'],
  fondo:['Fondos',['#ff7ab8','#b02a86'],'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 5M16 9h.01','fondos.sim'],
  log:['Diario',['#f4d35e','#b98a08'],'M6 3h13v18H6zM4 8h3M4 12h3M4 16h3M10 8h6M10 12h6','diario.sim']};
-const appDe=t=>t==='web'||SITES[t]?'web':Object.keys(APPS).find(k=>APPS[k][0]===t)||'',gli=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`,ico3=(c,d)=>`<span class="api" style="background:linear-gradient(${c})">${gli(d)}</span>`,
- apI=k=>ico3(APPS[k][2],APPS[k][3]),siI=t=>t==='web'?apI('web'):t==='canal'?livL():ico3(SITES[t][1],SITES[t][2]),siD=t=>t==='canal'?!S.reg||dot('canal'):t==='jue'||t==='fondo'||t==='log'?0:dot(t),
+// logos con movimiento: las mismas figuras, separadas en partes
+const meri=b=>CALM?'':`<animate attributeName="rx" values="9;0;9" dur="5s" begin="${b}s" repeatCount="indefinite"/>`,
+ ANI={web:`<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><ellipse cx="12" cy="12" rx="4" ry="9">${meri(0)}</ellipse><ellipse cx="12" cy="12" rx="0" ry="9">${meri(-1.25)}</ellipse>`,
+ cab:'<path d="M3 7h11v10H3z"/><path class="a-len" d="M14 11l7-4v10l-7-4z"/><circle class="a-rec" cx="6.500" cy="10.200" r="1.700"/>',
+ sis:'<path d="M3 4h18v12H3zM9 20h6M12 16v4"/><path class="a-dib" pathLength="1" d="M5.500 10h3l1.500-3 3 6 1.500-3h4"/>',
+ tienda:'<g class="a-car"><path d="M3 4h3l2.500 11h10L21 7.500H7M9.500 19.500h.01M17 19.500h.01"/></g>',
+ jue:'<g class="a-sac"><path d="M7 8h10a4 4 0 0 1 4 4l-1 5a2 2 0 0 1-3.500 1L15 16H9l-1.500 2A2 2 0 0 1 4 17l-1-5a4 4 0 0 1 4-4M8 10.500v4M6 12.500h4"/><path class="a-pt" d="M16 11.500h.01"/><path class="a-pt b" d="M15 14h.01"/></g>',
+ gente:'<path d="M4 5h16v11H10l-5 4v-4H4z"/><path class="a-pt" d="M8 10.500h.01"/><path class="a-pt b" d="M12 10.500h.01"/><path class="a-pt c" d="M16 10.500h.01"/>',
+ act:'<path d="M4 6h16v14H4zM4 10h16M8 3.500V8M16 3.500V8"/><path class="a-dib" pathLength="1" d="M8.500 14.800l2.500 2.400 4.500-4.600"/>',
+ fondo:'<path d="M3 5h18v14H3z"/><circle class="a-sol" cx="16" cy="9.200" r="1.500"/><path d="M3 16l5-5 4 4 3-3 6 5"/>',
+ log:'<path d="M6 3h13v18H6zM4 8h3M4 12h3M4 16h3"/><path class="a-dib" pathLength="1" d="M10 8h6M10 12h6M10 16h4"/>'};
+const appDe=t=>t==='web'||SITES[t]?'web':Object.keys(APPS).find(k=>APPS[k][0]===t)||'',gli=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`,ico3=(c,d,k)=>`<span class="api" style="background:linear-gradient(${c})">${ANI[k]?`<svg viewBox="0 0 24 24" aria-hidden="true">${ANI[k]}</svg>`:gli(d)}</span>`,
+ apI=k=>ico3(APPS[k][2],APPS[k][3],k),siI=t=>t==='web'?apI('web'):t==='canal'?livL():ico3(SITES[t][1],SITES[t][2],t),siD=t=>t==='canal'?!S.reg||dot('canal'):t==='jue'||t==='fondo'||t==='log'?0:dot(t),
  apD=k=>k==='web'&&Object.keys(SITES).some(siD);
 const slug=()=>S.name.normalize('NFD').replace(/[^\w]/g,'').toLowerCase()||'canal',urlDe=t=>t==='web'?'inicio':t==='canal'?'livaro.sim/'+(S.reg?slug():'registro'):SITES[t][3]+(t==='tienda'&&sub.c?'/'+(SHN[sub.c]||'').toLowerCase():'');
 // ---- ventanas: AB programas abiertos, WT pestañas de la Web, WL la última página, FLO ventana sin maximizar, INI menú de inicio
-let AB=[],WT=['web'],WL='web',FLO=1,INI=0,FILAS=0;
-function anotaV(t){INI=0;if(!t||t==='pc'||!enMon(t))return;const k=appDe(t);if(!AB.includes(k))AB.push(k);if(k==='web'){WL=t;if(!WT.includes(t)){WT.push(t);const mx=clamp(Math.floor((($('#sheet').clientWidth||700)*(FLO?.88:1)-220)/132),1,6);while(WT.length>mx)WT.splice(WT[0]===t?1:0,1)}}}
+let AB=[],WT=['web'],WL='web',FLO=1,INI=0,FILAS=0,SPL='';
+// al abrir un programa, su logo grande se ve un instante
+function intro3(b){if(!SPL)return;const k=SPL,d=document.createElement('div');SPL='';d.className='spl';d.style.background=`linear-gradient(${APPS[k][2]})`;d.innerHTML=apI(k)+`<b>${APPS[k][1]}</b>`;b.append(d);setTimeout(()=>d.remove(),900)}
+
+function anotaV(t){INI=0;if(!t||t==='pc'||!enMon(t))return;const k=appDe(t);if(!AB.includes(k)){AB.push(k);SPL=CALM?'':k}if(k==='web'){WL=t;if(!WT.includes(t)){WT.push(t);const mx=clamp(Math.floor((($('#sheet').clientWidth||700)*(FLO?.88:1)-220)/132),1,6);while(WT.length>mx)WT.splice(WT[0]===t?1:0,1)}}}
 function cierraV(t){const k=appDe(t);AB=AB.filter(a=>a!==k);if(k==='web'){WT=['web'];WL='web'}}
 const abreA=k=>k==='web'?'tab:'+(AB.includes('web')?WL:'web'):'tab:'+APPS[k][0];
 // barra de título: en la Web lleva las pestañas
@@ -36,7 +50,7 @@ const FON=[['Olas',c=>{grad(c,512,288,1,'#0b2a7a','#2f6df0','#59c7ff');for(let i
  ['Grafito',c=>{grad(c,512,288,1,'#2a2f3a','#161a22');c.strokeStyle='#ffffff0d';for(let i=0;i<34;i++){c.beginPath();c.moveTo(i*24-200,0);c.lineTo(i*24+88,288);c.stroke()}}],
  [LIVN,c=>{const q=CCOL[S.col|0];grad(c,512,288,1,q,'#14182a');c.save();c.translate(256,132);c.scale(3.4,3.4);livP(c,'#fff');c.restore()}],
  ['Cuarto',c=>paint(c,'chat',2)],['Pista',c=>paint(c,'kart',2)],['Batalla',c=>paint(c,'royal',2)],['Mundo de bloques',c=>paint(c,'bloque',2)]];
-const LIVD='M-9-10h5v15h11v5H-9zM2-10l9 5.500-9 5.500z',livP=(c,q)=>{c.fillStyle=q;c.fill(new Path2D(LIVD))},livL=()=>`<svg class="livl" viewBox="-16 -16 32 32" aria-hidden="true"><rect x="-16" y="-16" width="32" height="32" rx="8" fill="${CCOL[S.col|0]}"/><path d="${LIVD}" fill="#fff"/></svg>`;
+const LIVD='M-9-10h5v15h11v5H-9zM2-10l9 5.500-9 5.500z',livP=(c,q)=>{c.fillStyle=q;c.fill(new Path2D(LIVD))},livL=()=>`<svg class="livl" viewBox="-16 -16 32 32" aria-hidden="true"><rect x="-16" y="-16" width="32" height="32" rx="8" fill="${CCOL[S.col|0]}"/><path d="M-9-10h5v15h11v5H-9z" fill="#fff"/><path class="a-lat" d="M2-10l9 5.500-9 5.500z" fill="#fff"/></svg>`;
 const FC={},fonC=i=>{const k=i+(i===7?'c'+S.col:'');if(!FC[k]){const v=cvs(1024,576),c=v.getContext('2d');c.scale(2,2);FON[i][1](c);FC[k]=v}return FC[k]},FU={},fonU=(i,w=1024)=>{const k=i+'_'+w+(i===7?'c'+S.col:'');if(!FU[k]){const v=cvs(w,w*.5625);v.getContext('2d').drawImage(fonC(i),0,0,v.width,v.height);FU[k]=v.toDataURL('image/jpeg',.86)}return FU[k]};
 let FW='';function ponFon(){const u=fonU(S.fon);if(u!==FW){FW=u;$('#rot').style.setProperty('--fw',`url(${u})`)}}
 // lo que se ve en el monitor desde el cuarto: el mismo fondo y los mismos íconos
