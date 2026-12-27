@@ -48,7 +48,7 @@ function diario(){const G=[];for(const l of S.log){const t='Día '+l.m;if(!G.len
 // ---- repetir ayer: se apunta lo que ocupó un momento y se vuelve a hacer de una vez
 const apunta=o=>{S.wk=[...S.wk,o].slice(-9)},okW=o=>o&&(o.k==='live'?GAMES.some(g=>g.id===o.g):o.k==='act'?ACT.some(a=>a[0]===o.g&&a[4]):o.k==='am'?[0,1].includes(o.n):0),
  limpW=l=>(Array.isArray(l)?l:[]).filter(okW).slice(-9).map(o=>o.k==='am'?{k:'am',f:Number(o.f)||0,n:o.n}:{k:o.k,g:o.g,...(Number(o.f)?{f:Number(o.f)}:{})}),
- puedeRep=()=>S.pw.length>0&&S.time>0&&S.time===free()&&!tab&&S.m>1;
+ puedeRep=()=>S.pw.length>0&&!S.corte&&S.time>0&&S.time===free()&&!tab&&S.m>1;
 const nomW=o=>o.k==='live'?`Directo: ${GAMES.find(g=>g.id===o.g).n}`:o.k==='act'?ACT.find(a=>a[0]===o.g)[2]:o.n?'Consejos de un amigo':'Jugar con un amigo';
 function repetir(){if(!puedeRep())return;const l=S.pw.slice(0,S.time),c=l.reduce((a,o)=>a+(o.k==='act'?ACT.find(q=>q[0]===o.g)[5]():0),0),n={};for(const o of l){const t=nomW(o);n[t]=(n[t]||0)+1}
  modal('Repetir ayer',`<p>Harás lo mismo que ayer:</p><ul class="rep">${Object.entries(n).map(([t,k])=>`<li><span>${esc(t)}</span><b>${k>1?k+' veces':'1 vez'}</b></li>`).join('')}</ul><p class="mut">${c?`Cuesta ${usd(c)}. `:''}Los directos se resuelven solos y traen algo menos de público que si los juegas.</p>`,[['Repetir',()=>hazRep(l),'r'],['Elegir yo',null,'p']])}
