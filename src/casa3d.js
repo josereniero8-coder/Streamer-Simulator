@@ -11,7 +11,7 @@ for(const e of['resize','orientationchange','pageshow'])addEventListener(e,()=>{
 const anchoP=()=>Math.min(470,Math.max(330,RO.W*.51))+RO.sr;
 // dónde queda el monitor cuando te sientas: q según lo que tapa la pantalla
 // los menús se ven dentro del monitor: la imagen del monitor llena la pantalla y el panel va justo encima
-let LADO=0;const enMon=t=>!!t&&!!M3()&&t!=='vida'&&t!=='inv'&&!(t==='act'&&LADO);
+let LADO=0;const enMon=t=>!!t&&!!M3()&&t!=='vida'&&t!=='inv'&&t!=='ajus'&&!(t==='act'&&LADO);
 const poseP=()=>{const a=Math.max(RO.sl,RO.sr)+6;return{w:(RO.W-a*2)/RO.W*(S.T.mon>2?.885:1),h:.935,x:.5,y:.5}};
 function pantallaMon(){ponFon();const c=M3()?.caja(poseP()),s=$('#rot').style;if(!c)return;for(const k of['x','y','w','h'])s.setProperty('--m'+k,c[k].toFixed(1)+'px');$('#app').classList.toggle('ancho',S.T.mon>2);s.setProperty('--mr',S.T.mon?'3px':Math.round(c.h*.045)+'px')}
 const poseV=()=>{const a=RO.sl,b=RO.W*.6;return{w:(b-a)*.97/RO.W,h:.94,x:(a+b)/2/RO.W,y:.5}};
