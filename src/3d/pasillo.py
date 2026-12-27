@@ -1,4 +1,4 @@
-# uso: python pasillo.py salida ver|hornea   -> pasillo con cocina y baño (pas.glb) y el cuarto con la puerta abierta (c0.glb)
+# uso: python pasillo.py salida ver|hornea   (necesita bpy, numpy, pillow y scipy)   -> pasillo con cocina y baño (pas.glb) y el cuarto con la puerta abierta (c0.glb)
 # Se hornea todo junto para que la luz pase por las puertas. BASE = c0.glb anterior: de ahí salen los muebles movibles, que no cambian.
 # pas.glb: w paredes, s techo, q piso de la cocina, r piso del baño, z azulejo (comparten la luz pas-l), k muebles ya iluminados (pas-k), c metal, g vidrio, e espejo
 from cuartos import *
@@ -240,7 +240,7 @@ def dentro():
     cocina();ventanac(fr);derecha(fr);puertas(fr);bano(fr);luces()
 TOP_=[]
 def topes():
-    T=lambda x0,x1,y0,y1:TOP_.append([x0/10,x1/10,-y1/10,-y0/10]);TOP_[-1]=[round(v,3) for v in TOP_[-1]]
+    T=lambda x0,x1,y0,y1:TOP_.append([round(v/10,3) for v in(x0,x1,-y1,-y0)])
     T(X0,-14.9,-83.2,-44);T(.7,X1,-73.6,-62.4);T(1.2,5,-62,-57.6);T(1.9,5,-86,-76);T(22,27,-54.9,-45.5);T(17.5,27,-65,-56);T(10.4,14.8,-65,-58.8);T(11.7,17.9,-47.4,-41.4);T(20,25.2,-42.6,-41.4);T(8.2,9.4,-65,-63.5)
 def lampara_(x,y,z,e,c=(1,.80,.56),r=1.6):
     l=bpy.data.lights.new('b','POINT');l.energy=e;l.color=c;l.shadow_soft_size=r;o=bpy.data.objects.new('b',l);bpy.context.scene.collection.objects.link(o);o.location=(x,y,z)
@@ -260,15 +260,46 @@ def alumbra(q,modo,sol=False):
         l=bpy.data.lights.new('s','SUN');l.energy=9;l.angle=.02;l.color=(1,.87,.66);o=bpy.data.objects.new('s',l);s.collection.objects.link(o);o.rotation_mode='QUATERNION';o.rotation_quaternion=Vector((1,.22,-.52)).to_track_quat('-Z','Y')
 def ajusta(spp,th):
     s=bpy.context.scene;s.render.engine='CYCLES';s.cycles.device='CPU';s.render.threads_mode='FIXED';s.render.threads=th;s.cycles.samples=spp;s.cycles.use_denoising=False;s.cycles.max_bounces=6;s.cycles.diffuse_bounces=5;s.cycles.sample_clamp_indirect=8
-def hornea(nm,L,R_,modo,comb,marg):
-    """hornea un grupo de mallas en una textura"""
-    esc=EDIA if modo=='dia' else ENOCHE;im=bpy.data.images.new(nm+modo,R_,R_,alpha=False,float_buffer=True);im.colorspace_settings.name='Linear Rec.709'
+def pasada(L,R_,**k):
+    im=bpy.data.images.new('p',R_,R_,alpha=False,float_buffer=True);im.colorspace_settings.name='Non-Color'
     for o in L:
         for sl in o.material_slots:
             t=sl.material.node_tree;n=t.nodes.get('HORNO') or t.nodes.new('ShaderNodeTexImage');n.name='HORNO';n.image=im;t.nodes.active=n
-    bpy.ops.object.select_all(action='DESELECT');[o.select_set(True) for o in L];bpy.context.view_layer.objects.active=L[0]
-    bpy.ops.object.bake(type='COMBINED' if comb else 'DIFFUSE',pass_filter={'EMIT','DIRECT','INDIRECT','DIFFUSE'} if comb else {'DIRECT','INDIRECT'},margin=marg,use_clear=True)
-    A_=pix(im);y=A_[...,:3].mean(-1);print(nm,modo,'mediana',round(float(np.median(y[y>y.max()*.004]))*esc,3));A_[...,:3]*=esc;x=A_[...,:3];A_[...,:3]=np.where(x>1.1,1.1+(x-1.1)/(1+(x-1.1)/.85),x);relleno(A_);im.pixels.foreach_set(A_.ravel());im.update();quitar_ruido(im,R_,f'{OUT}/{nm}-{modo}',84 if comb else 88);bpy.data.images.remove(im)
+    bpy.ops.object.bake(margin=0,use_clear=True,**k);a=pix(im)[...,:3].copy();bpy.data.images.remove(im);return a
+def rellena(X,val,n):
+    """extiende el color de cada isla hacia afuera"""
+    m=~val
+    for _ in range(n):
+        v=(~m).astype(np.float32);q=np.zeros_like(X);c=np.zeros(m.shape,np.float32)
+        for d in((1,0),(-1,0),(0,1),(0,-1)):w=np.roll(v,d,(0,1));q+=np.roll(X,d,(0,1))*w[...,None];c+=w
+        k=m&(c>0);X[k]=q[k]/c[k][:,None];m=m&~k
+    return X
+def suaviza(X):
+    """quitador de ruido de Cycles sobre la imagen: deja perfectas las superficies grandes"""
+    n=X.shape[0];im=bpy.data.images.new('q',n,n,alpha=False,float_buffer=True);im.colorspace_settings.name='Linear Rec.709';a=np.ones((n,n,4),np.float32);a[...,:3]=X;im.pixels.foreach_set(a.ravel());im.update()
+    g=bpy.data.scenes.new('d');bpy.context.window.scene=g;me=bpy.data.meshes.new('p');me.from_pydata([(-1,-1,0),(1,-1,0),(1,1,0),(-1,1,0)],[],[(0,1,2,3)]);u=me.uv_layers.new(name='u')
+    for i,c in enumerate(((0,0),(1,0),(1,1),(0,1))):u.data[i].uv=c
+    M=bpy.data.materials.new('d');M.use_nodes=True;t=M.node_tree;t.nodes.clear();e=t.nodes.new('ShaderNodeEmission');i=t.nodes.new('ShaderNodeTexImage');i.image=im;i.interpolation='Closest';o=t.nodes.new('ShaderNodeOutputMaterial');t.links.new(i.outputs[0],e.inputs[0]);t.links.new(e.outputs[0],o.inputs[0]);me.materials.append(M);g.collection.objects.link(bpy.data.objects.new('p',me))
+    c=bpy.data.cameras.new('c');c.type='ORTHO';c.ortho_scale=2;co=bpy.data.objects.new('c',c);co.location=(0,0,2);g.collection.objects.link(co);g.camera=co;g.render.engine='CYCLES';y=g.cycles;y.samples=1;y.use_denoising=True;y.denoiser='OPENIMAGEDENOISE';y.pixel_filter_type='BOX';y.filter_width=.01;g.render.resolution_x=g.render.resolution_y=n;g.render.image_settings.file_format='OPEN_EXR';g.render.image_settings.color_depth='16';f=OUT+'/_q.exr';g.render.filepath=f;bpy.ops.render.render(write_still=True,scene='d')
+    z=bpy.data.images.load(f);R=pix(z)[...,:3].copy();bpy.data.images.remove(z);bpy.data.images.remove(im);os.remove(f);bpy.context.window.scene=bpy.data.scenes[0];bpy.data.scenes.remove(g);return R
+def vecinos(I,P,N,val,vis,k=48):
+    """quita el ruido promediando cada punto con los más cercanos en el espacio que miran hacia el mismo lado, sin importar en qué parte de la textura estén"""
+    from scipy.spatial import cKDTree
+    f=np.concatenate([P[val],N[val]*1.2],-1);src=I[val];ok=vis[val];t=cKDTree(f[ok],balanced_tree=False,compact_nodes=False);S_=src[ok];out=np.empty_like(src)
+    for a in range(0,len(f),200000):
+        d,i=t.query(f[a:a+200000],k=k,eps=.3,workers=4);h=d[:,-1:]*.6+1e-6;w=np.exp(-(d/h)**2*.5).astype(np.float32);v=S_[i];m=np.median(v.max(-1),1)[:,None]*3+.02;w*=np.minimum(1,m/np.maximum(v.max(-1),1e-6));out[a:a+200000]=(v*w[...,None]).sum(1)/w.sum(1)[:,None]
+    R=np.zeros_like(I);R[val]=out;return R
+def hornea(nm,L,R_,modo,comb,marg):
+    """hornea un grupo de mallas en una textura: luz sola (ruidosa, se limpia) por color propio, más lo que brilla"""
+    from PIL import Image
+    s=bpy.context.scene;esc=EDIA if modo=='dia' else ENOCHE;bpy.ops.object.select_all(action='DESELECT');[o.select_set(True) for o in L];bpy.context.view_layer.objects.active=L[0];spp=s.cycles.samples;t0=time.time()
+    I=pasada(L,R_,type='DIFFUSE',pass_filter={'DIRECT','INDIRECT'});s.cycles.samples=1;P=pasada(L,R_,type='POSITION');N=pasada(L,R_,type='NORMAL',normal_space='OBJECT');val=N.max(-1)>1e-4;s.cycles.samples=4
+    if comb:A=pasada(L,R_,type='DIFFUSE',pass_filter={'COLOR'});E=pasada(L,R_,type='EMIT')
+    s.cycles.samples=spp;t1=time.time();vis=val&(I.max(-1)>2e-3);I=vecinos(suaviza(rellena(I,vis,20)),P,N*2-1,val,vis);X=I*A+E if comb else I
+    y=X[val].mean(-1);print(nm,modo,'mediana',round(float(np.median(y))*esc,3),'hornea',round(t1-t0),'limpia',round(time.time()-t1));X=X*esc;X=np.where(X>1.1,1.1+(X-1.1)/(1+(X-1.1)/.85),X)
+    rellena(X,val,marg+4)
+    # el juego usa la textura a media exposición
+    Image.fromarray((srgb(X[::-1]*.5)*255+.5).astype(np.uint8)).save(f'{OUT}/{nm}-{modo}.webp',quality=86 if comb else 90,method=6)
 def luzuv(L):
     bpy.ops.object.select_all(action='DESELECT')
     for o in L:
