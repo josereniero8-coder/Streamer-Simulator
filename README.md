@@ -9,7 +9,7 @@ La página lista está en la raíz (`index.html`, `sw.js`, `manifest.webmanifest
 - `sound.js`: efectos y música
 - `game.js`, `orden.js`: reglas y pantallas
 - `mundo.js`: el mundo 3D (three.js), empaquetado en `lib/mundo.js`
-- `casa3d.js`: une las reglas con el mundo: caminar, sentarse, cajas, tienda
+- `casa3d.js`: une las reglas con el mundo: caminar, sentarse, dormir, cajas
 - `horizontal.css`: interfaz horizontal
 
 Para regenerarla después de un cambio: `sh src/build.sh && python3 src/build-app.py`. Si cambió `mundo.js`, antepone `T3=<carpeta con three y esbuild instalados>`.
@@ -18,6 +18,6 @@ La fuente Rubik se distribuye con su propia licencia (`rubik-LICENSE.txt`).
 
 ## Gráficos 3D
 
-Todo se modela con Blender (`pip install bpy`) desde `src/3d/`. `glb.py` exporta cada pieza a `3d/`, y `cuartos.py` exporta las cinco viviendas y la tienda con su luz ya calculada, de día y de noche. Los archivos `l-*.glb` son versiones livianas para los estantes. `icons.py` y `pack.py` hacen las miniaturas de `img/`.
+Todo se modela con Blender (`pip install bpy`) desde `src/3d/`. `glb.py` exporta cada pieza a `3d/`, y `cuartos.py` exporta el cuarto con su luz ya calculada, de día y de noche. `icons.py` y `pack.py` hacen las miniaturas de `img/`.
 
 El logo sale de `logo.py`, y `logopack.py` genera los iconos, `img/logo.webp` y las pantallas de inicio de iPhone (`inicio/`).
