@@ -71,6 +71,9 @@ def casa(n):
     f=tomar(lambda:box((0,-D/2,-.1),(W,D,.2),mat('#a08a70',.6),0),'f');t=tomar(lambda:box((0,-D/2,H+.1),(W,D,.2),wh,0),'t')
     a=tomar(lambda:[box((-X-4,c,z+h/2),(.1,wd*1.9,h*1.7),mat('#ffffff',e=1),0) for p,c,wd,z,h in q['v']],'a')
     LA=[]
+    def sueltos(): # lo que se puede mover va aparte, con su propia textura
+        cama(X-5.6,-9.2,0,'#7c8fae','#e6e9ee');armario(-X+3.2,-31,90,OAK,10);trofeos(X-1.6,-27,-90);cajas(X-6,-D+4.5)
+        box((X-13,-2.0,2.2),(3.4,3.2,4.4),wood(*OAK),.08);soft((X-13,-2,6.6),(1.8,1.8,2.2),mat('#fff1d6',e=.6),.5);cyl((X-13,-2,4.4),(X-13,-2,5.6),.3,mat('#c9a24a'))
     def muebles():
         for x0,x1,y0,y1 in((-X,X,-.12,0),(-X,px-4.8,-D,-D+.12),(px+4.8,X,-D,-D+.12)):box(((x0+x1)/2,(y0+y1)/2,.55),(x1-x0,y1-y0,1.1),fr,0)
         for s in(-1,1):box((s*(X-.06),-D/2,.55),(.12,D,1.1),fr,0)
@@ -89,9 +92,7 @@ def casa(n):
         LP=[(0,-D*.5)] if n<2 else [(-X*.45,-D*.35),(X*.35,-D*.7)] if n==2 else [(-X*.5,-D*.3),(X*.1,-D*.62),(X*.5,-D*.3)]
         for lx,ly in LP:
             zl=H-(2 if n<2 else 6 if n==2 else 11);cyl((lx,ly,zl+1),(lx,ly,H),.08,mat('#2a2d33'));lathe([(2.6,0),(2.2,1.3),(.7,2),(0,2)],mat(['#f0e6d0','#ffffff','#3f5f6f','#17181c','#c9a24a'][n]),(lx,ly,zl));ball((lx,ly,zl+.3),1.0,mat('#fff0d0',e=6),n=14);LA.append((lx,ly,zl-1))
-        if n==0:
-            cama(X-5.6,-9.2,0,'#7c8fae','#e6e9ee');tope(X-10.6,X,-17.6,0);armario(-X+3.2,-31,90,OAK,10);tope(-X,-X+6,-36.2,-25.8);trofeos(X-1.6,-27,-90);tope(X-3,X,-32,-22);cajas(X-6,-D+4.5);tope(X-9,X,-D,-D+7)
-            box((X-13,-2.0,2.2),(3.4,3.2,4.4),wood(*OAK),.08);tope(X-15,X-11,-4,0);soft((X-13,-2,6.6),(1.8,1.8,2.2),mat('#fff1d6',e=.6),.5);cyl((X-13,-2,4.4),(X-13,-2,5.6),.3,mat('#c9a24a'))
+        if n==0:tope(X-10.6,X,-17.6,0);tope(-X,-X+6,-36.2,-25.8);tope(X-3,X,-32,-22);tope(X-9,X,-D,-D+7);tope(X-15,X-11,-4,0)
         if n==1:
             cama(X-5.8,-9.4,0,'#5f8f82','#f2efe6');tope(X-11,X,-17.8,0);armario(-X+3.2,-37,90);tope(-X,-X+6,-43,-31);trofeos(X-1.6,-23,-90);tope(X-3,X,-28,-18.6);cocina(X-3.2,-37,-90,L=12);tope(X-6.4,X,-D,-27.6);mesita(-2,-33,r=4.2);tope(-5.6,1.6,-36.6,-29.4)
             [soft((-2+s*6.2,-33,2.6),(3.6,3.6,5),fabric('#d98a5a'),.35) for s in(-1,1)];tope(-10,-6.2,-35,-31);tope(2.2,6,-35,-31)
@@ -104,7 +105,7 @@ def casa(n):
             cama(X-8,-9.4,0,'#2f4f6f','#f4efe2',NOG,1.45);tope(X-15.6,X,-17.8,0);armario(X-3.4,-29,-90,NOG,16);tope(X-6.4,X,-37.4,-20.6);sofa(-X+22,-50,'#e9e2d4',180,22);tope(-X+10.6,-X+33.4,-54.2,-45.8);sofa(-X+6,-40,'#e9e2d4',90,14);tope(-X+2,-X+10.2,-47.4,-32.6);mesita(-X+20,-39,NOG,5.6);tope(-X+15,-X+25,-44,-34);trofeos(X-1.6,-45,-90,NOG);tope(X-3,X,-50,-40);trofeos(X-1.6,-55,-90,NOG);tope(X-3,X,-60,-50)
             arcade(X-4,-66,-90);tope(X-8,X,-70,-62);arcade(X-13,-D+4,180);tope(X-17,X-9,-D,-D+8);cocina(16,-D+3.2,180,'#f1ede4',18);tope(.6,25.6+7,-D,-D+6.6)
             [(cyl((x,-24,0),(x,-24,H),1.3,mat('#f1ede4')),cyl((x,-24,0),(x,-24,1.2),1.8,mat('#e2ddd0')),cyl((x,-24,H-1.4),(x,-24,H),1.8,mat('#e2ddd0'))) for x in(-19,19)];[tope(x-1.8,x+1.8,-25.8,-22.2) for x in(-19,19)]
-    m=tomar(muebles,'m');return dict(W=W,D=D,H=H,v=q['v'],p=px,o=dict(m=m,w=w,f=f,t=t,a=a),lamp=LA)
+    m=tomar(muebles,'m');b=dict(b=tomar(sueltos,'b')) if n==0 else {};return dict(W=W,D=D,H=H,v=q['v'],p=px,o=dict(m=m,w=w,f=f,t=t,a=a,**b),lamp=LA)
 # ---- tienda: los estantes de la imagen anterior, a tamaño real y con piso para caminar
 SEC=[('CAJA',7,'#ffb02e'),('PIEZAS',12,'#35a2ff'),('PERIFÉRICOS',12.6,'#ff4d9a'),('CUARTO',15,'#46d977'),('JUEGOS',8.4,'#a05bff')]
 def tienda():
@@ -173,17 +174,18 @@ def hornear_luz(nm,q,modo):
     if not T:area((0,-D*.55,H-1),(0,-D*.55,0),min(W,D)*.6,A*(3.2 if dia else .9),'#fff6ea' if dia else '#ffd9a8') # relleno suave
     s.render.engine='CYCLES';s.cycles.device='CPU';s.render.threads_mode='FIXED';s.render.threads=int(os.environ.get('TH','1'));s.cycles.samples=SPP;s.cycles.use_denoising=False;s.cycles.max_bounces=6;s.cycles.diffuse_bounces=5;s.cycles.sample_clamp_indirect=8
     esc=1
-    for grupo,L,R_ in(('l',[O['w'],O['f'],O['t']],TL),('m',[O['m']],TM)):
-        if grupo=='m' and SOLO:continue
+    for grupo,L,R_ in(('l',[O['w'],O['f'],O['t']],TL),('m',[O['m']],TM//2 if 'b' in O else TM),*([('b',[O['b']],TM)] if 'b' in O else [])):
+        if grupo!='l' and SOLO:continue
+        if 'b' in O:O['b'].hide_render=grupo!='b'
         im=bpy.data.images.new(nm+grupo+modo,R_,R_,alpha=False,float_buffer=True);im.colorspace_settings.name='Linear Rec.709'
         for o in L:
             for sl in o.material_slots:
                 t=sl.material.node_tree;n=t.nodes.get('HORNO') or t.nodes.new('ShaderNodeTexImage');n.name='HORNO';n.image=im;t.nodes.active=n
-        bpy.ops.object.select_all(action='DESELECT');[o.select_set(True) for o in L];bpy.context.view_layer.objects.active=L[0];bpy.ops.object.bake(type='COMBINED' if grupo=='m' else 'DIFFUSE',pass_filter={'EMIT','DIRECT','INDIRECT','DIFFUSE'} if grupo=='m' else {'DIRECT','INDIRECT'},margin=3 if grupo=='l' else 16,use_clear=True)
+        bpy.ops.object.select_all(action='DESELECT');[o.select_set(True) for o in L];bpy.context.view_layer.objects.active=L[0];bpy.ops.object.bake(type='COMBINED' if grupo!='l' else 'DIFFUSE',pass_filter={'EMIT','DIRECT','INDIRECT','DIFFUSE'} if grupo!='l' else {'DIRECT','INDIRECT'},margin=3 if grupo=='l' else 16,use_clear=True)
         A_=pix(im);y=A_[...,:3].mean(-1)
         if grupo=='l':esc=(.60 if dia else .50)/max(1e-4,float(np.median(y[y>y.max()*.004])));print(nm,modo,'escala',round(esc,4))
         A_[...,:3]*=esc;x=A_[...,:3];A_[...,:3]=np.where(x>1.1,1.1+(x-1.1)/(1+(x-1.1)/.85),x);im.pixels.foreach_set(A_.ravel());im.update()
-        quitar_ruido(im,R_,f'{OUT}/{nm}-{grupo}-{modo}',84 if grupo=='m' else 88);bpy.data.images.remove(im)
+        quitar_ruido(im,R_,f'{OUT}/{nm}-{grupo}-{modo}',84 if grupo!='l' else 88);bpy.data.images.remove(im)
 def copiar_uv(L,ruta):
     """para rehacer solo la luz: usa el mismo acomodo de textura del modelo ya exportado"""
     antes=set(bpy.data.objects);bpy.ops.import_scene.gltf(filepath=ruta);bpy.context.view_layer.update();N=[o for o in bpy.data.objects if o not in antes];mal=0
@@ -206,6 +208,7 @@ def main():
     for nm in ARG[1:]:
         t0=time.time();reset();random.seed(5);COL.clear();q=tienda() if nm=='tienda' else casa(int(nm[1]));O=q['o'];reducir(O['m'],45000 if nm=='tienda' else 42000)
         desplegar(O['m'],marg=.0015)
+        if 'b' in O:reducir(O['b'],36000);desplegar(O['b'],marg=.0015)
         # paredes, piso y techo comparten una textura de luz
         L=[O['w'],O['f'],O['t']];bpy.ops.object.select_all(action='DESELECT')
         for o in L:
@@ -218,7 +221,7 @@ def main():
         for k,o in O.items():
             M,t,b=nodes(k);o.data.materials.clear();o.data.materials.append(M)
             for p in o.data.polygons:p.material_index=0
-        uvpant2(O['a'],q);O['a'].hide_render=False;exportar(list(O.values()),f'{OUT}/{nm}.glb');K=lambda v:round(v/10,3)
+        uvpant2(O['a'],q);[setattr(o,'hide_render',False) for o in O.values()];exportar(list(O.values()),f'{OUT}/{nm}.glb');K=lambda v:round(v/10,3)
         json.dump(dict(W=K(q['W']),D=K(q['D']),H=K(q['H']),p=K(q['p']),v=[[p,K(c),K(w),K(z),K(h)] for p,c,w,z,h in q['v']],c=[[K(a) for a in c] for c in COL],s=[{k:(K(v) if k in 'xyzw' else v) for k,v in d.items()} for d in q.get('slots',[])]),open(f'{OUT}/{nm}.json','w'));print('OK',nm,tris(O['m']),round(time.time()-t0),flush=True)
 def uvpant2(o,q):
     me=o.data
