@@ -31,7 +31,7 @@ const velo=(t,f)=>{const v=$('#velo');v.textContent=t||'';v.classList.add('on');
 // ---- encendido: la PC sigue como la dejaste al levantarte; solo se apaga desde ella misma (Inicio, Apagar)
 let PCON=0,BOOT=0;const luzPC=()=>PCON||BOOT||MEN?1:0;let luzA=-1;
 function pcEst(){const c=$('#app').classList;c.toggle('pcoff',!PCON);c.toggle('corte',!!S.corte&&!MEN);$('#boot').classList.toggle('b',!!BOOT);p3T=p3U=0}
-function apaga(){if(BOOT)clearTimeout(BOOT);if(PCON)sfx('tap');PCON=BOOT=0;AB=[];WT=['web'];WL='web';INI=0;pcEst()}
+function apaga(){if(BOOT)clearTimeout(BOOT);if(PCON)sfx('tap');PCON=BOOT=0;AB=[];WL='web';INI=0;pcEst()}
 function enciende(ya){if(PCON||BOOT&&!ya)return;if(S.corte)return sinLuz();const f=()=>{BOOT=0;PCON=1;pcEst();if(tab)SPL=''};if(ya){clearTimeout(BOOT);return f()}sfx('pc');BOOT=setTimeout(f,CALM?250:1700);pcEst()}
 function lleva(t){const M=M3();if(!M)return;const ap=$('#app').classList,mon=enMon(t);ap.toggle('mon',mon);if(!mon){ap.remove('ya')}if(!t){LADO=0;M.corre(0);if(M.sentado&&!LV)M.parar();return}if(mon){pantallaMon();M.corre(0);if(M.sentado&&ap.contains('ya'))return;M.sentar(poseP(),.75).then(()=>{if(enMon(tab)&&!LV)ap.add('ya')})}else if(M.sentado)M.parar().then(()=>{if(tab===t)M.corre(anchoP()/2)});else M.corre(anchoP()/2)}
 const USO={pc:()=>open('pc'),cama:()=>next(),armario:()=>{vs='ropa';open('vida')},logros:()=>{vs='logros';open('vida')},puerta:()=>{LADO=1;open('act')},gato:()=>gato(),cajas:()=>abreCajas()};

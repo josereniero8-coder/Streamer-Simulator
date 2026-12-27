@@ -2,7 +2,8 @@
 // La luz se mide de verdad: cada hora del día suma lo que gastan la PC (según sus piezas), el monitor, las luces y el cuarto.
 const RENTA=300,KWH=.22,FIJO=4,RECO=15,NETM=[0,35,60,95],MONW=[70,22,45,60,85],HD=[15,12,6,0],PLAZO=7;
 const CU0=()=>({pc:0,mon:0,luz:0,casa:0,h:0,d:0,net:0,eq:{edit:0,mod:0,mgr:0,prod:0}}),MAIL0=()=>[{id:1,k:'hola',d:1},{id:2,k:'holaluz',d:1}];
-const QUI={luz:['Energía del Valle','Factura de la luz','#b86e00'],renta:['Administración del edificio','Renta del mes','#7a5af0'],net:['Tu internet','Factura de internet','#1874bd'],equipo:['Tu equipo','Sueldos del mes','#0f8456'],hola:['Administración del edificio','Te damos la bienvenida','#7a5af0'],holaluz:['Energía del Valle','Tu contrato de luz','#b86e00']};
+const QUI={luz:['Luz','Factura de la luz','#b86e00'],renta:['Renta','Renta del mes','#6d48e5'],net:['Internet','Factura de internet','#1874bd'],equipo:['Sueldos','Sueldos del mes','#0f8456'],hola:['Tu cuarto','Tu cuarto','#6d48e5'],holaluz:['Tu luz','Cómo se paga la luz','#b86e00']};
+const CGA={Computadora:'#5868ff',Monitor:'#ff7b97','Luces y decoración':'#f5b400','Resto del cuarto':'#23b26b'};
 const kw=n=>n.toFixed(n<10?1:0).replace('.',',')+' kWh',deudas=()=>S.mail.filter(m=>m.a&&!m.p),mailN=()=>S.mail.filter(m=>!m.r||m.a&&!m.p).length;
 // suma h horas de consumo; vivo=1 mientras transmites
 function gastaL(h,vivo){
@@ -88,17 +89,18 @@ const caraM=m=>`<span class="mca" style="background:${QUI[m.k][2]}">${gli(GLM[m.
 const estM=m=>!m.a?'':m.p===1?'<em class="ok">Pagada</em>':m.p===2?'<em class="ok">Descontada</em>':m.p===3?'<em class="mal">Vencida</em>':m.z?'<em class="mal">Atrasada</em>':`<em>Vence el día ${m.v}</em>`;
 const TXM={luz:'Si no pagas a tiempo, te cortan la luz y la PC no enciende.',net:'Si no pagas a tiempo, te quedas con el wifi del vecino.',renta:'Si te atrasas, hay un recargo del 10 %.',equipo:'Si no pagas a tiempo, tu equipo se va.'};
 function cuerpoM(m){
- if(m.k==='hola')return`<p>Hola. Ya puedes usar el cuarto, y el primer mes está pagado.</p><p>La renta es de <b>${usd(RENTA)} al mes</b>. El cobro llega aquí cada 30 días, desde el día 31, y tienes ${PLAZO} días para pagar.</p>`;
- if(m.k==='holaluz')return`<p>Tu contrato ya está activo. Cobramos lo que gastas de verdad: <b>$${KWH.toFixed(2).replace('.',',')} por kWh</b> más ${usd(FIJO)} fijos.</p><p>Una PC potente gasta más, sobre todo en directo. Si te vas a dormir, puedes apagarla desde Inicio.</p>`;
- const t={luz:`Consumo de ${m.n} ${m.n===1?'día':'días'}, medido en tu cuarto.`,renta:'Este es el cobro de tu renta.',net:'Este es el cobro de tu servicio de internet.',equipo:'Estos son los sueldos del mes. Cuentan solo los días trabajados.'}[m.k];
+ if(m.k==='hola')return`<p>Te damos la bienvenida. El primer mes ya está pagado.</p><p>Desde el día 31, la renta cuesta <b>${usd(RENTA)} al mes</b>. Tienes ${PLAZO} días para pagarla.</p>`;
+ if(m.k==='holaluz')return`<p>Pagas lo que gastas: <b>$${KWH.toFixed(2).replace('.',',')} por kWh</b>, más ${usd(FIJO)} fijos.</p><p>Una PC potente gasta más, sobre todo en directo. Apágala antes de dormir y ahorras.</p>`;
+ const t={luz:`Lo que gastaste en ${m.n} ${m.n===1?'día':'días'}:`,equipo:'Solo cuentan los días trabajados.'}[m.k];
  const av=m.z?m.k==='renta'?`Si no pagas, el día ${m.v+PLAZO+1} se descuenta de tu cuenta.`:'Tu servicio está cortado hasta que pagues.':TXM[m.k];
- return`<p>${t}</p><table>${m.l.map(([a,b,v])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td><td>${usd(v)}</td></tr>`).join('')}<tr class="tot"><td>Total</td><td></td><td>${usd(m.a)}</td></tr></table>${m.p?'':`<p class="mut">${av}</p><button class="btn r pag" data-a="mpaga:${m.id}" ${S.money<m.a?'disabled':''}>${S.money<m.a?`Te faltan ${usd(m.a-S.money)}`:`Pagar ${usd(m.a)}`}</button>`}`;
+ const g=m.l.filter(l=>CGA[l[0]]);
+ return`${t?`<p>${t}</p>`:''}${g.length?`<div class="gas">${g.map(l=>`<i style="flex:${l[2]};background:${CGA[l[0]]}"></i>`).join('')}</div>`:''}<table>${m.l.length<2?'':m.l.map(([a,b,v])=>`<tr><td>${CGA[a]?`<i style="background:${CGA[a]}"></i>`:''}${esc(a)}</td><td>${esc(b)}</td><td>${usd(v)}</td></tr>`).join('')}</table>${m.p?'':`<p class="mut">${av}</p><button class="btn r pag" data-a="mpaga:${m.id}" ${S.money<m.a?'disabled':''}>${S.money<m.a?`Te faltan ${usd(m.a-S.money)}`:`Pagar ${usd(m.a)}`}</button>`}`;
 }
 function mailUI(){
  const pend=m=>m.a&&!m.p?1:0,L=[...S.mail].sort((a,b)=>pend(b)-pend(a)||b.d-a.d||b.id-a.id),m=L.find(x=>x.id===MS)||L[0],D=deudas(),t=D.reduce((a,x)=>a+x.a,0),c=S.cu;
  if(m){MS=m.id;m.r=1}
- const lista=L.map(x=>`<button class="mli ${x===m?'on':''} ${x.r?'':'nl'}" data-a="mver:${x.id}">${caraM(x)}<span><b>${QUI[x.k][0]}</b><span>${QUI[x.k][1]}</span>${estM(x)}</span>${x.a?`<strong>${usd(x.a)}</strong>`:''}</button>`).join('');
- return`<div class="cor"><div class="bam">${D.length>1?`<div class="deu"><span>Debes <b>${usd(t)}</b></span><button class="btn" data-a="mtodo" ${S.money<t?'disabled':''}>Pagar todo</button></div>`:''}${lista}<div class="con"><b>Luz gastada hasta hoy</b><span>${kw(c.pc+c.mon+c.luz+c.casa)}<strong>${usd(costoL(c).reduce((a,x)=>a+x[2],0)+FIJO)}</strong></span><small>La factura llega el día ${S.m+((40-S.m%30)%30||30)}</small></div></div><article class="mcu">${m?`<h3>${QUI[m.k][1]}</h3><p class="mut">Recibido el día ${m.d} ${estM(m)}</p>${cuerpoM(m)}`:'<p>No tienes correos.</p>'}</article></div>`;
+ const lista=L.map(x=>`<button class="mli ${x===m?'on':''} ${x.r?'':'nl'}" data-a="mver:${x.id}">${caraM(x)}<span><b>${QUI[x.k][0]}</b>${estM(x)}</span>${x.a?`<strong>${usd(x.a)}</strong>`:''}</button>`).join('');
+ return`<div class="cor"><div class="bam">${D.length>1?`<div class="deu"><span>Debes <b>${usd(t)}</b></span><button class="btn" data-a="mtodo" ${S.money<t?'disabled':''}>Pagar todo</button></div>`:''}${lista}<div class="con"><b>Luz hasta hoy</b><span>${kw(c.pc+c.mon+c.luz+c.casa)}<strong>${usd(costoL(c).reduce((a,x)=>a+x[2],0)+FIJO)}</strong></span><small>La factura llega el día ${S.m+((40-S.m%30)%30||30)}</small></div></div><article class="mcu">${m?`<div class="hero" style="background:${QUI[m.k][2]}">${caraM(m)}<span><b>${QUI[m.k][1]}</b>${m.a?{0:m.z?'Está atrasada':`Paga antes del día ${m.v+1}`,1:'Ya está pagada',2:'Se descontó de tu cuenta',3:'Venció sin pagar'}[m.p]:'Mensaje de bienvenida'}</span>${m.a?`<strong>${usd(m.a)}</strong>`:''}</div>${cuerpoM(m)}`:'<p>No tienes correos.</p>'}</article></div>`;
 }
 function limpMail(d){
  const c=CU0(),x=d.cu||{};
