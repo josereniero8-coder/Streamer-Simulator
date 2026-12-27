@@ -38,13 +38,6 @@ const GAMES=[
 const GOALS=[['Llega a 100 seguidores',s=>s.fol,100,80],['Mejora 3 piezas de la PC',s=>PCS.filter(k=>s.T[k]).length,3,120],['Gana un torneo',s=>s.st.cups,1,200],['Llega a 1000 seguidores',s=>s.fol,1000,250],['Consigue 25 suscriptores',s=>s.subs,25,200],['Contrata a alguien para tu equipo',s=>Object.values(s.staff).some(v=>v)?1:0,1,300],['Mejora 5 cosas de tu cuarto',s=>Object.keys(C).filter(k=>C[k].g==='room'&&s.T[k]).length,5,400],['Llega a 10 000 seguidores',s=>s.fol,1e4,1200],['Juega Avenida 2099 a 60 FPS',s=>fps(GAMES[7])>=60&&s.st.neo?1:0,1,1500],['Lanza tu línea de ropa',s=>s.brand,2,2500],['Reúne 5000 espectadores',s=>s.st.best,5000,4000],['Llega a 100 000 seguidores',s=>s.fol,1e5,9000],['Gana el Mundial de Creadores',s=>s.tro.some(t=>t.n==='Mundial de Creadores')?1:0,1,30000],['Llega a un millón de seguidores',s=>s.fol,1e6,60000],['Abre tu estudio de videojuegos',s=>s.brand,5,250000],['Llega a 10 millones de seguidores',s=>s.fol,1e7,400000]];
 const PCS=['cpu','gpu','ram','mobo','ssd','psu','cool','case'];
 const GR={pc:'PC',per:'Periféricos',room:'Cuarto',games:'Juegos'};
-const CH={
-who:['luna_pix','elTioBeto','sr_tostada','nachoZ','marmota99','kiwi_ok','DonLag','vale.exe','panConQueso','ninjaDeSofá','ro_ro','Astro_Mel','pepeSinP','gatoGris','ZorroLento','mika.mp4','tamal_veloz','unaTalAna','bitBruno','capitanSiesta'],
-ok:['JAJAJA','qué buena','hola a todos','vamos que se puede','primera vez aquí, me gusta','GG','eso estuvo cerca','saludos desde el bus','yo hubiera corrido','clip, clip, clip','qué cómodo este canal','subí el volumen','modo pro activado','se viene remontada','me quedo un rato','nooo jajaja','ese movimiento, uf'],
-q:['¿qué PC usas?','¿cuánto llevas transmitiendo?','¿me saludas?','¿qué juego sigue mañana?','¿qué micrófono es ese?','¿algún consejo para empezar?','¿cuál es tu juego favorito?','¿a qué hora transmites?','¿jugamos juntos un día?'],
-tr:['qué aburrido, me voy','apaga eso ya','SEGUIDORES GRATIS EN MI PERFIL','mi abuela juega mejor','spam spam spam spam','das pena jugando','este canal no sirve','VENDO CUENTAS BARATAS'],
-rep:['¡Gracias por preguntar!','¡Un saludo enorme!','Te cuento…','¡Buena pregunta!'],
-don:['para la pizza','sigue así','cómprate un mic','por esa jugada','te lo ganaste','para el gato']};
 const LOOK={skin:['#f3c7a0','#d99b6c','#a86a42','#6d4128','#ffdcc4'],hair:['#2b1a14','#7a3f1d','#e0a83c','#e8392e','#1f8f94','#8b5cf6'],hood:['#e8392e','#0f6f73','#ffc53d','#24344d','#f2f0ea','#3f8f4e'],style:['Corto','Largo','Moño','Gorra','Rizado','Coleta','Rapado','Flequillo']};
 // Marca rival en el mismo nivel: [nombre, precio, detalle]. En cpu y gpu cambian rendimiento (perf) y consumo (w).
 const ALT={
