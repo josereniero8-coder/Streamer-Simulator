@@ -6,7 +6,7 @@ import room
 from room import libros,cajas,repisa,OAK,NOG,fabric
 for k_ in('cyl','box','ring','lathe'):setattr(room,k_,getattr(glb,k_+'2'))
 box,cyl,ring,lathe=box2,cyl2,ring2,lathe2
-OUT=ARG[0];SPP=int(os.environ.get('SPP','96'));TM=int(os.environ.get('TM','2048'));TL=int(os.environ.get('TL','1024'))
+OUT=ARG[0];SOLO=os.environ.get('SOLO');SPP=int(os.environ.get('SPP','96'));TM=int(os.environ.get('TM','2048'));TL=int(os.environ.get('TL','1024'))
 _mat=kit.mat
 def mat(c,r=.45,m=0,**k):return _mat(c,r,0,**{q:v for q,v in k.items() if q in('e','bump','bs','var')})  # sin metal ni brillo: la luz queda fija en la textura
 for M_ in(room,sys.modules[__name__]):M_.mat=mat
@@ -174,11 +174,12 @@ def hornear_luz(nm,q,modo):
     s.render.engine='CYCLES';s.cycles.device='CPU';s.render.threads_mode='FIXED';s.render.threads=int(os.environ.get('TH','1'));s.cycles.samples=SPP;s.cycles.use_denoising=False;s.cycles.max_bounces=6;s.cycles.diffuse_bounces=5;s.cycles.sample_clamp_indirect=8
     esc=1
     for grupo,L,R_ in(('l',[O['w'],O['f'],O['t']],TL),('m',[O['m']],TM)):
+        if grupo=='m' and SOLO:continue
         im=bpy.data.images.new(nm+grupo+modo,R_,R_,alpha=False,float_buffer=True);im.colorspace_settings.name='Linear Rec.709'
         for o in L:
             for sl in o.material_slots:
                 t=sl.material.node_tree;n=t.nodes.get('HORNO') or t.nodes.new('ShaderNodeTexImage');n.name='HORNO';n.image=im;t.nodes.active=n
-        bpy.ops.object.select_all(action='DESELECT');[o.select_set(True) for o in L];bpy.context.view_layer.objects.active=L[0];bpy.ops.object.bake(type='COMBINED' if grupo=='m' else 'DIFFUSE',pass_filter={'EMIT','DIRECT','INDIRECT','DIFFUSE'} if grupo=='m' else {'DIRECT','INDIRECT'},margin=16,use_clear=True)
+        bpy.ops.object.select_all(action='DESELECT');[o.select_set(True) for o in L];bpy.context.view_layer.objects.active=L[0];bpy.ops.object.bake(type='COMBINED' if grupo=='m' else 'DIFFUSE',pass_filter={'EMIT','DIRECT','INDIRECT','DIFFUSE'} if grupo=='m' else {'DIRECT','INDIRECT'},margin=3 if grupo=='l' else 16,use_clear=True)
         A_=pix(im);y=A_[...,:3].mean(-1)
         if grupo=='l':esc=(.60 if dia else .50)/max(1e-4,float(np.median(y[y>y.max()*.004])));print(nm,modo,'escala',round(esc,4))
         A_[...,:3]*=esc;x=A_[...,:3];A_[...,:3]=np.where(x>1.1,1.1+(x-1.1)/(1+(x-1.1)/.85),x);im.pixels.foreach_set(A_.ravel());im.update()
@@ -194,6 +195,7 @@ def main():
             o.data.uv_layers.new(name='UVMap');o.select_set(True)
         bpy.context.view_layer.objects.active=L[0];bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.uv.smart_project(angle_limit=R(60),island_margin=.006);bpy.ops.object.mode_set(mode='OBJECT')
         for modo in('dia','noche'):hornear_luz(nm,q,modo);print(nm,modo,round(time.time()-t0),flush=True)
+        if SOLO:print('LUZ',nm);continue
         for k,o in O.items():
             M,t,b=nodes(k);o.data.materials.clear();o.data.materials.append(M)
             for p in o.data.polygons:p.material_index=0
