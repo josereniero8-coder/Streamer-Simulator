@@ -183,7 +183,7 @@ html,body{height:100%;background:#0d1222!important}
 .ultra.m3 #live.irl.on{grid-template-rows:54px auto minmax(0,1fr)}.ultra.m3 #live.irl #hy{grid-area:2/1}.ultra.m3 #live.irl .acts4{grid-area:3/1;grid-template-rows:1fr 1fr;grid-auto-rows:auto}.ultra.m3 #live.irl :is(#scr,#cam){grid-area:2/2/4/3}.ultra.m3 #live.irl :is(#chat,#chh){grid-area:2/3/4/4}.ultra.m3 #live.irl #flo{grid-area:2/2/4/3}
 
 /* ---- Mail: lista a la izquierda y el correo abierto a la derecha */
-#app.corte #mundo{opacity:.4}
+
 #app.mon .s-mail #body,#sheet.s-mail #body{display:block;padding:0!important}
 .cor{display:grid;grid-template-columns:minmax(210px,40%) minmax(0,1fr);min-height:100%;color:#1c2430}
 .bam{border-right:1px solid #dfe5ee;background:#f5f7fb}
@@ -210,3 +210,15 @@ html,body{height:100%;background:#0d1222!important}
 .volu input::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,#2fb344 var(--v,50%),#0000002e var(--v,50%))}.volu input::-moz-range-track{height:8px;border-radius:8px;background:linear-gradient(90deg,#2fb344 var(--v,50%),#0000002e var(--v,50%))}
 .volu input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0007}.volu input::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0007}
 .volu input:focus-visible{outline:2px solid #2f6bff;outline-offset:2px;border-radius:8px}
+
+/* ===== menús del cuarto más chicos ===== */
+#top,#log{width:152px}#top{border-radius:9px;background:#0f1830c4}#top .pf{gap:6px;padding:4px 7px 2px 4px}#top .ava{width:26px;height:26px}#top h1{font-size:12px}#top .pf p{font-size:10.5px;line-height:1.2}#top .m .big{font-size:13px}#top .m p{font-size:10.5px}
+#stats{padding:0 7px 2px!important;gap:2px 7px}.need{grid-template-columns:13px 1fr;gap:4px}.need .ico{width:13px;height:13px}.need .bar{height:5px}#time{min-height:18px;padding:0 7px 3px;font-size:10.5px;gap:3px}#time i{width:7px;height:7px}#time button{min-height:22px;font-size:11px}
+#log{top:calc(var(--st) + 80px);font-size:10.5px;line-height:1.25;padding:3px 7px;border-radius:8px}
+#goal,#toasts{left:calc(var(--sl) + 170px)}#goal{gap:4px;align-items:flex-start}#goal button:first-child{min-height:30px;padding:2px 9px 2px 5px;gap:6px;max-width:290px;border-radius:9px;background:#fff6d6e6}#goal.tu button:first-child{box-shadow:0 0 0 1.5px var(--gold)}#goal .g{font-size:10.5px;line-height:1.2}#goal .g b{font-size:11.5px}#goal .tile{width:20px;height:20px;border-radius:5px}#goal .ring{font-size:11px}
+#goal .ga,#goal.tu .ga{flex:none;width:30px;min-height:30px;padding:0;display:grid;place-items:center;border-radius:9px;background:#fff6d6e6;box-shadow:none}#goal .ga:after{inset:-7px}#goal .ga svg{width:16px;height:16px;fill:none;stroke:#6b5310;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}#goal.oc button:first-child{display:none}#goal.oc .ga{min-height:22px;width:40px;background:#fff6d6b8}
+@container (max-width:760px){#top,#log{width:148px}#top .pf p{font-size:10.5px}#top .ava{width:24px;height:24px}#goal,#toasts{left:calc(var(--sl) + 164px)}}
+/* la carta */
+#modal .carta{width:min(440px,100%);background:#fbf7ec;border-radius:3px;padding:16px 24px 12px;text-align:left;color:#2b2a28}#modal .carta h2{display:none}#modal .carta .acts{background:#fbf7ec;margin-inline:0}#modal .cof{font-size:14px;line-height:1.45}#modal .cof>b{display:block;letter-spacing:.12em;border-bottom:2px solid #2b2a28;padding-bottom:6px;margin-bottom:9px}#modal .carta p{font-size:inherit;margin:0 0 8px;color:inherit}#modal .mano{font:600 19px/1.22 Caveat,cursive;color:#1f3568}#modal .mano p{margin-bottom:7px}
+#velo{pointer-events:none}#velo.on{pointer-events:auto}
+#goal .g em{font-style:normal;color:#1f7a3d}

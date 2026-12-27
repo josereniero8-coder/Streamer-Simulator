@@ -10,12 +10,12 @@ r('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Streamer"><meta name="theme-color" content="#16339a">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png?v=14"><link rel="icon" href="icon-192.png?v=14">
 '''+''.join(f'<link rel="apple-touch-startup-image" media="(device-width:{w}px) and (device-height:{h}px) and (-webkit-device-pixel-ratio:{d}) and (orientation:{o})" href="inicio/{w}x{h}@{d}{z}.png?16">' for o,z in(('portrait',''),('landscape','-h')) for w,h,d in[(402,874,3),(440,956,3),(420,912,3),(393,852,3),(430,932,3),(390,844,3),(428,926,3),(375,812,3),(414,896,3),(414,896,2),(375,667,2)])+'''
-<style>@font-face{font-family:Fredoka;font-weight:300 700;font-display:swap;src:url(fredoka.woff2) format("woff2")}</style>''')
+<style>@font-face{font-family:Fredoka;font-weight:300 700;font-display:swap;src:url(fredoka.woff2) format("woff2")}@font-face{font-family:Caveat;font-weight:600;font-display:swap;src:url(caveat.woff2) format("woff2")}</style>''')
 # modelos 3D: cada archivo lleva su huella, así solo se vuelve a bajar lo que cambió
 L3=sorted(f for f in os.listdir(O+'/3d') if f.endswith(('.glb','.webp','.json','.bin')))
 H3={f:hashlib.md5(open(O+'/3d/'+f,'rb').read()).hexdigest()[:6] for f in L3}
 r('</head>','''<style>html:has(#carga),html:has(#carga) body{background:#16339a!important}</style>
-<script>window.VER="43";window.H3=%s;
+<script>window.VER="44";window.H3=%s;
 // iPhone como app: iOS informa mal el alto; el juego usa la pantalla completa
 if(navigator.standalone===true||/iPhone/.test(navigator.userAgent)&&matchMedia("(display-mode:standalone)").matches)document.documentElement.classList.add("ios")
 </script></head>'''%json.dumps(H3,separators=(',',':')))
@@ -29,7 +29,7 @@ h=hashlib.md5(s.encode())
 for f in I:h.update(open(O+'/img/'+f,'rb').read())
 LB='lib/mundo.js?'+hashlib.md5(open(O+'/lib/mundo.js','rb').read()).hexdigest()[:6]
 v=h.hexdigest()[:8]
-open(O+'/sw.js','w').write('''const V="streamer-%s",F=["./","manifest.webmanifest","fredoka.woff2","icon-180.png","icon-192.png","icon-512.png","%s",%s],M=%s;
+open(O+'/sw.js','w').write('''const V="streamer-%s",F=["./","manifest.webmanifest","fredoka.woff2","caveat.woff2","icon-180.png","icon-192.png","icon-512.png","%s",%s],M=%s;
 addEventListener("install",e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>skipWaiting())));
 addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("streamer-")&&x!==V&&x!=="streamer-3d").map(x=>caches.delete(x)))).then(()=>caches.open("streamer-3d")).then(async c=>{const ok=new Set(M.map(u=>new URL(u,registration.scope).href));for(const r of await c.keys())if(!ok.has(r.url))await c.delete(r)}).then(()=>clients.claim())));
 addEventListener("fetch",e=>{if(e.request.method!=="GET"||!e.request.url.startsWith(registration.scope))return;const nav=e.request.mode==="navigate",key=nav?"./":e.request;

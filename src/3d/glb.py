@@ -146,7 +146,7 @@ def main():
                 else:B.append(o)
             T_=[o for o in B if o.type=='FONT' or 'fijo' in o];TX=unir(T_,'tx') if T_ else None;m=unir([o for o in B if o not in T_],'m');v=unir(V,'v');p=unir(P1,'p');p2=unir(P2,'p2');[bpy.data.objects.remove(o) for o in L];reducir(m,max(1500,TRI.get(k,6000)-(tris(TX) if TX else 0)));
             if TX:TX.data.shade_smooth();TX.data.set_sharp_from_angle(angle=R(38));bpy.ops.object.select_all(action='DESELECT');TX.select_set(True);m.select_set(True);bpy.context.view_layer.objects.active=m;bpy.ops.object.join()
-            Rz=1024 if it in('repi.1','repi.2') else RES.get(k,1024);desplegar(m);final(m,'m',*hornear(m,Rz,nor=k in NORM and (n>0 or k=='chair')),Rz)
+            Rz=1024 if it in('repi.1','repi.2','repi.3') else RES.get(k,1024);desplegar(m);final(m,'m',*hornear(m,Rz,nor=k in NORM and (n>0 or k=='chair')),Rz)
             if v:
                 reducir(v,900);M,t,bs=nodes('v');bs.inputs['Base Color'].default_value=(.004,.005,.007,1);bs.inputs['Alpha'].default_value=.2;bs.inputs['Roughness'].default_value=.04;v.data.materials.clear();v.data.materials.append(M)
                 for u in list(v.data.uv_layers):v.data.uv_layers.remove(u)

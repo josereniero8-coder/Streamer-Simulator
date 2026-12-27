@@ -17,7 +17,7 @@ La página lista está en la raíz (`index.html`, `sw.js`, `manifest.webmanifest
 
 Para regenerarla después de un cambio: `sh src/build.sh && python3 src/build-app.py`. Si cambió `mundo.js`, antepone `T3=<carpeta con three y esbuild instalados>`.
 
-La fuente Fredoka se distribuye con su propia licencia (`fredoka-LICENSE.txt`).
+La fuente Fredoka se distribuye con su propia licencia (`fredoka-LICENSE.txt`). La letra a mano de la carta y las cajas es Caveat (`caveat-LICENSE.txt`, SIL OFL).
 
 ## Gráficos 3D
 

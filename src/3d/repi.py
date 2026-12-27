@@ -1,4 +1,4 @@
-"""Lo que va sobre los muebles del cuarto, aparte de la habitación horneada: 0 estantería, 1 mesita de luz, 2 portarretrato de la estantería.
+"""Lo que va sobre los muebles del cuarto, aparte de la habitación horneada: 0 estantería, 1 mesita de luz, 2 portarretrato de la estantería, 3 caja de cartón de la mudanza y las compras.
 Coordenadas del mueble (ver detalle.py). Modelos escaneados completos: reducirlos mucho deja los libros huecos."""
 from kit import *
 import kit,foto as F
@@ -24,6 +24,7 @@ def pila(x,y,z,q,s=1,col='#ffffff',giros=(4,-7,12),tri=900):
     return z
 def repi(n,v=0):
     if n==1:pila(.75,-.75,4.38,(3,),.72,'#c9b8a0',(-16,));return
+    if n==3:pon('cardboard_box_01',0,0,0,0,1,4000);return
     a,b,c=TAB
     if n==2:pon('standing_picture_frame_01',1.6,0,c,-80,1.1,2500);return
     libros(-2.6,.1,a,range(1,10),.98);pila(3.35,0,a,(13,14),1,'#b9c6d8',(3,-5));libros(2.6,.1,b,range(11,18),.98,'#cfd6c6')
