@@ -150,7 +150,7 @@ const editor={get on(){return!!ED.on},get ve(){return ED.ve},get id(){return ED.
  deja(){const id=ED.id;if(!id)return;ED.id=null;acomoda(ACT);zonas3(ACT);if(choca(YO.x,YO.z))[YO.x,YO.z]=hueco(YO.x,YO.z)}};
 // ===== MOVERSE =====
 const YO={x:0,z:2.4,yaw:0,pit:-.08,vx:0,vz:0,paso:0},JOY={x:0,y:0};let ruta=null,cine=null,fijo=null,reloj=0,cerca=null,fov=60,corr=0;
-const nace=()=>{const D=ACT.d;[YO.x,YO.z]=hueco(-.55,Math.min(D.D-1,2.7));{const k=ACT.lg.desk;YO.yaw=Math.atan2(-(k.x-YO.x),-(k.z-YO.z))+.1}YO.pit=-.24;ruta=null;fijo=null;cine=null};
+let MEN=0;const nace=()=>{const D=ACT.d;[YO.x,YO.z]=hueco(-.55,Math.min(D.D-1,2.7));{const k=ACT.lg.desk;YO.yaw=Math.atan2(-(k.x-YO.x),-(k.z-YO.z))+.1}YO.pit=-.24;ruta=null;fijo=null;cine=null};
 function entrar(L){if(ACT)ES.remove(ACT.g);ACT=L;ES.add(L.g);ES.environment=L.envT;ES.environmentIntensity=1.15;SOL.intensity=[1.1,1.2,.7,.35][L.fase];SOL.color.set(L.fase>1?'#ffd9a8':'#fff1dc')}
 // el punto libre más cercano
 function hueco(x,z){for(let r=0;r<3;r+=.12)for(let i=0;i<(r?16:1);i++){const a=x+Math.cos(i*Math.PI/8)*r,b=z+Math.sin(i*Math.PI/8)*r;if(!choca(a,b))return[a,b]}return[x,z]}
@@ -186,7 +186,7 @@ let OX=0,OY=0,PX=0,CALMA=0;const O3=new T.Object3D,EU=new T.Euler(0,0,0,'YXZ');
 const mirada=(p,m)=>{const M=new T.Matrix4().lookAt(p,m,new V3(0,1,0));return new T.Quaternion().setFromRotationMatrix(M)};
 function camara(dt){if(cine){const c=cine;c.t+=dt/c.ms;const u=cl(c.t,0,1),e=u*u*(3-2*u),qf=c.P.e?new T.Quaternion().setFromEuler(EU.set(YO.pit,YO.yaw,0)):mirada(c.P.p,c.P.m);CAM.position.lerpVectors(c.a.p,c.P.p,e);CAM.quaternion.slerpQuaternions(c.a.q,qf,e);OX=c.a.ox+(c.P.ox-c.a.ox)*e;OY=c.a.oy+(c.P.oy-c.a.oy)*e;if(u>=1){cine=null;if(c.fin==='fijo')fijo={q:c.q};c.r()}}
  else if(fijo){const P=pose(fijo.q);CAM.position.copy(P.p);CAM.quaternion.copy(mirada(P.p,P.m));OX=P.ox;OY=P.oy}
- else{const m=Math.hypot(YO.vx,YO.vz),b=CALMA?0:Math.sin(YO.paso*1.6)*.012*Math.min(1,m);CAM.position.set(YO.x,1.6+b,YO.z);CAM.quaternion.setFromEuler(EU.set(YO.pit,YO.yaw,0));OX+=(PX-OX)*Math.min(1,dt*9);if(Math.abs(OX-PX)<.4)OX=PX;OY+=(0-OY)*Math.min(1,dt*9)}
+ else{const m=Math.hypot(YO.vx,YO.vz),b=CALMA?0:Math.sin(YO.paso*1.6)*.012*Math.min(1,m);CAM.position.set(YO.x,1.6+b,YO.z);{const u=MEN&&!CALMA?performance.now()/1000:0;CAM.quaternion.setFromEuler(EU.set(YO.pit+Math.sin(u*.23)*.015,YO.yaw+Math.sin(u*.3)*.07,0))}OX+=(PX-OX)*Math.min(1,dt*9);if(Math.abs(OX-PX)<.4)OX=PX;OY+=(0-OY)*Math.min(1,dt*9)}
  if(OX||OY)CAM.setViewOffset(W,H,OX,OY,W,H);else CAM.clearViewOffset()}
 let sucio=1;
 function paso(dt,t,ver){reloj=t;if(!listo||!ACT)return;mover(dt);const c=mirar();if(c!==cerca){cerca=c;cb.cerca?.(c?{id:c.userData.id,n:c.userData.n}:null)}
@@ -197,5 +197,6 @@ function talla(w,h,dpr){W=w;H=h;R.setPixelRatio(dpr);R.setSize(w,h,false);CAM.as
 async function init(c,o){cv=c;cb=o;CALMA=o.calma?1:0;R=new T.WebGLRenderer({canvas:c,antialias:true,powerPreference:'high-performance'});R.toneMapping=T.NeutralToneMapping;R.toneMappingExposure=1;ES=new T.Scene;ES.background=new T.Color('#0d1222');SOL=new T.DirectionalLight('#fff',1);SOL.position.set(-1.6,2.2,2);ES.add(SOL);CAM=new T.PerspectiveCamera(58,2,.04,80);MAN=await mancha();HAZ=tex(lienzo(128,128,x=>{const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'#fff');g.addColorStop(.35,'#7a7a7a');g.addColorStop(1,'#000');x.fillStyle=g;x.fillRect(0,0,128,128)}));c.addEventListener('webglcontextlost',e=>e.preventDefault());c.addEventListener('webglcontextrestored',()=>{for(const L of[CASA])if(L)L.envT=L.ambiente([0,1.3,2]);if(ACT){ES.environment=ACT.envT}});listo=1}
 window.MUNDO={editor,init,talla,paso,casa,ir,toca,caja,sentar,parar,pantalla,T,modelo,
  joy(x,y){JOY.x=x;JOY.y=y},gira(a,b){if(cine||fijo)return;ruta=null;YO.yaw-=a;YO.pit=cl(YO.pit-b,-1.1,.9)},alto(){ruta=null},cae:id=>{const g=ACT?.cosas[id];g&&cae(ACT,g)},
- corre(x){PX=x},mirar3(m,p){if(!ACT)return;ruta={p:p&&Math.hypot(YO.x-p[0],YO.z-p[1])>.4?camino(...p)||[]:[],mira:m,t:0}},
+ corre(x){PX=x},// menú de inicio: la cámara vuelve a la entrada y se mece despacio
+ menu(on){MEN=on;if(on&&ACT){nace();YO.vx=YO.vz=0}},mirar3(m,p){if(!ACT)return;ruta={p:p&&Math.hypot(YO.x-p[0],YO.z-p[1])>.4?camino(...p)||[]:[],mira:m,t:0}},
  get sentado(){return!!fijo||cine?.fin==='fijo'},get cerca(){return cerca?.userData},get yo(){return YO},get listo(){return!!ACT},get info(){return R.info.render},get act(){return ACT},proy(id){const u=busca(id);if(!u)return null;const v=new V3(...u.userData.mira).project(CAM);return[(v.x+1)/2*W,(1-v.y)/2*H,v.z]},pt(v){v.project(CAM);return[(v.x+1)/2*W,(1-v.y)/2*H,v.z]},choca:(x,z)=>choca(x,z),libera(){for(const[k,p]of cache)if(k.startsWith('mc')&&k!=='mc'+E?.home)cache.delete(k)}};
