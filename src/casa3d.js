@@ -13,7 +13,7 @@ const anchoP=()=>Math.min(470,Math.max(330,RO.W*.51))+RO.sr;
 // los menús se ven dentro del monitor: la imagen del monitor llena la pantalla y el panel va justo encima
 let LADO=0;const enMon=t=>!!t&&!!M3()&&t!=='vida'&&t!=='inv'&&!(t==='act'&&LADO);
 const poseP=()=>{const a=Math.max(RO.sl,RO.sr)+6;return{w:(RO.W-a*2)/RO.W*(S.T.mon>2?.885:1),h:.935,x:.5,y:.5}};
-function pantallaMon(){const c=M3()?.caja(poseP()),s=$('#rot').style;if(!c)return;for(const k of['x','y','w','h'])s.setProperty('--m'+k,c[k].toFixed(1)+'px');$('#app').classList.toggle('ancho',S.T.mon>2);s.setProperty('--mr',S.T.mon?'3px':Math.round(c.h*.045)+'px')}
+function pantallaMon(){ponFon();const c=M3()?.caja(poseP()),s=$('#rot').style;if(!c)return;for(const k of['x','y','w','h'])s.setProperty('--m'+k,c[k].toFixed(1)+'px');$('#app').classList.toggle('ancho',S.T.mon>2);s.setProperty('--mr',S.T.mon?'3px':Math.round(c.h*.045)+'px')}
 const poseV=()=>{const a=RO.sl,b=RO.W*.6;return{w:(b-a)*.97/RO.W,h:.94,x:(a+b)/2/RO.W,y:.5}};
 function encuadre(){const M=M3();if(!M)return;if(M.sentado){M.sentar(LV?poseV():poseP(),.01);if(!LV)pantallaMon()}M.corre(MEN?-RO.W*.2:tab&&!M.sentado?anchoP()/2:0)}
 // ---- lo que se ve: las compras esperan en su caja hasta que las abres
@@ -25,7 +25,7 @@ async function arranca(){if(!window.MUNDO)return;try{await MUNDO.init($('#mundo'
 let MEN=0;const VERS=()=>'v0.'+(window.VER||'0'),carga0=()=>{try{const d=JSON.parse(localStorage.getItem(KEY));if(d?.v===1||d?.v===2){load(d);return true}}catch{}return false};
 function menu(){MEN=1;$('#app').classList.add('men');$('#menu').classList.add('on');const M=M3();if(M){M.editor.cierra();edUI();M.menu(1);M.corre(-RO.W*.2)}hud();menuUI()}
 function cierraMenu(){MEN=0;$('#app').classList.remove('men');$('#menu').classList.remove('on');const M=M3();if(M){M.menu(0);M.corre(0)}hud()}
-function menuUI(){const c=S.name;$('#menu').innerHTML=`<div class="mt0"><img src="img/logo.webp" alt="" width="480" height="449"><h1><span>Simulador de</span><b>STREAMER</b></h1></div>${MEN>1?`<div class="mb aj"><div class="mh0"><button class="btn p" data-a="mvol">Volver</button><h2>Ajustes</h2></div>${VID.ajus()}</div>`:`<div class="mb">${c?`<button class="mbt con" data-a="mcon">Continuar<small>${esc(S.name)}, día ${S.m}, ${fmt(S.fol)} seguidores</small></button>`:''}<button class="mbt ${c?'':'con'}" data-a="mnew">Nuevo juego</button><button class="mbt" data-a="majus">Ajustes</button></div>`}<p class="ver">Early Access ${VERS()}</p>`}
+function menuUI(){const c=S.name;$('#menu').innerHTML=`<div class="mt0"><img src="img/logo.webp" alt="" width="480" height="449"><h1><span>Simulador de</span><b>STREAMER</b></h1></div>${MEN>1?`<div class="mb aj"><div class="mh0"><button class="btn p" data-a="mvol">Volver</button><h2>Ajustes</h2></div>${VID.ajus()}</div>`:`<div class="mb">${c?`<button class="mbt con" data-a="mcon">Continuar<small>${S.reg?esc(S.name):'Sin canal'}, día ${S.m}, ${fmt(S.fol)} seguidores</small></button>`:''}<button class="mbt ${c?'':'con'}" data-a="mnew">Nuevo juego</button><button class="mbt" data-a="majus">Ajustes</button></div>`}<p class="ver">Early Access ${VERS()}</p>`}
 // ---- ir a los lugares
 const velo=(t,f)=>{const v=$('#velo');v.textContent=t||'';v.classList.add('on');setTimeout(async()=>{try{await f()}catch(e){console.warn('sin cargar',e);toast('No se pudo cargar. Revisa tu conexión.')}finally{setTimeout(()=>v.classList.remove('on'),t?420:120)}},230)};
 // cada panel lleva la cámara a su sitio
@@ -58,9 +58,6 @@ function edPon(){const r=M3().editor.pon();if(!r)return sfx('no');S.pos[r.id]=r.
 function edToca(x,y){const E=M3().editor;if(E.id)return E.no?sfx('no'):edPon();const id=E.toca(x,y);if(id&&E.toma(id)){sfx('tap');edUI()}}
 // posiciones guardadas: solo números con sentido
 const limpPos=p=>{const o={};if(p&&typeof p==='object')for(const k of Object.keys(NMU)){const q=p[k];if(!q||!['p','m','w'].includes(q.t)||(q.t==='w')!==['neon','wall','plq'].includes(k))continue;const c=q.t==='w'?{t:'w',l:clamp(q.l|0,0,3),u:+q.u,y:+q.y}:{t:q.t,x:+q.x,z:+q.z,a:+q.a||0};if(Object.values(c).every(v=>v==='p'||v==='m'||v==='w'||Number.isFinite(v)&&Math.abs(v)<20))o[k]=c}return o};
-// ---- menú de la computadora
-const appB=(a,i,n,p,c='')=>`<button class="${c}" data-a="${a}">${i}${n}${punto(p)}</button>`;
-const pcUI=()=>{const g=GAMES.find(q=>q.id===setup);return`<div class="barra"><span>Día ${S.m}</span><b>${momT()}</b>${ST.slice(0,2).map(([n,k])=>`<span class="nv" aria-label="${n}: ${Math.round(S[k])} %">${ic(k)}<i class="${S[k]<25?'low':S[k]<50?'mid':''}"><u style="width:${S[k]}%"></u></i></span>`).join('')}</div><div class="apps">${S.time?`<button class="vivo" data-a="vivo">${ic('live')}<span>Salir en vivo<small>${g.id==='chat'?g.n:'con '+g.n}</small></span></button>`:`<button class="vivo sig" data-a="next"><span>Ir a dormir<small>Ya es hora de dormir</small></span></button>`}${appB('tab:canal',tile('star','c2'),'Mi canal',dot('canal'))}${appB('tab:tienda',tile('shop','c1'),'Tienda en línea',dot('tienda'))}${appB('tab:gente',tile('two','c3'),'Amigos',dot('gente'))}${appB('acti',tile('gym','c4'),'Actividades',dot('act'))}${appB('grp:mipc',tile('case'),'Mi PC',0)}${appB('diario',tile('talk','c5'),'Diario',0)}</div>`};
 // ---- controles: izquierda camina, derecha mira, un toque usa lo que tocas
 {const c=$('#mundo'),J=$('#joy'),P=new Map();const base=()=>{J.style.left='';J.style.top='';J.style.bottom='';J.firstChild.style.transform='';J.style.opacity=''};
 c.addEventListener('pointerdown',e=>{const M=M3();if(!M||LV)return;audio();const[x,y]=RO.pt(e.clientX,e.clientY),izq=x<RO.W*.4&&!tab&&![...P.values()].some(p=>p.j);P.set(e.pointerId,{x,y,x0:x,y0:y,t:performance.now(),j:izq,m:0});try{c.setPointerCapture(e.pointerId)}catch{}});
@@ -71,8 +68,8 @@ const K={},T={w:[0,-1],ArrowUp:[0,-1],s:[0,1],ArrowDown:[0,1],a:[-1,0],ArrowLeft
 // ---- un cuadro del mundo: pantallas del monitor y cámara
 let p3T=0,p3U=0,p3L=0,lento=0,PC3=null,CH3=null;
 function cuadro3(dt,t,now){const M=M3();if(!M)return;const seat=M.sentado,box=$('#modal').classList.contains('open')||$('#party').classList.contains('on')||$('#mini').classList.contains('full');
- if(!LV&&now-p3T>(CALM?1e9*(p3T>0):seat?50:110)){p3T=now;PC3=PC3||cvs(640,360);const x=PC3.getContext('2d');x.setTransform(1.25,0,0,1.25,0,0);if($('#app').classList.contains('mon')){x.fillStyle='#1768c4';x.fillRect(0,0,512,144);x.fillStyle='#fff';x.fillRect(0,144,512,144)}else paint(x,setup,CALM?2:t);M.pantalla('p',PC3)}
- if(visto3().T.mon===4&&now-p3U>400){p3U=now;CH3=CH3||cvs(180,316);const y=CH3.getContext('2d');y.setTransform(1,0,0,1,0,0);chatS(y,180,316,CALM?2:t);M.pantalla('p2',CH3)}
+ if(!LV&&now-p3T>(seat?200:600)){p3T=now;PC3=PC3||cvs(640,360);const x=PC3.getContext('2d');x.setTransform(1.25,0,0,1.25,0,0);escri(x,$('#app').classList.contains('mon'));M.pantalla('p',PC3)}
+ if(visto3().T.mon===4&&now-p3U>400){p3U=now;CH3=CH3||cvs(180,316);const y=CH3.getContext('2d');y.setTransform(1,0,0,1,0,0);if(S.fon2&&!LV){const f=fonC(S.fon2-1);y.drawImage(f,(1024-328)/2,0,328,576,0,0,180,316)}else chatS(y,180,316,CALM?2:t);M.pantalla('p2',CH3)}
  // quieto y con algo encima: la mitad de cuadros para no calentar el teléfono
  if((box||seat&&!LV||tab)&&now-p3L<30)return;const d=Math.min(.1,(now-p3L)/1000);p3L=now;M.paso(d,t)}
 // si el teléfono no llega, baja la resolución del 3D
