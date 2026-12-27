@@ -19,6 +19,6 @@ La fuente Fredoka se distribuye con su propia licencia (`fredoka-LICENSE.txt`).
 
 ## Gráficos 3D
 
-Todo se modela con Blender (`pip install bpy`) desde `src/3d/`. `glb.py` exporta cada pieza a `3d/`, y `cuartos.py` exporta el cuarto con su luz ya calculada, de día y de noche. `icons.py` y `pack.py` hacen las miniaturas de `img/`.
+Todo se modela con Blender (`pip install bpy`) desde `src/3d/`. `glb.py` exporta cada pieza a `3d/`, y `cuartos.py` arma el cuarto. `pasillo.py` suma la cocina y el baño, y hornea la luz de toda la casa, de día y de noche (`pas-*` y `c0-*`; `python pasillo.py salida ver` saca vistas de prueba). `icons.py` y `pack.py` hacen las miniaturas de `img/`.
 
 El logo sale de `logo.py`, y `logopack.py` genera los iconos, `img/logo.webp` y las pantallas de inicio de iPhone (`inicio/`).

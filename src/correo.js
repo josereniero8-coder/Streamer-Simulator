@@ -81,7 +81,7 @@ function paga(m){
 function sinLuz(){
  const m=deudas().find(m=>m.k==='luz'&&m.z);if(!m)return vuelveS();
  const no=S.money<m.a;sfx('no');
- modal('No hay luz',`<p>Te cortaron la luz porque la factura venció. Con la reconexión son <b>${usd(m.a)}</b>.</p>${no?`<p class="bad">Te faltan ${usd(m.a-S.money)}. Puedes conseguir un trabajo desde la puerta.</p>`:''}`,[[`Pagar ${usd(m.a)}`,()=>{paga(m);refresh()},'r',no],['Volver',null,'p']]);
+ modal('No hay luz',`<p>Te cortaron la luz porque la factura venció. Con la reconexión son <b>${usd(m.a)}</b>.</p>${no?`<p class="bad">Te faltan ${usd(m.a-S.money)}. Puedes conseguir un trabajo desde la puerta de la cocina.</p>`:''}`,[[`Pagar ${usd(m.a)}`,()=>{paga(m);refresh()},'r',no],['Volver',null,'p']]);
 }
 let MS=0;
 const RAYO='M13 3L5 14h6l-1 7 8-11h-6z',CASA='M4 11l8-7 8 7v9h-5v-6H9v6H4z',GLM={luz:RAYO,holaluz:RAYO,net:'M4 10a12 12 0 0 1 16 0M7 13.500a7.500 7.500 0 0 1 10 0M12 17.500h.01',equipo:'M9 11a3.500 3.500 0 1 0 0-7a3.500 3.500 0 0 0 0 7M3 20c0-4 2.500-6 6-6s6 2 6 6M16 4.500a3.500 3.500 0 0 1 0 6M18 14.500c2 .8 3 2.800 3 5.500'};
