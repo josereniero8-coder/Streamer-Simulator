@@ -14,12 +14,17 @@ r('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka
 # modelos 3D: cada archivo lleva su huella, así solo se vuelve a bajar lo que cambió
 L3=sorted(f for f in os.listdir(O+'/3d') if f.endswith(('.glb','.webp','.json','.bin')))
 H3={f:hashlib.md5(open(O+'/3d/'+f,'rb').read()).hexdigest()[:6] for f in L3}
-r('</head>','''<style>html:has(#carga),html:has(#carga) body{background:#16339a!important}</style>
-<script>window.VER="44";window.H3=%s;
+# lo más pesado del cuarto empieza a bajar enseguida, sin esperar al código
+r('</title>','</title>'+''.join('<link rel="preload" as="fetch" crossorigin href="3d/%s?%s">'%(f,H3[f]) for f in('pas.glb','c0.glb','calle.bin')))
+r('</head><body>','''<style>html:has(#carga),html:has(#carga) body{background:#16339a!important}</style>
+<script>window.VER="45";window.H3=%s;
 // iPhone como app: iOS informa mal el alto; el juego usa la pantalla completa
 if(navigator.standalone===true||/iPhone/.test(navigator.userAgent)&&matchMedia("(display-mode:standalone)").matches)document.documentElement.classList.add("ios")
-</script></head>'''%json.dumps(H3,separators=(',',':')))
+</script></head><body>'''%json.dumps(H3,separators=(',',':')))
 r('<script src="lib/mundo.js">','<script src="lib/mundo.js?%s">'%hashlib.md5(open(O+'/lib/mundo.js','rb').read()).hexdigest()[:6])
+r('''lang/'+LNG+'.js">''','''lang/'+LNG+'.js?'+LH[LNG]+'">''')
+LN={l:hashlib.md5(open(O+'/lang/%s.js'%l,'rb').read()).hexdigest()[:6] for l in('en','pt','fr')}
+r('var IDIO=','var LH=%s,IDIO='%json.dumps(LN,separators=(',',':')))
 r('</body></html>','<script>if("serviceWorker"in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("sw.js").catch(()=>{});navigator.storage?.persist?.();screen.orientation?.lock?.("landscape").catch(()=>{});'
  '/* con el juego ya abierto, guarda los modelos que faltan para jugar sin internet */addEventListener("load",()=>setTimeout(async()=>{if(!navigator.serviceWorker?.controller||navigator.connection?.saveData)return;const c=await caches.open("streamer-3d"),ya=performance.getEntriesByType("resource").map(r=>r.name).join();/* primero lo que ya usa tu cuarto */for(const f of Object.keys(H3).sort((x,y)=>ya.includes("/3d/"+y)-ya.includes("/3d/"+x))){while(document.querySelector("#live.on"))await new Promise(r=>setTimeout(r,3e3));const u="3d/"+f+"?"+H3[f];if(!await c.match(u))try{await fetch(u)}catch{return}await new Promise(r=>setTimeout(r,60))}},2e4))</script></body></html>')
 open(O+'/index.html','w').write(s)
@@ -34,4 +39,4 @@ addEventListener("install",e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F)).th
 addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("streamer-")&&x!==V&&x!=="streamer-3d").map(x=>caches.delete(x)))).then(()=>caches.open("streamer-3d")).then(async c=>{const ok=new Set(M.map(u=>new URL(u,registration.scope).href));for(const r of await c.keys())if(!ok.has(r.url))await c.delete(r)}).then(()=>clients.claim())));
 addEventListener("fetch",e=>{if(e.request.method!=="GET"||!e.request.url.startsWith(registration.scope))return;const nav=e.request.mode==="navigate",key=nav?"./":e.request;
 e.respondWith(nav?fetch(e.request.url,{cache:"no-cache"}).then(r=>{if(r.ok){const c=r.clone();e.waitUntil(caches.open(V).then(x=>x.put("./",c)))}return r}).catch(()=>caches.match(key)):caches.match(key).then(r=>r||fetch(e.request).then(r=>{if(r.ok&&e.request.url.includes("/3d/")){const c=r.clone();e.waitUntil(caches.open("streamer-3d").then(x=>x.put(e.request,c)))}return r})))});
-'''%(v,LB,','.join('"img/%s"'%f for f in I),json.dumps(['3d/%s?%s'%q for q in H3.items()],separators=(',',':'))))
+'''%(v,LB,','.join(['"lang/%s.js?%s"'%q for q in LN.items()]+['"img/%s"'%f for f in I]),json.dumps(['3d/%s?%s'%q for q in H3.items()],separators=(',',':'))))

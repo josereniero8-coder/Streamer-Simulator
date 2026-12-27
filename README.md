@@ -15,7 +15,9 @@ La página lista está en la raíz (`index.html`, `sw.js`, `manifest.webmanifest
 - `src/chat.js`: el chat del directo (personas, emotes, insignias, mensajes y segundo monitor). `src/casas.js`: la app Real Estate; sus maquetas salen de `src/3d/obra.py`.
 - `horizontal.css`, `apps.css`: interfaz horizontal y apps de la PC
 
-Para regenerarla después de un cambio: `sh src/build.sh && python3 src/build-app.py`. Si cambió `mundo.js`, antepone `T3=<carpeta con three y esbuild instalados>`.
+Para regenerarla después de un cambio: `T3=<carpeta con three, esbuild y acorn instalados> sh src/build.sh && python3 src/build-app.py`.
+
+Idiomas: `src/idiomas.txt` tiene un texto por línea (español|inglés|portugués|francés). Al compilar se generan los archivos de `lang/`.
 
 La fuente Fredoka se distribuye con su propia licencia (`fredoka-LICENSE.txt`). La letra a mano de la carta y las cajas es Caveat (`caveat-LICENSE.txt`, SIL OFL).
 

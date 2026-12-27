@@ -62,7 +62,7 @@ function encarga(k,n,v){if(k==='net')return;S.nb=S.nb||[];if(!S.nb.some(b=>b.k==
 const OPC=['light','deck','led','neon','wall','rug','plant'],SITIO=['desk','chair','mon','case','kb','mouse','mic','head','light','deck','rug','plant','neon','wall'],nueva=k=>['light','deck','rug','plant','neon','wall'].includes(k)&&S.T[k]>0,venta=k=>Math.round(price(k,S.T[k],S.V[k])*.4);
 // por qué no se puede poner una pieza con el resto de tu PC
 const noVa=(k,n)=>{if(need(k,n))return need(k,n);if(k==='mobo'){const q=['cpu','ram'].find(q=>C[q].gen[S.T[q]]>C.mobo.gen[n]);if(q)return`Tu ${q==='cpu'?'procesador':'memoria'} necesita una placa mejor`}if(k==='ssd'&&S.games.length-1>C.ssd.cap[n])return'No caben tus juegos';return''};
-function quita(k){if(!OPC.includes(k)||!S.T[k])return;const n=item(k)[0],v=venta(k);modal(v?`¿Vender ${n}?`:`¿Quitar ${n}?`,`<p>${v?`Te dan ${usd(v)} y el`:'El'} lugar queda vacío.</p>`,[[v?'Vender':'Quitar',()=>{S.nb=S.nb.filter(q=>q.k!==k);S.T[k]=0;delete S.V[k];S.money+=v;sfx(v?'buy':'tap');log(`Vendí ${n} por ${usd(v)}.`);refresh()}],['Dejarlo ahí',()=>{},'p']])}
+function quita(k){if(!OPC.includes(k)||!S.T[k])return;const n=item(k)[0],v=venta(k);modal(v?`¿Vender ${n}?`:`¿Quitar ${n}?`,`<p>${v?`Te dan ${usd(v)} y el lugar queda vacío.`:'El lugar queda vacío.'}</p>`,[[v?'Vender':'Quitar',()=>{S.nb=S.nb.filter(q=>q.k!==k);S.T[k]=0;delete S.V[k];S.money+=v;sfx(v?'buy':'tap');log(`Vendí ${n} por ${usd(v)}.`);refresh()}],['Dejarlo ahí',()=>{},'p']])}
 // ---- acomodar: apuntas a algo, lo tomas y lo llevas con la mirada
 const NMU={bed:'La cama',arm:'El armario',tro:'La repisa',mes:'La mesita',plq:'Las placas',desk:'El escritorio',chair:'La silla',mon:'El monitor',case:'La PC',kb:'El teclado',mouse:'El mouse',mic:'El micrófono',head:'Los audífonos',light:'El aro de luz',deck:'El panel de atajos',rug:'La alfombra',plant:'La planta',neon:'El letrero',wall:'La decoración'};
 let edN=0;
@@ -86,11 +86,12 @@ const fin=e=>{const p=P.get(e.pointerId),M=M3();if(!p)return;P.delete(e.pointerI
 // teclado, para jugar en computadora
 const K={},T={w:[0,-1],ArrowUp:[0,-1],s:[0,1],ArrowDown:[0,1],a:[-1,0],ArrowLeft:[-1,0],d:[1,0],ArrowRight:[1,0]},mv=()=>{let x=0,y=0;for(const k in K)if(K[k]){x+=T[k][0];y+=T[k][1]}M3()?.joy(clamp(x,-1,1),clamp(y,-1,1))};addEventListener('keydown',e=>{if(e.target.matches?.('input'))return;if(T[e.key]&&!tab&&!LV){K[e.key]=1;mv()}else if(e.key==='e'&&!tab&&!LV)A.uso()});addEventListener('keyup',e=>{if(T[e.key]){K[e.key]=0;mv()}})}
 // ---- un cuadro del mundo: pantallas del monitor y cámara
-let p3T=0,p3U=0,p3L=0,lento=0,PC3=null,CH3=null;
+let p3K='',p3T=0,p3U=0,p3L=0,lento=0,PC3=null,CH3=null;
 // en el monitor curvo asoma un borde arriba y abajo del panel: se pinta como continuación del directo
 function fondoLV(x){const g=x.createLinearGradient(0,0,512,0);x.fillStyle=CCOL[S.col|0];x.fillRect(0,0,512,60);g.addColorStop(0,'#1a144059');g.addColorStop(1,'#1a1440e0');x.fillStyle=g;x.fillRect(0,0,512,60);x.fillStyle='#262a52';x.fillRect(0,60,512,228);const s=$('#scr');if(s)x.drawImage(s,95,60,299,228);x.fillStyle='#17122f';x.fillRect(394,60,118,228)}
 function cuadro3(dt,t,now){const M=M3();if(!M)return;{const l=luzPC();if(l!==luzA){M.luces(l,luzA<0);luzA=l}}const seat=M.sentado,box=$('#modal').classList.contains('open')||$('#party').classList.contains('on')||$('#mini').classList.contains('full');
- if(now-p3T>(seat?200:600)){p3T=now;PC3=PC3||cvs(640,360);const x=PC3.getContext('2d');x.setTransform(1.25,0,0,1.25,0,0);if(LV)fondoLV(x);else if(!PCON&&!MEN){x.fillStyle='#04060b';x.fillRect(0,0,512,288)}else escri(x,$('#app').classList.contains('mon'));M.pantalla('p',PC3)}
+ {/* el dibujo del monitor solo se rehace seguido si algo cambia */const k=[!!LV,PCON,!!MEN,seat,!!tab,S.fon,S.T.mon,$('#app').classList.contains('mon'),S.m,S.time].join();if(k!==p3K){p3K=k;p3T=-1e4}}
+ if(now-p3T>(LV?seat?200:600:1500)){p3T=now;PC3=PC3||cvs(640,360);const x=PC3.getContext('2d');x.setTransform(1.25,0,0,1.25,0,0);if(LV)fondoLV(x);else if(!PCON&&!MEN){x.fillStyle='#04060b';x.fillRect(0,0,512,288)}else escri(x,$('#app').classList.contains('mon'));M.pantalla('p',PC3)}
  if(visto3().T.mon===4&&now-p3U>400){p3U=now;CH3=CH3||cvs(360,632);const y=CH3.getContext('2d');y.setTransform(2,0,0,2,0,0);if(!PCON&&!MEN&&!LV){y.fillStyle='#04060b';y.fillRect(0,0,180,316)}else if(S.fon2&&!LV){const f=fonC(S.fon2-1);y.drawImage(f,(1024-328)/2,0,328,576,0,0,180,316)}else chatS(y,180,316,CALM?2:t);M.pantalla('p2',CH3)}
  // quieto y con algo encima: la mitad de cuadros para no calentar el teléfono
  if((box||seat||tab)&&now-p3L<30)return;const d=Math.min(.1,(now-p3L)/1000);p3L=now;M.paso(d,t);pisa()}

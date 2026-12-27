@@ -113,7 +113,10 @@ input[type=text]{width:100%;height:48px;border-radius:7px;border:2px solid #8792
 #cb{height:16px;border-radius:8px;background:#0b1f66;margin:min(6vh,46px) auto 10px;max-width:320px;padding:3px}#cb i{display:block;height:100%;width:0;min-width:10px;border-radius:5px;background:linear-gradient(#ffe07a,#ffb400)}
 #cp{font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}#ct{font-size:16px;margin-top:min(4vh,28px);min-height:46px;text-wrap:balance}
 html:has(#carga),html:has(#carga) body{background:#16339a}
-</style></head><body>
+</style><script>/* idioma: el elegido en Ajustes o el del teléfono */
+var IDIO={es:"Español",en:"English",pt:"Português",fr:"Français"},LNG,LD,$L=(k,...a)=>{const t=LD&&LD[k]||k;return a.length?t.replace(/\{(\d)\}/g,(m,i)=>a[i]):t};
+try{LNG=localStorage.getItem("lang")}catch{}if(!IDIO[LNG]){LNG=(navigator.language||"es").slice(0,2).toLowerCase();if(!IDIO[LNG])LNG="en"}
+var DEC=LNG==="en"?".":",";document.documentElement.lang=LNG;if(LNG!=="es"){document.write('<script src="lang/'+LNG+'.js"><\/script>');document.title=$L(document.title)}</script></head><body>
 <div id="rot"><canvas id="mundo" aria-label="Tu cuarto en 3D"></canvas>
 <main id="app" class="pcoff"><section id="top" aria-label="Tu canal"><div class="pf"></div><div id="stats"></div><div id="time"></div></section><button id="log" data-a="diario" aria-label="Diario. Toca para verlo completo"></button><div id="goal"></div><div id="ics"><button id="dly" data-a="hoy" aria-label="Premio y misiones de hoy" hidden></button><button data-a="ajus" aria-label="Ajustes"><svg class="i"><use href="#i-cfg"/></svg></button></div>
 <div id="mira" aria-hidden="true"><i></i></div><div id="joy" aria-hidden="true"><i></i></div><button id="uso" data-a="uso" hidden></button><nav id="nav"></nav>
@@ -124,5 +127,6 @@ html:has(#carga),html:has(#carga) body{background:#16339a}
 <section id="menu" aria-label="Menú principal"></section>
 <div id="velo"></div><div id="modal" role="dialog" aria-modal="true"></div><div id="party" role="dialog" aria-modal="true"></div>
 <div id="carga" role="status" aria-label="Cargando Simulador de Streamer"><img src="img/logo.webp" alt="" width="480" height="449" fetchpriority="high" style="height:auto"><div class="pie"><h1><span>Simulador de</span><b>STREAMER</b></h1><div id="cb"><i></i></div><p id="cp">Cargando…</p><p id="ct"></p></div></div></div>
+<script>if(LNG!=="es"){const w=document.createTreeWalker(document.body,5);for(let n;n=w.nextNode();)if(n.nodeType===3){const t=n.nodeValue.trim();if(t)n.nodeValue=n.nodeValue.replace(t,$L(t))}else{const a=n.getAttribute("aria-label");a&&n.setAttribute("aria-label",$L(a))}}</script>
 <script>setTimeout(()=>{const c=document.querySelector("#carga");c&&c.remove()},6e4)/* por si algo falla, nunca queda trabada */</script>
 <svg width="0" height="0" style="position:absolute"><defs><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-bk" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-cfg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.2"/><circle cx="12" cy="12" r="1.6"/><path d="M12 5.800V2.500M12 21.500v-3.300M5.800 12H2.500M21.500 12h-3.300M7.600 7.600L5.300 5.300M18.700 18.700l-2.300-2.300M7.600 16.400l-2.300 2.300M18.700 5.300l-2.300 2.300"/></symbol><symbol id="i-mov" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M9 5.500l3-3 3 3M9 18.500l3 3 3-3M5.500 9l-3 3 3 3M18.500 9l3 3-3 3"/></symbol></defs><defs id="gdefs"></defs></svg>

@@ -4,7 +4,7 @@ const RENTA=300,KWH=.22,FIJO=4,RECO=15,NETM=[0,35,60,95],MONW=[70,22,45,60,85],H
 const CU0=()=>({pc:0,mon:0,luz:0,casa:0,h:0,d:0,net:0,eq:{edit:0,mod:0,mgr:0,prod:0}}),MAIL0=()=>[{id:1,k:'hola',d:1},{id:2,k:'holaluz',d:1}];
 const QUI={luz:['Luz','Factura de la luz','#b86e00'],renta:['Renta','Renta del mes','#6d48e5'],net:['Internet','Factura de internet','#1874bd'],equipo:['Sueldos','Sueldos del mes','#0f8456'],hola:['Tu cuarto','Tu cuarto','#6d48e5'],holaluz:['Tu luz','Cómo se paga la luz','#b86e00']};
 const CGA={Computadora:'#5868ff',Monitor:'#ff7b97','Luces y decoración':'#f5b400','Resto del cuarto':'#23b26b'};
-const kw=n=>n.toFixed(n<10?1:0).replace('.',',')+' kWh',deudas=()=>S.mail.filter(m=>m.a&&!m.p),mailN=()=>S.mail.filter(m=>!m.r||m.a&&!m.p).length;
+const kw=n=>n.toFixed(n<10?1:0).replace('.',DEC)+' kWh',deudas=()=>S.mail.filter(m=>m.a&&!m.p),mailN=()=>S.mail.filter(m=>!m.r||m.a&&!m.p).length;
 // suma h horas de consumo; vivo=1 mientras transmites
 function gastaL(h,vivo){
  if(!(h>0))return;
@@ -90,7 +90,7 @@ const estM=m=>!m.a?'':m.p===1?'<em class="ok">Pagada</em>':m.p===2?'<em class="o
 const TXM={luz:'Si no pagas a tiempo, te cortan la luz y la PC no enciende.',net:'Si no pagas a tiempo, te quedas con el wifi del vecino.',renta:'Si te atrasas, hay un recargo del 10 %.',equipo:'Si no pagas a tiempo, tu equipo se va.'};
 function cuerpoM(m){
  if(m.k==='hola')return`<p>Te damos la bienvenida. El primer mes ya está pagado.</p><p>Desde el día 31, la renta cuesta <b>${usd(RENTA)} al mes</b>. Tienes ${PLAZO} días para pagarla.</p>`;
- if(m.k==='holaluz')return`<p>Pagas lo que gastas: <b>$${KWH.toFixed(2).replace('.',',')} por kWh</b>, más ${usd(FIJO)} fijos.</p><p>Una PC potente gasta más, sobre todo en directo. Apágala antes de dormir y ahorras.</p>`;
+ if(m.k==='holaluz')return`<p>Pagas lo que gastas: <b>$${KWH.toFixed(2).replace('.',DEC)} por kWh</b>, más ${usd(FIJO)} fijos.</p><p>Una PC potente gasta más, sobre todo en directo. Apágala antes de dormir y ahorras.</p>`;
  const t={luz:`Lo que gastaste en ${m.n} ${m.n===1?'día':'días'}:`,equipo:'Solo cuentan los días trabajados.'}[m.k];
  const av=m.z?m.k==='renta'?`Si no pagas, el día ${m.v+PLAZO+1} se descuenta de tu cuenta.`:'Tu servicio está cortado hasta que pagues.':TXM[m.k];
  const g=m.l.filter(l=>CGA[l[0]]);

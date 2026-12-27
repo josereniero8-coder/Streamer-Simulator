@@ -222,3 +222,4 @@ html,body{height:100%;background:#0d1222!important}
 #modal .carta{width:min(440px,100%);background:#fbf7ec;border-radius:3px;padding:16px 24px 12px;text-align:left;color:#2b2a28}#modal .carta h2{display:none}#modal .carta .acts{background:#fbf7ec;margin-inline:0}#modal .cof{font-size:14px;line-height:1.45}#modal .cof>b{display:block;letter-spacing:.12em;border-bottom:2px solid #2b2a28;padding-bottom:6px;margin-bottom:9px}#modal .carta p{font-size:inherit;margin:0 0 8px;color:inherit}#modal .mano{font:600 19px/1.22 Caveat,cursive;color:#1f3568}#modal .mano p{margin-bottom:7px}
 #velo{pointer-events:none}#velo.on{pointer-events:auto}
 #goal .g em{font-style:normal;color:#1f7a3d}
+#modal .eaa{display:flex;align-items:center;gap:14px;text-align:left}#modal .eaa img{width:104px;height:auto;flex:none}#modal .eaa p{font-size:15px;line-height:1.35;margin:0 0 7px}
