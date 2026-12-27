@@ -39,7 +39,7 @@ def cloth(c='#cfcfcf',tint=1,r=.85,sheen=.35,weave=130,b=.25,dec=None,rib=0):
     a=t.nodes.new('ShaderNodeBump');a.inputs['Strength'].default_value=b;a.inputs['Distance'].default_value=.01;L(n.outputs[0],a.inputs['Height']);d=t.nodes.new('ShaderNodeBump');d.inputs['Strength'].default_value=.55;d.inputs['Distance'].default_value=.12;L(n2.outputs[0],d.inputs['Height']);L(a.outputs[0],d.inputs['Normal']);L(d.outputs[0],I['Normal'])
     if tint:M['tint']=1
     if dec:
-        im=bpy.data.images.load(dec);x=t.nodes.new('ShaderNodeTexImage');x.image=im;x.extension='CLIP';mp=t.nodes.new('ShaderNodeMapping');mp.vector_type='POINT';s=t.nodes.new('ShaderNodeSeparateXYZ');cb=t.nodes.new('ShaderNodeCombineXYZ');L(co.outputs['Object'],s.inputs[0]);L(s.outputs[0],cb.inputs[0]);L(s.outputs[2],cb.inputs[1]);L(cb.outputs[0],mp.inputs[0]);mp.inputs['Scale'].default_value=(1/4,1/4,1);mp.inputs['Location'].default_value=(.5,-(EZ-3.8)/4,0);L(mp.outputs[0],x.inputs[0])
+        im=bpy.data.images.load(dec);x=t.nodes.new('ShaderNodeTexImage');x.image=im;x.extension=EXT;mp=t.nodes.new('ShaderNodeMapping');mp.vector_type='POINT';s=t.nodes.new('ShaderNodeSeparateXYZ');cb=t.nodes.new('ShaderNodeCombineXYZ');L(co.outputs['Object'],s.inputs[0]);L(s.outputs[0],cb.inputs[0]);L(s.outputs[2],cb.inputs[1]);L(cb.outputs[0],mp.inputs[0]);mp.inputs['Scale'].default_value=(1/4,1/4,1);mp.inputs['Location'].default_value=(.5,-(EZ-3.8)/4,0);L(mp.outputs[0],x.inputs[0])
         m=t.nodes.new('ShaderNodeMix');m.data_type='RGBA';m.inputs[6].default_value=hx(c);L(x.outputs[1],m.inputs[0]);L(x.outputs[0],m.inputs[7]);L(m.outputs[2],I['Base Color']);M['dec']=1;M['img']=x.name
     return M
 def dec_mask(M):
@@ -48,6 +48,7 @@ def decal(name,fn):
     """dibujo de 4x4 dm; (0,0) = 2 a la izquierda y a la altura de los ojos"""
     from PIL import ImageDraw,ImageFont
     im=Image.new('RGBA',(1600,1600),(0,0,0,0));d=ImageDraw.Draw(im);q=lambda x,z:((x+2)*400,(EZ+.2-z)*400);fn(d,q,lambda s:ImageFont.truetype(FONT,s));p=f'/tmp/dec_{name}_{os.getpid()}.png';im.save(p);return p
+BAJO,CORTE,EXT=4.2,None,'CLIP' # el cuerpo entero (cuerpo.py) los cambia
 class Cuerpo:
     def __init__(s,P):
         V=P['V0'];s.V=V;s.P=P;e=P['eye'];s.e=e+np.array([0,0,.2]);b=V[(abs(V[:,2]-(e[2]-1.1))<.05)&(abs(V[:,0])<.9)&(V[:,1]>e[1]+.35)&(np.arange(len(V))<13380)];s.cy=(b[:,1].min()+b[:,1].max())/2+.05;s.rx=abs(b[:,0]).max();s.ry=(b[:,1].max()-b[:,1].min())/2
@@ -66,7 +67,7 @@ class Cuerpo:
         for _ in range(8):o=(np.roll(o,1,0)+np.roll(o,-1,0)+2*o)/4
         return o
     def tela(s,ma,off,ring,wr=.05,cut=None,sleeve=None,th=.03):
-        V=s.V;e=s.e;F=[q for q in base()[1]['helper-tights'] if V[q][:,2].min()>e[2]-4.2];A=np.unwrap(np.arctan2(ring[:,0],-(ring[:,1]-s.cy)));Z=ring[:,2];kz=lambda a:np.interp(a%(2*pi),np.append(A,2*pi),np.append(Z,Z[0]))
+        V=s.V;e=s.e;F=[q for q in base()[1]['helper-tights'] if V[q][:,2].min()>e[2]-BAJO and not(CORTE and CORTE(q))];A=np.unwrap(np.arctan2(ring[:,0],-(ring[:,1]-s.cy)));Z=ring[:,2];kz=lambda a:np.interp(a%(2*pi),np.append(A,2*pi),np.append(Z,Z[0]))
         K=[]
         for q in F:
             c=V[q].mean(0);a=math.atan2(c[0],-(c[1]-s.cy))

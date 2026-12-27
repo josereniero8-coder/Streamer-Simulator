@@ -208,3 +208,6 @@ html,body{height:100%;background:#0d1222!important}
 #app.mon .mli{font-size:16px;min-height:64px;grid-template-columns:38px minmax(0,1fr) auto}#app.mon .mli em,#app.mon .mcu em{font-size:14.5px}#app.mon .mli strong{font-size:17px}#app.mon .mca{width:38px;height:38px}
 #app.mon .deu{font-size:16.5px}#app.mon .deu .btn{min-height:46px!important;font-size:16px!important}#app.mon .con{font-size:15.5px}#app.mon .con>span{font-size:17px}#app.mon .con small{font-size:14.5px}
 #app.mon .mcu{font-size:17px}#app.mon .mcu h3{font-size:21px}#app.mon .mcu .mut{font-size:16px}#app.mon .mcu .tot td{font-size:19px}#app.mon #body .mcu .btn.pag{min-height:56px;font-size:18px}
+
+/* niveles de gráficos */
+.graf{display:grid;text-align:center;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border-radius:12px;background:#0000001f;margin:4px 0 6px}.graf button{border:0;text-align:center;justify-content:center;border-radius:9px;padding:9px 2px;font:600 14px/1 inherit;font-family:inherit;background:none;color:inherit}.graf .on{background:#7c4dff;color:#fff;box-shadow:0 2px 6px #0004}

@@ -16,7 +16,7 @@ def normal(h,f):
 def guarda(n,a,q=86):Image.fromarray((np.clip(a,0,1)*255+.5).astype(np.uint8)).save(f'{O}/{n}.webp',quality=q,method=6)
 hx=lambda c:np.array([int(c[i:i+2],16)/255 for i in(1,3,5)],np.float32)
 mix=lambda a,b,t:a*(1-t[...,None])+b*t[...,None]
-def tablas(N,filas,largos,pal,sep,sg,gris=False):
+def tablas(N,filas,largos,pal,sep,sg,nu=.34):
     """tablas de madera a lo largo de x"""
     col=np.zeros((N,N,3),np.float32);H=np.zeros((N,N),np.float32);A=N//filas;g=np.random.default_rng(sg)
     gr=ruido(N,N,64,3,5,.6,sg+1);fi=ruido(N,N,256,6,3,.6,sg+2);on=ruido(N,N,8,4,3,.5,sg+3);po=ruido(N,N,200,24,2,.5,sg+9)
@@ -25,12 +25,12 @@ def tablas(N,filas,largos,pal,sep,sg,gris=False):
         for i,c in enumerate(cor):
             f=cor[(i+1)%largos];L=(f-c)%N or N;ix=(c+np.arange(L))%N;iy=np.arange(j*A,(j+1)*A);oy,ox=g.integers(0,N,2);ys=(iy+oy)%N;xs=(ix+ox)%N
             G=gr[np.ix_(ys,xs)];F=fi[np.ix_(ys,xs)];W=on[np.ix_(ys,xs)];P=po[np.ix_(ys,xs)];an=.5+.5*np.sin((np.linspace(-1,1,A)[:,None]*g.uniform(3,7)+W*g.uniform(9,15)+G*4)*2.2)
-            t=np.clip(.12+G*.55+an*.32+(F-.5)*.45,0,1);b=pal[g.integers(len(pal))];c0,c1=hx(b[0]),hx(b[1]);C=mix(c0,c1,t)*g.uniform(.88,1.1);C*=(1-.34*np.clip((P-.66)*6,0,1))[...,None]
+            t=np.clip(.12+G*.55+an*.32+(F-.5)*.45,0,1);b=pal[g.integers(len(pal))];c0,c1=hx(b[0]),hx(b[1]);C=mix(c0,c1,t)*g.uniform(.88,1.1);C*=(1-nu*np.clip((P-.66)*6,0,1))[...,None]
             v=np.minimum(np.arange(A),np.arange(A)[::-1])[:,None]/sep;h=np.minimum(np.arange(L),np.arange(L)[::-1])[None]/sep;e=np.clip(np.minimum(v,h),0,1);e=e*e*(3-2*e);C*=(.30+.70*e)[...,None]
             col[np.ix_(iy,ix)]=C;H[np.ix_(iy,ix)]=e*1.0+(F-.5)*.16-np.clip((P-.66)*6,0,1)*.10+g.uniform(-.06,.06)
     return col,H
 # piso: roble en tablas; 1.6 m por lado
-c,h=tablas(1024,10,2,[('#8a6238','#c79c66'),('#94693d','#d0a66f'),('#7f5932','#bd915c'),('#9a7044','#d8b07a')],3.2,11);guarda('t-piso',c,84);guarda('t-piso-n',normal(h,2.6),80)
+c,h=tablas(2048,10,2,[('#8a6238','#c79c66'),('#94693d','#d0a66f'),('#7f5932','#bd915c'),('#9a7044','#d8b07a')],5,11,nu=.20);guarda('t-piso',c,86);guarda('t-piso-n',normal(h,3.4)[::2,::2],80)
 # pared de madera (en grises para teñir)
 c,h=tablas(1024,8,2,[('#8f8f8f','#e8e8e8'),('#858585','#dcdcdc'),('#9a9a9a','#f2f2f2')],4,23);g=c.mean(-1,keepdims=True).repeat(3,-1);guarda('t-mad',g,82);guarda('t-mad-n',normal(h,2.8),78)
 # yeso con rodillo: relieve fino

@@ -79,10 +79,16 @@ def follaje(p,r,ma,s=(1,1,1),n=4,sem=0,am=.34):
         d=v.co.normalized();a=NZ.fractal(d*1.7+Vector((sem,0,0)),1,2,2)*.35+NZ.cell(d*7+Vector((sem,3,0)))*am*.35+NZ.noise(d*9+Vector((0,sem,0)))*am*.55;v.co=Vector((d.x*s[0],d.y*s[1],d.z*s[2]))*r*(1+a)
     o=bm_obj(bm,ma,smooth=0);o.location=p;return o
 def arbol(x,y,h,ma,sem,anch=1.0,z=None):
-    z=G if z is None else z;co=mm('corteza','#6d5644','#4a382b',9);top=h*.42;tube([(x,y,z-.1),(x+.05,y,z+top*.6),(x-.04,y+.03,z+h*.62)],.14*h/6,co,smooth=True);q=random.Random(sem)
-    for i in range(3):a=q.uniform(0,6.3);tube([(x,y,z+top*.75),(x+math.cos(a)*h*.14*anch,y+math.sin(a)*h*.14*anch,z+h*.62)],.06*h/6,co)
-    follaje((x,y,z+h*.70),h*.235*anch,ma,(1,1,1.12),4,sem)
-    for i in range(6):a=i/6*2*pi+q.uniform(-.3,.3);r=h*.20*anch;follaje((x+math.cos(a)*r,y+math.sin(a)*r,z+h*q.uniform(.54,.76)),h*q.uniform(.13,.18)*anch,ma,(1,1,.9),3,sem+i*3.1)
+    z=G if z is None else z;co=mm('corteza','#6d5644','#4a382b',9);q=random.Random(sem);k=h/6;B=[]
+    def rama(p,d,L,r,n):
+        a=Vector(p);m=a+d*L*.5+Vector((q.uniform(-.06,.06),q.uniform(-.06,.06),0))*L;b=a+d*L;tube([tuple(a),tuple(m),tuple(b)],r,co,smooth=True)
+        if n==0:B.append(b);return
+        g=q.uniform(0,6.28);c=3 if n>1 else 2+(q.random()<.55)
+        for i in range(c):
+            t=g+i/c*2*pi+q.uniform(-.35,.35);ab=q.uniform(.55,.95);v=(d*math.cos(ab)+Vector((math.cos(t)*anch,math.sin(t)*anch,.12))*math.sin(ab)).normalized();v.z=max(v.z,.08);v.normalize();rama(b-d*L*q.uniform(0,.18),v,L*q.uniform(.60,.78),r*.62,n-1)
+    rama((x,y,z-.1),Vector((q.uniform(-.05,.05),q.uniform(-.05,.05),1)).normalized(),h*.36,.15*k,3)
+    for i,b in enumerate(B):follaje(tuple(b),h*q.uniform(.085,.125),ma,(1.12,1.12,.86),2,sem+i*1.7,.2)
+    follaje((x,y,z+h*.70),h*.16*anch,ma,(1,1,1.1),2,sem,.2)
 def pino(x,y,h,ma,sem):
     cyl((x,y,G),(x,y,G+h*.3),.13,mm('corteza','#6d5644','#4a382b',9),0)
     for i in range(6):
@@ -105,16 +111,26 @@ def valla(x0,x1,y,c,hueco=None):
         if hueco and hueco[0]<x<hueco[1]:continue
         prisma([(x-.055,G+.06),(x+.055,G+.06),(x+.055,G+.92),(x,G+1.0),(x-.055,G+.92)],y-.02,y+.02,m,'y')
 def coche(x,y,c,rot=0,z=None,luz=0):
+    """carrocería de una pieza: secciones a lo largo del auto, suavizadas; los vidrios son caras del techo"""
     with at((x,y,G if z is None else z),(0,0,rot)):
-        b=P(c,.4);k=P('#15171b',.6);g=mat('#3c5264',.3,spec=.1);cr=P('#b8bdc4',.4)
-        poly([(-2.1,.34),(2.12,.34),(2.2,.55),(2.14,.86),(1.25,1.0),(-1.55,1.02),(-2.12,.95),(-2.2,.6)],1.76,b,(0,0,0),bev=.09,seg=2)
-        poly([(-1.75,.98),(1.2,.96),(.42,1.46),(-1.15,1.5)],1.5,g,(0,0,0),bev=.06,seg=2);poly([(-1.25,1.44),(.5,1.41),(.30,1.52),(-1.1,1.55)],1.44,b,(0,0,0),bev=.04)
-        for s in(-1,1):[box((xx,s*.735,1.22),(.07,.05,.56),b,.01,rot=(0,r,0)) for xx,r in((.82,-52),(-.32,0),(-1.42,28))];box((0,s*.885,.62),(4.0,.02,.05),k,0);[box((xx,s*.89,.86),(.2,.03,.04),cr,0) for xx in(-.75,.35)];box((.95,s*.95,1.03),(.12,.2,.13),b,.03)
-        for sx in(-1.32,1.36):
-            for s in(-1,1):cyl((sx,s*.90,.40),(sx,s*.70,.40),.385,k,0);cyl((sx,s*.92,.32),(sx,s*.70,.32),.32,k,.03);cyl((sx,s*.93,.32),(sx,s*.9,.32),.21,cr,0);cyl((sx,s*.94,.32),(sx,s*.92,.32),.06,k,0)
+        b=P(c,.35);k=P('#121418',.6);g=mat('#2c3b49',.2,spec=.3);cr=P('#c3c8ce',.35)
+        # x, medio ancho, piso, cintura, techo, medio ancho del techo
+        E=[(-2.20,.62,.42,.80,.84,.55),(-2.12,.80,.34,.90,.95,.66),(-1.72,.86,.30,.95,1.02,.68),(-1.18,.88,.28,.95,1.38,.60),(-.55,.88,.28,.94,1.46,.60),(-.02,.88,.28,.93,1.45,.60),(.45,.88,.28,.92,1.36,.61),(1.02,.88,.28,.90,.96,.70),(1.50,.87,.30,.84,.89,.68),(2.02,.82,.34,.70,.76,.62),(2.20,.60,.40,.60,.64,.50)]
+        bm=bmesh.new();F=[]
+        for u,w,p0,ci,te,wt in E:F.append([bm.verts.new((u,a,h)) for a,h in((w*.80,p0),(w*.985,p0+.10),(w,(p0+ci)/2),(w*.965,ci),(wt,te-.035),(wt*.55,te),(-wt*.55,te),(-wt,te-.035),(-w*.965,ci),(-w,(p0+ci)/2),(-w*.985,p0+.10),(-w*.80,p0))])
+        for q,(A,B) in enumerate(zip(F,F[1:])):
+            for h in range(11):
+                f=bm.faces.new((A[h],B[h],B[h+1],A[h+1]));lado=h in(3,7);arr=h in(4,5,6);f.material_index=1 if (lado and 2<=q<=6) or (arr and q in(2,6)) else 0
+        bm.faces.new(F[0]);bm.faces.new(F[-1][::-1]);bmesh.ops.recalc_face_normals(bm,faces=bm.faces);cl=bm.edges.layers.float.new('crease_edge')
+        for e in bm.edges:
+            if len({f.material_index for f in e.link_faces})>1:e[cl]=.75
+        o=bm_obj(bm,b,sub=2);o.data.materials.append(g)
         for s in(-1,1):
-            f=mat('#fff4d8',e=1.0);f.name='faro';t=mat('#d8262c',e=1.0);t.name='faro';box((2.13,s*.6,.72),(.12,.42,.16),f,.03);box((-2.17,s*.62,.78),(.08,.38,.2),t,.03)
-        box((2.19,0,.5),(.04,1.1,.16),k,.02);box((-2.2,0,.55),(.03,.52,.13),P('#f2f2ee'),0);box((2.21,0,.42),(.03,.52,.12),P('#f2f2ee'),0)
+            for u,r in((-1.38,0),(-.42,0),(.52,0)):box((u if u>-1 else -1.30,s*.775,1.17),(.075,.05,.46),b,.01,rot=(-s*22,0,0)) # parantes
+            for u in(-1.36,1.40):cyl((u,s*.80,.36),(u,s*.895,.36),.405,k,0);cyl((u,s*.70,.33),(u,s*.915,.33),.33,k,.03);cyl((u,s*.90,.33),(u,s*.925,.33),.215,cr,0);[box((u+math.cos(t)*.11,s*.928,.33+math.sin(t)*.11),(.17,.012,.045),P('#8d9299',.4),0,rot=(0,-math.degrees(t),0)) for t in[v*2*pi/5+.3 for v in range(5)]];cyl((u,s*.92,.33),(u,s*.94,.33),.05,k,0)
+            box((0,s*.882,.40),(2.05,.03,.10),k,.01);box((-.45,s*.888,.62),(.012,.012,.55),k,0);box((.62,s*.888,.60),(.012,.012,.52),k,0);[box((v,s*.89,.80),(.17,.03,.032),cr,0) for v in(-.70,.30)];box((.70,s*.97,.98),(.13,.19,.12),b,.04)
+            f=mat('#fff4d8',e=1.0);f.name='faro';t=mat('#d8262c',e=1.0);t.name='faro';box((2.09,s*.60,.63),(.14,.36,.11),f,.04,rot=(0,0,-s*16));box((-2.13,s*.62,.76),(.10,.34,.13),t,.04,rot=(0,0,s*14))
+        box((2.17,0,.50),(.08,1.0,.13),k,.03);box((-2.17,0,.40),(.10,1.1,.12),k,.03);box((-2.2,0,.62),(.03,.46,.12),P('#f2f2ee'),0);box((2.22,0,.40),(.03,.46,.11),P('#f2f2ee'),0)
 def poste(x,y):
     m=P('#3a3f47',.5);cyl((x,y,G),(x,y,G+.5),.12,m,.02);cyl((x,y,G),(x,y,G+5.4),.065,m,0,r2=.05);s=-1 if y>11 else 1;tube([(x,y,G+5.3),(x,y+s*.25,G+5.75),(x,y+s*1.1,G+5.85)],.045,m,smooth=True);box((x,y+s*1.35,G+5.83),(.26,.62,.12),m,.03);l=mat('#ffe2ac',e=1.0);l.name='farola';box((x,y+s*1.35,G+5.755),(.2,.5,.04),l,0);FA.append((x,y+s*1.35,G+5.6))
 FA=[]
@@ -226,7 +242,7 @@ def recortar(o,ojos):
     """quita las caras que nunca se ven desde la ventana"""
     bm=bmesh.new();bm.from_mesh(o.data);D=[f for f in bm.faces if all(f.normal.dot(e-f.calc_center_median())<=0 for e in ojos) or f.calc_center_median().z<G-.08];n=len(bm.faces);bmesh.ops.delete(bm,geom=D,context='FACES');bm.to_mesh(o.data);bm.free();print(o.name,'caras',n,'->',n-len(D),flush=True)
 # sol (dirección, fuerza, color, tamaño), cielo (fuerza, arriba, horizonte), farolas, ventanas prendidas, exposición
-FASE=[((-.55,.72,-.62),4.2,(1,.95,.86),.01,1.0,'#a9ccff','#e4eef8',0,0,.80),((.86,.34,-.36),5.2,(1,.70,.38),.02,.75,'#9db6e0','#ffd9a8',0,.06,.80),((.7,-.75,-.16),1.0,(1,.45,.28),.2,.42,'#7a72b8','#f29a78',1,.45,.95),((-.4,.5,-.8),.12,(.6,.72,1),.02,.085,'#4a66b0','#54689f',1,.55,1.05)]
+FASE=[((-.55,.72,-.62),4.2,(1,.95,.86),.01,1.0,'#a9ccff','#e4eef8',0,0,.80),((.86,.34,-.36),5.2,(1,.70,.38),.02,.75,'#9db6e0','#ffd9a8',0,.06,.80),((.12,-.97,-.21),2.6,(1,.52,.28),.06,.62,'#8a80c4','#f7a680',1,.45,1.15),((-.2,-.95,-.26),.22,(.6,.72,1),.03,.085,'#4a66b0','#54689f',1,.55,1.05)]
 def fase(k):
     s=bpy.context.scene;[bpy.data.objects.remove(o) for o in list(s.objects) if o.type=='LIGHT'];d,e,c,an,wk,c0,c1,fa,ve,ex=FASE[k]
     kit.world(wk,c1,c0) if 0 else None
@@ -252,7 +268,7 @@ def main():
                 f=next(f for f in FR_ if f[0]<=p.center.y<=f[1]);u.data[i].uv=((v.x+34)/68*.98+.01,f[2]+(f[3]-f[2])*(v.y-f[0])/(f[1]-f[0]))
     print('tri',tris(n),tris(l),tris(k),flush=True);s.render.engine='CYCLES';s.cycles.device='CPU';s.render.threads_mode='FIXED';s.render.threads=int(os.environ.get('TH','4'));s.cycles.max_bounces=3;s.cycles.diffuse_bounces=2;s.cycles.use_denoising=PR;s.view_settings.view_transform='Standard'
     if PR:
-        c=bpy.data.cameras.new('c');c.lens=20;co=bpy.data.objects.new('c',c);co.location=(0,-.3,1.5);co.rotation_euler=(R(84),0,R(float(os.environ.get('GIRO','0'))));s.collection.objects.link(co);s.camera=co;hojas(n,16000);hojas(l,7000);h=hierba(n,l,g,ojos);M,t,B=nodes('h');at_=t.nodes.new('ShaderNodeVertexColor');mx=t.nodes.new('ShaderNodeVectorMath');mx.operation='MULTIPLY';mx.inputs[1].default_value=(.42,.68,.17);t.links.new(at_.outputs[0],mx.inputs[0]);t.links.new(mx.outputs[0],B.inputs['Base Color']);h.data.materials.append(M);s.render.resolution_x=600;s.render.resolution_y=373;s.cycles.samples=8
+        c=bpy.data.cameras.new('c');c.lens=20;co=bpy.data.objects.new('c',c);co.location=(0,-.3,1.5);co.rotation_euler=(R(84),0,R(float(os.environ.get('GIRO','0'))));s.collection.objects.link(co);s.camera=co;n.name='n';HO.update({v.name:[p.index for p in v.data.polygons if v.material_slots[p.material_index].material.name.startswith('hoja')] for v in(n,l)});F_=[hojas(n,int(os.environ.get('NH','11000')),.62,'f'),hojas(l,4500,1.0,'f2')];h=hierba(n,l,g,ojos);[v.data.materials.append(previa()) for v in F_];M,t,B=nodes('h');at_=t.nodes.new('ShaderNodeVertexColor');mx=t.nodes.new('ShaderNodeVectorMath');mx.operation='MULTIPLY';mx.inputs[1].default_value=(.42,.68,.17);t.links.new(at_.outputs[0],mx.inputs[0]);t.links.new(mx.outputs[0],B.inputs['Base Color']);h.data.materials.append(M);s.render.resolution_x=600;s.render.resolution_y=373;s.cycles.samples=8
         for q in ARG[1]:s.view_settings.exposure=math.log2(fase(int(q)));s.render.filepath=f'{OUT}/p{q}.png';bpy.ops.render.render(write_still=True)
         return
     if os.environ.get('BASE'): # cambia solo la hierba de una calle ya horneada
@@ -276,27 +292,35 @@ def main():
             s.cycles.samples=SPP;s.cycles.use_denoising=False;bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.context.view_layer.objects.active=o;bpy.ops.object.bake(type='COMBINED',pass_filter={'EMIT','DIRECT','INDIRECT','DIFFUSE'},margin=6,use_clear=True)
             A=pix(im);x=A[...,:3]*ex;A[...,:3]=np.where(x>.8,.8+(x-.8)/(1+(x-.8)/.5),x)*2;im.pixels.foreach_set(A.ravel());im.update();cuartos.quitar_ruido(im,tam,f'{OUT}/calle-{nm}-{q}',80);bpy.data.images.remove(im);print(nm,q,round(time.time()-t0),flush=True)
     for o in(n,l,k):o.data.uv_layers.remove(o.data.uv_layers['orig'])
-    h=hierba(n,l,g,ojos);hojas(n,16000);hojas(l,7000)
+    h=hierba(n,l,g,ojos);f=hojas(n,11000,.62,'f');f2=hojas(l,4500,1.0,'f2');apaga(n);apaga(l)
     bm=bmesh.new();bm.from_mesh(g.data);bmesh.ops.delete(bm,geom=[f for f in bm.faces if f.calc_center_median().z>G+1],context='FACES');bm.to_mesh(g.data);bm.free()
-    for nm,o in(('n',n),('l',l),('s',g),('h',h),('k',k)):
+    for nm,o in(('n',n),('l',l),('s',g),('h',h),('k',k),('f',f),('f2',f2)):
         M,t,b=nodes(nm);o.data.materials.clear();o.data.materials.append(M)
         for p in o.data.polygons:p.material_index=0
         o.data.transform(Matrix.Scale(10,4)) # exportar() divide entre 10
         o.hide_render=False
     if '0' not in os.environ.get('FASES','0123'):return
-    exportar([n,l,g,h,k],f'{OUT}/calle.glb');print('OK calle',flush=True)
-def hojas(o,meta):
-    """hojitas sueltas sobre copas y setos; toman su color ya iluminado de la copa"""
-    me=o.data;ho={i for i,sl in enumerate(o.material_slots) if sl.material and getattr(sl.material,'name','').startswith('hoja')} if not HO.get(o.name) else None;F=[p.index for p in me.polygons if p.material_index in ho] if ho is not None else HO[o.name]
-    if ho is not None:HO[o.name]=F
-    q=random.Random(5);W_=[me.polygons[i].area/max(4,(me.polygons[i].center-Vector((0,0,1.5))).length)**2 for i in F];S=q.choices(F,W_,k=meta);bm=bmesh.new();bm.from_mesh(me);bm.faces.ensure_lookup_table();uv=bm.loops.layers.uv.verify();N=[]
+    exportar([n,l,g,h,k,f,f2],f'{OUT}/calle.glb');print('OK calle',flush=True)
+def hojas(o,meta,tam,nm):
+    """ramitas sobre copas y setos: UVMap toma la luz ya pintada de la copa y 'hoja' el dibujo; vienen mezcladas para poder dibujar solo una parte"""
+    me=o.data;ho={i for i,sl in enumerate(o.material_slots) if sl.material and getattr(sl.material,'name','').startswith('hoja')};ho=HO[o.name] if o.name in HO else [p.index for p in me.polygons if p.material_index in ho];oj=Vector((0,0,1.5));q=random.Random(5);ui=me.uv_layers['UVMap'].data if 'UVMap' in me.uv_layers else me.uv_layers[0].data
+    W_=[me.polygons[i].area*(2.2 if me.polygons[i].center.z<G+1.25 else 1)/max(5,(me.polygons[i].center-oj).length)**1.6 for i in ho];S=q.choices(ho,W_,k=meta);V,U,H,C=[],[],[],[]
     for i in S:
-        f=bm.faces[i];n=f.normal;c=f.calc_center_median();d=max(4,(c-Vector((0,0,1.5))).length);z=min(.34,.0125*d+.03)*q.uniform(.7,1.25);t=n.orthogonal().normalized();t=Matrix.Rotation(q.uniform(0,6.28),3,n)@t;b=n.cross(t);up=n*z*q.uniform(.15,.75);a=c+(t*q.uniform(-1,1)+b*q.uniform(-1,1))*z*.4;N.append(((a-b*z*.32,a+b*z*.32,a+t*z+up),[l[uv].uv.copy() for l in(f if q.random()<.5 else bm.faces[q.choice(S)]).loops][:3],f.material_index))
-    for P_,U,m in N:
-        g=bm.faces.new([bm.verts.new(p) for p in P_]);g.material_index=m;g.smooth=False
-        for l,k in zip(g.loops,U):l[uv].uv=k
-    bm.to_mesh(me);bm.free()
+        f=me.polygons[i];n=f.normal;c=f.center;d=(c-oj).length;bajo=c.z<G+1.25;z=tam*(.5 if bajo else 1)*q.uniform(.75,1.3)*(1+max(0,d-22)*.012);vis=(oj-c).normalized();m=(n*.55+vis*.65+Vector((q.uniform(-1,1),q.uniform(-1,1),q.uniform(-.7,1)))*.62).normalized();t=m.cross(Vector((0,0,1)));t=t.normalized() if t.length>.05 else Vector((1,0,0));b=t.cross(m);g=q.uniform(-1.1,1.1);t,b=t*math.cos(g)+b*math.sin(g),b*math.cos(g)-t*math.sin(g)
+        if b.z<0:b=-b
+        p=c+n*z*q.uniform(-.1,.42);k,l=q.randrange(2),q.randrange(2);ou=sum((ui[x].uv for x in f.loop_indices),Vector((0,0)))/len(f.loop_indices);v=q.uniform(.78,1.22)*(1.0+.18*max(0,n.z));am=q.uniform(-.07,.07)
+        for a,e in((-.5,-.35),(.5,-.35),(.5,.65),(-.5,.65)):V.append(p+t*a*z+b*e*z);U.append(ou);H.append(((a+.5+k)/2,(e+.35+l)/2));w=v*(.80 if e<0 else 1.12);C.append((w*(1+am),w,w*(1-am*1.5),1))
+    r=bpy.data.meshes.new(nm);r.from_pydata(V,[],[(i,i+1,i+2,i+3) for i in range(0,len(V),4)]);a=r.uv_layers.new(name='UVMap');b=r.uv_layers.new(name='hoja');a.data.foreach_set('uv',[x for u in U for x in u]);b.data.foreach_set('uv',[x for u in H for x in u]);c=r.color_attributes.new('Color','FLOAT_COLOR','CORNER');c.data.foreach_set('color',[max(0,min(1,x*.7)) if j_<3 else 1 for k in C for j_,x in enumerate(k)]);r.color_attributes.active_color_index=0
+    o=bpy.data.objects.new(nm,r);bpy.context.scene.collection.objects.link(o);return o
+def apaga(o):
+    """la copa de adentro queda en sombra para que las hojas de afuera resalten"""
+    me=o.data;c=me.color_attributes.new('Color','FLOAT_COLOR','CORNER');A=np.ones(len(me.loops)*4,'f').reshape(-1,4)
+    for i in HO[o.name]:
+        for l in me.polygons[i].loop_indices:A[l,:3]=.42
+    c.data.foreach_set('color',A.ravel());me.color_attributes.active_color_index=0
 HO={}
+def previa():
+    M,t,B=nodes('previa');L=t.links.new;i=t.nodes.new('ShaderNodeTexImage');i.image=bpy.data.images.load(os.path.abspath(OUT+'/t-hojas.webp'));u=t.nodes.new('ShaderNodeUVMap');u.uv_map='hoja';L(u.outputs[0],i.inputs[0]);v=t.nodes.new('ShaderNodeVertexColor');x=t.nodes.new('ShaderNodeVectorMath');x.operation='MULTIPLY';L(i.outputs[0],x.inputs[0]);L(v.outputs[0],x.inputs[1]);y=t.nodes.new('ShaderNodeVectorMath');y.operation='MULTIPLY';y.inputs[1].default_value=(.9,1.05,.32);L(x.outputs[0],y.inputs[0]);L(y.outputs[0],B.inputs['Base Color']);m=t.nodes.new('ShaderNodeMath');m.operation='GREATER_THAN';m.inputs[1].default_value=.5;L(i.outputs[1],m.inputs[0]);L(m.outputs[0],B.inputs['Alpha']);return M
 def escala_uv(o):
     """agranda cada isla según qué tan cerca está de la ventana"""
     me=o.data;u=me.uv_layers['UVMap'].data;n=len(me.polygons);pa=list(range(n));

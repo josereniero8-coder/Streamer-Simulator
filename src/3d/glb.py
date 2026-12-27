@@ -16,7 +16,7 @@ def ring2(p,r,w,ma,rot=(90,0,0),n=72,m=20,s=(1,1,1),arc=(0,360)):return _r(p,r,w
 def lathe2(prof,ma,p=(0,0,0),rot=(0,0,0),n=64,sub=0):return _l(prof,ma,p,rot,min(n,28),sub)
 for M_ in(kit,m1,m2):M_.cyl,M_.box,M_.ring,M_.lathe=cyl2,box2,ring2,lathe2
 TRI={'case':14000,'mon':6000,'kb':12000,'mouse':5000,'head':8000,'mic':7000,'cam':6000,'light':6000,'deck':5000,'chair':9000,'desk':5000,'rug':3000,'plant':9000,'pet':12000,'neon':5000,'wall':7000,'cpu':3500,'gpu':7000,'ram':4000,'mobo':8000,'ssd':3000,'psu':4000,'cool':9000,'net':5000,'led':5000,'home':8000,'dec':2000}
-RES={'case':1024,'kb':1024,'wall':1024,'desk':1024,'pet':1024,'chair':1024,'plant':1024,'gpu':1024,'mobo':1024}
+RES=dict(case=2048,kb=2048,desk=2048,chair=2048,wall=2048) # el resto, 1024
 def fuentes(m):
     """enchufes del material: color, rugosidad, metal, emisión"""
     t=m.node_tree;return t,next((n for n in t.nodes if n.type=='BSDF_PRINCIPLED'),None)
@@ -50,8 +50,8 @@ def hornear(o,R,ao=20,dist=1.2):
         if sl.material is None:sl.material=mat('#888888')
         c=sl.material.copy();sl.material=c;t,b=fuentes(c);out=next(n for n in t.nodes if n.type=='OUTPUT_MATERIAL');e=t.nodes.new('ShaderNodeEmission');ti=t.nodes.new('ShaderNodeTexImage');ms.append((t,b,out,e,ti))
     bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.context.view_layer.objects.active=o
-    def canal(nm,fn,tipo='EMIT',spp=1):
-        im=bpy.data.images.new(nm,R,R,alpha=False,float_buffer=True);im.colorspace_settings.name='Non-Color'
+    def canal(nm,fn,tipo='EMIT',spp=1,Z=R):
+        im=bpy.data.images.new(nm,Z,Z,alpha=False,float_buffer=True);im.colorspace_settings.name='Non-Color'
         for t,b,out,e,ti in ms:
             ti.image=im;t.nodes.active=ti;[setattr(n,'select',n==ti) for n in t.nodes]
             for l in list(e.inputs[0].links):t.links.remove(l)
@@ -71,7 +71,9 @@ def hornear(o,R,ao=20,dist=1.2):
     A=canal('A',so('Base Color'));Ro=canal('R',so('Roughness'));Me=canal('M',so('Metallic'))
     # la emisión se guarda en 0..1 y el juego la multiplica
     hayE=any(b.inputs['Emission Strength'].default_value>.05 for _,b,*_ in ms);E=canal('E',lambda b:(so('Emission Color')(b) if b.inputs['Emission Strength'].default_value>.05 else (0,0,0,1))) if hayE else None
-    O=canal('O',None,'AO',ao)[...,:1];return A[...,:3],Ro[...,:1],Me[...,:1],E[...,:3] if hayE else None,np.clip(O,0,1)
+    O=canal('O',None,'AO',ao,min(R,max(512,R//4)))[...,:1]
+    if len(O)<R:from scipy.ndimage import zoom;O=zoom(O[...,0],R/len(O),order=1,grid_mode=True,mode='nearest')[...,None] # la sombra es suave: se hornea chica
+    return A[...,:3],Ro[...,:1],Me[...,:1],E[...,:3] if hayE else None,np.clip(O,0,1)
 def srgb(a):a=np.clip(a,0,1);return np.where(a<=.0031308,a*12.92,1.055*a**(1/2.4)-.055)
 def desenfoque(a,k=1):
     for _ in range(k):a=(a+np.roll(a,1,0)+np.roll(a,-1,0)+np.roll(a,1,1)+np.roll(a,-1,1))/5
@@ -120,7 +122,7 @@ def main():
                 if k=='mon' and ms and (ms[0].name.startswith('scr') or n==0 and len(L) and ms[0]==kit._m.get(('#0c1712',.06,0,0,0,1,0,60,0,0,1,.5,0,1.45))):(P2 if (o.matrix_world.translation.x>4) else P1).append(o)
                 elif ms and all(vidrio(m) for m in ms):V.append(o)
                 else:B.append(o)
-            m=unir(B,'m');v=unir(V,'v');p=unir(P1,'p');p2=unir(P2,'p2');[bpy.data.objects.remove(o) for o in L];reducir(m,TRI.get(k,6000));Rz=RES.get(k,512);desplegar(m);final(m,'m',*hornear(m,Rz),Rz)
+            m=unir(B,'m');v=unir(V,'v');p=unir(P1,'p');p2=unir(P2,'p2');[bpy.data.objects.remove(o) for o in L];reducir(m,TRI.get(k,6000));Rz=RES.get(k,1024);desplegar(m);final(m,'m',*hornear(m,Rz),Rz)
             if v:
                 reducir(v,900);M,t,bs=nodes('v');bs.inputs['Alpha'].default_value=.12;bs.inputs['Roughness'].default_value=.05;v.data.materials.clear();v.data.materials.append(M)
                 for u in list(v.data.uv_layers):v.data.uv_layers.remove(u)
