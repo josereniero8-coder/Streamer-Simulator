@@ -70,3 +70,7 @@
 #sheet.s-vivo .es1 .mut{color:#d9d2f5}#sheet.s-vivo .es1.sel :is(.mut,.good,.bad){color:#fff}
 .tv .api{padding:4px;background:#fff!important;border-radius:12px!important}.mli em{white-space:nowrap}
 .moda .cvs{height:auto;aspect-ratio:1.900}
+/* directo: silueta roja con el público, y el título que se puede cambiar */
+.per{fill:#ff4757;width:25px;height:25px;flex:none}#lt .esp{background:#10122a;color:#ff7680;border-radius:9px;padding:3px 11px;gap:6px}#lt .esp b{font-weight:600;font-variant-numeric:tabular-nums}#lt>span{white-space:nowrap;flex:none}#lt .rec{font-variant-numeric:tabular-nums}
+#app #lt .titb{flex:1;min-width:0;margin:0;display:flex;align-items:center;justify-content:flex-end;gap:7px;text-decoration:none;font-weight:500;font-size:17px}#lt .titb span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#lt .titb svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+#app.mon #sheet label.sec{display:block}.tin{padding:4px 12px 2px;margin:0!important}.tin input{border-radius:12px;color:#1c2430;background:#fff}#app.mon #sheet .tin .btn.p{background:#3b2d72;color:#fff;box-shadow:none}#modal #tit2{width:100%;font-size:18px;margin:4px 0}.titf{text-align:center;font-weight:600;overflow-wrap:anywhere}

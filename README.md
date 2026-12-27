@@ -10,11 +10,12 @@ La página lista está en la raíz (`index.html`, `sw.js`, `manifest.webmanifest
 - `game.js`, `orden.js`: reglas y pantallas
 - `mundo.js`: el mundo 3D (three.js), empaquetado en `lib/mundo.js`
 - `casa3d.js`: une las reglas con el mundo: caminar, sentarse, dormir, cajas
-- `horizontal.css`: interfaz horizontal
+- `pc.js`, `correo.js`, `logos.js`: la PC, sus apps y sus logos
+- `horizontal.css`, `apps.css`: interfaz horizontal y apps de la PC
 
 Para regenerarla después de un cambio: `sh src/build.sh && python3 src/build-app.py`. Si cambió `mundo.js`, antepone `T3=<carpeta con three y esbuild instalados>`.
 
-La fuente Rubik se distribuye con su propia licencia (`rubik-LICENSE.txt`).
+La fuente Fredoka se distribuye con su propia licencia (`fredoka-LICENSE.txt`).
 
 ## Gráficos 3D
 
