@@ -247,19 +247,27 @@ def camera(n,v=0):
         cyl((.55,.05,H+.14),(.55,.05,H+.25),.14,mat('#2a2c32',.4,.7),.03);cyl((-.5 if not can else -.66,-.3,H+.1),(-.5 if not can else -.66,-.34,H+.17),.07,mat('#c62020' if can else '#c9cdd4',.3,.6),.02)
         x=.12;z=H/2+.14;ring((x,-.27,z),.4,.035,mat('#e8701a' if not can else '#c62020',.35,.7));cyl((x,-.25,z),(x,-.72,z),.4,mat('#1a1b1f',.4,.4),.02);[ring((x,-.36-i*.035,z),.402,.012,mat('#0c0d0f',.8)) for i in range(7)];cyl((x,-.72,z),(x,-1.02,z),.43,mat('#17181b',.38,.4),.04);cyl((x,-1.02,z),(x,-1.03,z),.37,mat('#040507',.3),0);ball((x,-.93,z),.31,mat('#241a5a',.03,.3,coat=1),(1,.35,1));ring((x,-1.03,z),.385,.018,mat('#7f858f',.3,.9));text('S7' if not can else 'C5',.13,(-.38 if not can else -.33,-.262,H+.02),mat('#e8ebf0',.4),d=.003);cyl((0,0,0),(0,0,.16),.2,mat('#24262b',.4,.6),.02)
 # ---------- luces
-def light(n,v=0):
+def light(n,v=0,c=0):
     s=mat('#191b1f',.4,.6);W=mat('#fff3dc',.5,e=7)
     if n==0:
         cyl((0,0,0),(0,0,.1),.55,mat('#2f6f63',.4,.3),.04);tube([(0,0,.1),(.45,.1,1.3),(-.1,0,2.4)],.05,mat('#c9a24a',.3,1));
         with at((-.35,-.1,2.35),(20,38,0)):lathe([(.12,.45),(.18,.42),(.5,-.15),(.52,-.18)],mat('#2f6f63',.35,.3));ball((0,0,-.02),.17,mat('#fff0c8',.4,e=2))
         return
-    if n==1:
-        for a in(90,210,330):tube([(0,0,1.0),(math.cos(R(a))*.95,math.sin(R(a))*.8,.03)],.05,s)
-        cyl((0,0,.7),(0,0,3.0),.055,s,.01);ring((0,0,4.0),1.05,.17,mat('#fff8ea',.5,e=5));ring((0,.09,4.0),1.05,.2,s);cyl((0,0,2.8),(0,.1,3.0),.12,s,.02);box((0,-.02,4.0),(.42,.08,.82),mat('#101114',.3,coat=.6),.05);box((0,-.065,4.0),(.37,.01,.75),SC(e=1),.02);tube([(0,.05,2.95),(0,.02,3.6)],.03,s);return
-    for i in range(1 if n==2 else 2):
-        with at((0 if n==2 else (-.75 if i==0 else .95),0 if n==2 else i*.5,0),(0,0,-22 if n==2 or i else -8)):
-            cyl((0,0,0),(0,0,.12),.6,s,.04);cyl((0,0,.1),(0,0,2.4),.055,s,.01);z=3.2 if n==2 else 3.1+i*.45;cyl((0,0,2.3),(0,0,z),.04,s,0)
-            with at((0,0,z),(8,0,0)):box((0,0,0),(1.9,.16,1.35),s,.06);box((0,-.075,0),(1.72,.03,1.17),mat('#fff5e4',.6,e=4.5),.03);box((0,.15,0),(.7,.2,.5),s,.05)
+    # aros de pie: del piso hasta más arriba del monitor. c=1 es la versión baja, solo para el retrato de la tienda
+    r,w,zc,pa=[(1.95,.3,14.6,3.0),(2.45,.36,15.2,3.2),(3.2,.46,15.4,3.4)][n-1];zc=zc if not c else r+5.2;z0=2.6 if not c else 2.0;pa=pa if not c else 2.3
+    m=mat('#c3c8d0',.28,1);b=s if n<3 else mat('#e9ebee',.35,.1);g=mat('#0d0e10',.8);zb=zc-r-w
+    for a in(90,210,330):
+        x,y=math.cos(R(a)),math.sin(R(a));tube([(x*.12,y*.12,z0),(x*pa*.97,y*pa*.97,.14)],.1,s,smooth=False);ball((x*pa,y*pa,.12),.15,g);tube([(x*.1,y*.1,z0*.42),(x*pa*.5,y*pa*.5,z0*.51)],.055,m,smooth=False)
+    cyl((0,0,z0*.3),(0,0,z0+.35),.15,s,.02);cyl((0,0,z0-.12),(0,0,z0+.22),.25,s,.04);zm=z0+(zb-z0)*.52
+    cyl((0,0,z0),(0,0,zm),.125,s,.01);cyl((0,0,zm-.25),(0,0,zm+.1),.21,s,.03);cyl((0,0,zm),(0,0,zb-.2),.09,m,0)
+    for z in(z0+.05,zm-.08):cyl((.2,0,z),(.44,0,z),.055,m,0);cyl((.4,0,z),(.56,0,z),.15,g,.02)
+    # cabezal, aro y difusor
+    cyl((0,.12,zb-.5),(0,.12,zb-.05),.17,s,.03);cyl((-.34,.12,zb-.2),(.34,.12,zb-.2),.12,g,.02);box((0,.16,zb+.12),(.75,.36,.5),b,.08)
+    ring((0,.12,zc),r,w*1.16,b,s=(1,1,.62));ring((0,-.05,zc),r,w,mat('#fff6e6',.5,e=5),s=(1,1,.6))
+    # brazo con el celular al centro
+    zf=zc-(.1 if n<3 else .25);tube([(0,.1,zb+.2),(0,.34,zb+w*2+.2),(0,.2,zf-.55)],.055,s);h=1.42 if n>1 else 1.3;box((0,.09,zf),(.5,.14,.34),s,.04);box((0,-.03,zf),(h*.49,.09,h),mat('#101114',.3,coat=.6),.06);box((0,-.08,zf),(h*.45,.012,h*.93),SC(e=1),.03)
+    # control en el tubo y cable
+    if n>1:zk=min(zm-1.6,10.2) if not c else zm-.9;box((0,-.24,zk),(.5,.22,.95),b if n==3 else s,.05);[cyl((0,-.34,zk+q),(0,-.39,zk+q),.09,mat('#dfe3ea',.3,e=.6),0) for q in(-.25,0,.25)];tube([(.1,-.2,zk+.45),(.2,.05,zk+1.2),(.13,.12,zb-.6),(.1,.2,zb)],.03,g)
 # ---------- panel de atajos
 def deck(n,v=0):
     if n==0:

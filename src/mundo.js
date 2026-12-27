@@ -65,12 +65,12 @@ async function casa(e){// e: T,V,home,fase,pared,pat,led,plq,tro,cajas
  const k=JSON.stringify([e.fase,e.pared,e.pat]);if(nuevo||L.kl!==k){const v=await vista(e.home,e.fase);await L.luz(e.fase,e.pared||WCOL[e.home],e.pat,piso(e.home),v);if(yo!==quien)return;L.kl=k;L.nv=1}
  L.T=e.T;const D=L.d,X=D.W/2,t=e.T,dh=DH[t.desk],mon4=t.mon>2&&dh<.7||t.mon===4,mx=mon4&&t.mon!==4?0:t.mon===4?-.12:t.case?.12:.02,suelo=mon4,cx=t.case?(suelo?-dh-.32:-dh+.21):-dh+.16,v=q=>q+t[q]+(e.V[q]?'b':'');
  const Q=[['desk','desk'+t.desk,[0,0,.34]],['chair','chair'+t.chair,[.18,0,.98],t.chair?200:196],['mon','mon'+t.mon,[mx,DZ,.24],0,MS[t.mon]],['case','case'+t.case,[cx,suelo?0:DZ,suelo?.42:.30],t.case?(suelo?20:12):8],['kb',v('kb'),[mx-.03,DZ,.52]],['mouse',v('mouse'),[mx+.3,DZ,.53],-6,1],['mic',v('mic'),[t.mon===4?mx-.5:dh-.13,DZ,.44],-14],['head',v('head'),[dh-.16,DZ,t.mon===4?.56:.2],-20,.85],['cam',v('cam'),[mx,DZ+TOP[t.mon]*MS[t.mon]/10-.012,.25],0,.8,{sb:0,piso:0}]];
- if(t.light)Q.push(['light','light'+t.light,[dh-.05,DZ,.1],-14,.85]);if(t.deck)Q.push(['deck','deck'+t.deck,[mx-.36,DZ,.54],8,.8]);if(t.rug)Q.push(['rug','rug'+t.rug,[0,.004,1.55],0,1.7,{sb:0}]);if(t.plant)Q.push(['plant','plant'+t.plant,[-X+.42,0,.42],0,1.35]);if(t.pet)Q.push(['pet','pet'+t.pet,[-dh-.62,.0,1.05],24,t.pet>1?1.05:1]);
+ if(t.light)Q.push(['light','light'+t.light,[suelo?-dh-.92:-dh-.5,0,.4],42,1]);if(t.deck)Q.push(['deck','deck'+t.deck,[mx-.36,DZ,.54],8,.8]);if(t.rug)Q.push(['rug','rug'+t.rug,[0,.004,1.55],0,1.7,{sb:0}]);if(t.plant)Q.push(['plant','plant'+t.plant,[-X+.42,0,.42],0,1.35]);if(t.pet)Q.push(['pet','pet'+t.pet,[-dh-.62,.0,1.05],24,t.pet>1?1.05:1]);
  if(t.neon)Q.push(['neon','neon'+t.neon,[-Math.min(X-.75,1.15),1.42,.03],0,.95,{sb:0}]);if(t.wall)Q.push(['wall','wall'+t.wall,[t.wall>2?.12:.12,1.36,.03],0,t.wall>2?.95:.92,{sb:0}]);
  const pon=[],ids=new Set;for(const[id,m,p,r,s,o]of Q){ids.add(id);const h=JSON.stringify([m,r,s]);if(!nuevo&&L.cosas[id]?.userData.h===h)continue;pon.push([id,m,p,r,s,o,h])}
 
  // dónde va cada cosa si no la has movido: p piso, m sobre el escritorio, d en el piso pero junto al escritorio, c pegada al monitor, w pared
- const F=L.def,caen=[];for(const[id,,p]of Q)F[id]=id==='desk'||id==='rug'||id==='plant'||id==='pet'?{t:'p',x:p[0],z:p[2],a:0}:id==='neon'||id==='wall'?{t:'w',l:0,u:p[0],y:p[1]}:id==='cam'?{t:'c',y:p[1]}:{t:id==='chair'||id==='case'&&suelo?'d':'m',x:p[0],z:p[2]-.34,a:0};
+ const F=L.def,caen=[];for(const[id,,p]of Q)F[id]=id==='desk'||id==='rug'||id==='plant'||id==='pet'?{t:'p',x:p[0],z:p[2],a:0}:id==='neon'||id==='wall'?{t:'w',l:0,u:p[0],y:p[1]}:id==='cam'?{t:'c',y:p[1]}:{t:id==='chair'||id==='light'||id==='case'&&suelo?'d':'m',x:p[0],z:p[2]-.34,a:0};
  await Promise.all(pon.map(q=>modelo(q[1])));if(yo!==quien)return;
  for(const id in L.cosas)if(!ids.has(id)&&id!=='plq'&&!id.startsWith('_'))L.quita(id);
  for(const[id,m,p,r,s,o,h]of pon){const antes=!nuevo&&CASA===L&&listo,g=await L.pon(id,m,p,r||0,s||1,o||{});g.userData.h=h;if(antes)caen.push(g)}
@@ -82,6 +82,7 @@ async function casa(e){// e: T,V,home,fase,pared,pat,led,plq,tro,cajas
  for(const id of Object.keys(L.cosas))if(id.startsWith('_'))L.quita(id);
  if(e.led){const g=new T.Group,m=brillo(2.6,1.5,e.led,[.4,.45,.55,.75][e.fase]),tira=new T.Mesh(new T.BoxGeometry(dh*2-.1,.012,.012),new T.MeshBasicMaterial({color:e.led}));m.position.y=.95;tira.position.set(0,.69,-.3);g.add(m,tira);g.userData={led:1,luz:m};L.g.add(g);L.cosas._led=g;if(t.led>1){const h=new T.Group,q=brillo(D.W*1.1,1.4,e.led,[.35,.4,.5,.7][e.fase]),u=new T.Mesh(new T.BoxGeometry(D.W-.1,.02,.02),tira.material);q.position.set(0,D.H,.014);u.position.set(0,D.H-.03,.05);h.add(q,u);L.g.add(h);L.cosas._led2=h}}
  if(t.neon&&!L.cosas.neon.userData.br){const m=brillo(1.5,1.2,t.neon>1?'#ff4d9a':'#ffd23a',.5);m.position.set(0,.18,-.01);L.cosas.neon.add(m);L.cosas.neon.userData.br=1}
+ if(t.light&&!L.cosas.light.userData.br){const n=t.light-1,m=brillo([1.6,1.9,2.4][n],[1.6,1.9,2.4][n],'#ffe9c8',[.24,.27,.31][n]);m.position.set(0,[1.46,1.52,1.54][n],-.055);L.cosas.light.children[0].add(m);L.cosas.light.traverse(o=>{if(o.isMesh&&o.material.emissiveMap){o.material.emissiveIntensity=2.6;o.material.toneMapped=false}});L.cosas.light.userData.br=1}
  premios(L,e);cajas(L,e);
  L.zona('puerta','Salir',D.p-.5,D.p+.5,0,2.1,D.D-.12,D.D+.05,[D.p,D.D-.75],[D.p,1.35,D.D]);
  L.pos=e.pos||{};L.nc=e.cajas.length;acomoda(L);zonas3(L);for(const g of caen)cae(L,g);
@@ -95,7 +96,7 @@ let ORO;function premios(L,e){const g=new T.Group,[x,z]=ZC[e.home].tro;L.mv.tro.
  L.quita('plq');if(!e.plq)return;const h=new T.Group;for(let i=0;i<e.plq;i++){const c=['#c98a5a','#cfd6df','#e8b647','#8fe6f5'][i],m=new T.Mesh(new T.BoxGeometry(.2,.26,.02),new T.MeshStandardMaterial({color:'#14161c',roughness:.4})),p=new T.Mesh(new T.CircleGeometry(.062,3),new T.MeshStandardMaterial({color:c,metalness:1,roughness:.25}));m.position.set((i-(e.plq-1)/2)*.25,.13,-.01);p.position.set(0,0,.012);m.add(p);h.add(m)}h.userData={k:'plq',caja:new T.Box3().setFromObject(h)};L.g.add(h);L.cosas.plq=h;L.def.plq={t:'w',l:0,u:.62+(e.plq-1)*.125,y:1.85}}
 let CAR;function cajas(L,e){if(!e.cajas.length)return;CAR=CAR||[lienzo(256,256,(x,w,h)=>{x.fillStyle='#b98d5f';x.fillRect(0,0,w,h);const r=rnd(5);for(let i=0;i<700;i++){x.fillStyle=r()<.5?'#0000000c':'#ffffff10';x.fillRect(0,r()*h,w,1)}x.fillStyle='#e2cda4';x.fillRect(108,0,40,h);x.strokeStyle='#6d4a2a';x.lineWidth=5;x.strokeRect(24,150,60,72);x.fillStyle='#6d4a2a';x.font='700 40px sans-serif';x.fillText('↑',42,200)})].map(c=>tex(c));const g=new T.Group,D=L.d;e.cajas.slice(0,5).forEach((q,i)=>{const s=[.42,.36,.3,.34,.28][i],m=new T.Mesh(new T.BoxGeometry(s*1.15,s,s),new T.MeshStandardMaterial({map:CAR[0],roughness:.9})),y=[0,.42,.78,0,.34][i],x=D.p+[.9,.92,.88,1.36,1.36][i];m.position.set(x,y+s/2,D.D-.72);m.rotation.y=[.1,-.25,.3,-.1,.2][i];g.add(m)});const sm=sombra(.8,.75);sm.position.set(D.p+.9,.004,D.D-.72);g.add(sm);L.g.add(g);L.cosas._cajas=g}
 // ===== ACOMODAR =====
-const MESA=['mon','kb','mouse','mic','head','deck','light','case'],PARED=['neon','wall','plq'],GRANDE=['desk',...MV],ENPISO=['desk','chair','rug','plant','pet','case',...MV],PI2=Math.PI/2;
+const MESA=['mon','kb','mouse','mic','head','deck','case'],PARED=['neon','wall','plq'],GRANDE=['desk',...MV],ENPISO=['desk','chair','rug','plant','pet','case','light',...MV],PI2=Math.PI/2;
 const sitio=(L,id)=>L.pos[id]&&(L.pos[id].t!=='m'||MESA.includes(id))?L.pos[id]:L.def[id];
 // rectángulo que ocupa en el piso (o sobre la mesa) con un giro
 const huella=(L,id,x,z,a)=>{const b=L.cosa(id).userData.caja;let r=[9e9,-9e9,9e9,-9e9];for(const u of[b.min.x,b.max.x])for(const v of[b.min.z,b.max.z]){const[p,q]=rota(u,v,a);r=[Math.min(r[0],x+p),Math.max(r[1],x+p),Math.min(r[2],z+q),Math.max(r[3],z+q)]}return r};
@@ -104,7 +105,7 @@ function encaja(L,id,q){q={...q};const D=L.d,X=D.W/2;if(q.t==='p')return mete(q,
  if(q.t==='w'){const b=L.cosa(id).userData.caja,h=Math.max(-b.min.x,b.max.x),[a,c]=q.l%3?[0,D.D]:[-X,X];q.u=cl(q.u,a+h,c-h);q.y=cl(q.y,.12,D.H-b.max.y-.04)}return q}
 const E3=L=>L.T;
 function pone(L,id,q){const g=L.cosa(id);if(!g)return;const D=L.d,X=D.W/2,k=L.lg.desk;L.lg[id]=q;let x=q.x,z=q.z,y=id==='rug'?.004:0,a=q.a||0;
- if(q.t==='m'||q.t==='d'){[x,z]=rota(q.x,q.z,k.a);x+=k.x;z+=k.z;a+=k.a;if(q.t==='m')y=DZ}
+ if(q.t==='m'||q.t==='d'){[x,z]=rota(q.x,q.z,k.a);x+=k.x;z+=k.z;a+=k.a;if(q.t==='m')y=DZ;/* el aro nunca atraviesa la pared aunque el escritorio esté en una esquina */if(id==='light'){const c={x,z};mete(c,huella(L,id,x,z,a),[-X,X,0,D.D]);x=c.x;z=c.z}}
  else if(q.t==='c'){const m=L.cosas.mon;x=m.position.x+Math.sin(m.rotation.y)*.01;z=m.position.z+Math.cos(m.rotation.y)*.01;y=q.y;a=m.rotation.y}
  else if(q.t==='w'){[x,z,a]=[[q.u,.03,0],[-X+.03,q.u,PI2],[X-.03,q.u,-PI2],[q.u,D.D-.03,Math.PI]][q.l];y=q.y}
  g.position.set(x,y,z);g.rotation.y=a}
@@ -114,7 +115,7 @@ function acomoda(L){for(const id of orden(L)){if(!L.cosa(id))continue;const q=si
 function pegados(L){const g=L.cosas._led,k=L.lg.desk;if(g){g.position.set(k.x,0,k.z);g.rotation.y=k.a;const D=L.d,n=Math.round(k.a/PI2)&3,d=[k.z,k.x+D.W/2,D.D-k.z,D.W/2-k.x][n],m=g.userData.luz;m.visible=d<.75;m.position.z=.014-d}}
 const mundoR=(L,id)=>{const g=L.cosa(id);return huella(L,id,g.position.x,g.position.z,g.rotation.y)},enPiso=(L,id)=>!!L.cosa(id)&&ENPISO.includes(id)&&L.lg[id].t!=='m',toca2=(a,b)=>Math.max(0,Math.min(a[1],b[1])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[3],b[3])-Math.max(a[2],b[2])),area=a=>(a[1]-a[0])*(a[3]-a[2]);
 // por dónde no se puede caminar y dónde se usa cada cosa
-function zonas3(L,sin){const D=L.d;L.dyn=ENPISO.filter(i=>i!==sin&&i!=='rug'&&i!=='chair'&&enPiso(L,i)).map(i=>{const r=mundoR(L,i),k=i==='plant'||i==='pet'?.12:0,x=(r[1]-r[0])*k,z=(r[3]-r[2])*k;return[r[0]+x,r[1]-x,r[2]+z,r[3]-z]});if(L.nc)L.dyn.push([D.p+.6,D.p+1.2,D.D-1,D.D-.45]);
+function zonas3(L,sin){const D=L.d;L.dyn=ENPISO.filter(i=>i!==sin&&i!=='rug'&&i!=='chair'&&enPiso(L,i)).map(i=>{const r=mundoR(L,i),k=i==='plant'||i==='pet'?.12:i==='light'?.2:0,x=(r[1]-r[0])*k,z=(r[3]-r[2])*k;return[r[0]+x,r[1]-x,r[2]+z,r[3]-z]});if(L.nc)L.dyn.push([D.p+.6,D.p+1.2,D.D-1,D.D-.45]);
  const tr=i=>{const g=L.cosa(i);return[g.position.x,g.position.z,g.rotation.y]},b=i=>L.cosa(i).userData.caja,h=DH[E3(L).desk],k=tr('desk'),m=L.cosas.mon.position;
  const u=L.zonaT('pc','Usar la PC',-h,h,.6,1.35,-.34,.41,[[.02,1.11],[-.5,1.0],[.5,1.0]],[0,1,0],k);u.userData.mira=[m.x,1,m.z];
  {const c=b('bed');L.zonaT('cama','Dormir',c.min.x,c.max.x,0,.75,c.min.z,c.max.z,[[c.min.x-.42,.47],[c.max.x+.42,.47],[0,c.max.z+.4]],[-.02,.5,.12],tr('bed'))}

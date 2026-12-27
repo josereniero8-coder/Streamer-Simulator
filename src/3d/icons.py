@@ -3,7 +3,7 @@ from kit import *
 import m1
 try:import m2
 except ImportError:m2=None
-F={'case':(m1.case,-32,14),'mon':(m1.monitor,-24,10),'kb':(m1.kbd,-22,46),'mouse':(m1.mouse,-38,34),'head':(m1.phones,-30,10),'mic':(m1.mic,-22,8),'cam':(m1.camera,-30,12),'light':(m1.light,-20,6),'deck':(m1.deck,-22,38)}
+F={'case':(m1.case,-32,14),'mon':(m1.monitor,-24,10),'kb':(m1.kbd,-22,46),'mouse':(m1.mouse,-38,34),'head':(m1.phones,-30,10),'mic':(m1.mic,-22,8),'cam':(m1.camera,-30,12),'light':(lambda n,v:m1.light(n,v,1),-20,4),'deck':(m1.deck,-22,38)}
 if m2:F.update(m2.F)
 S=int(os.environ.get('SZ','384'));Q=int(os.environ.get('SPP','72'));out=sys.argv[1]
 for it in sys.argv[2:]:
