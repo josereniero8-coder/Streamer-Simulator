@@ -63,16 +63,17 @@ def libros(x,y,z,q,s=1,col='#ffffff',rz=0,acostados=0):
     if acostados:esc('book_encyclopedia_set_01',(x,y,z),0,s,220*len(q),p,rot=(0,90,rz),col=col,centro=True)
     else:esc('book_encyclopedia_set_01',(x,y,z),rz,s,260*len(q),p,col=col,centro=True)
 def repisa(x,y,rot):
+    # libros, cesta, jarrón, foto y control solo dejan aquí su sombra de contacto: quita.mjs los saca de c0.glb y repi.py pone los buenos
     with at((x,y,0),(0,0,rot)):
         w=wood(*OAK2);k=mat('#1a1b1e',.45)
         for s in(-1,1):
-            for q in(-1,1):box((s*4.62,q*1.18,8.1),(.22,.22,16.2),k,.02)
+            for q in(-1,1):box((s*4.62,q*1.18,8.1),(.22,.22,15.95),k,.02)
             for z in(.3,16.05):box((s*4.62,0,z),(.2,2.3,.2),k,.02)
         for i in range(5):box((0,0,.4+i*3.85),(9.1,2.62,.3),w,.03)
         for s in(-1,1):o=box((0,1.16,8.1),(.07,.07,17.8),k,0,rot=(0,s*30,0))
         libros(-2.6,.1,.55,range(1,10),.98);libros(3.2,.0,.55,(13,14),1.0,'#b9c6d8',90,1);esc('wicker_basket_01',(1.3,0,.55),0,.62,1500,centro=True)
         libros(2.6,.1,8.25,range(11,18),.98,'#cfd6c6');esc('boombox',(-2.4,.1,8.25),0,.52,2200,centro=True)
-        esc('ceramic_vase_03',(3.6,0,16.2),0,.62,900,centro=True);esc('standing_picture_frame_01',(1.6,0,16.2),-80,1.1,500,centro=True);libros(-1.6,0,16.2,(6,7,8),.95,'#d8c4b0',90,1);esc('gamepad',(-1.6,-.1,17.05),20,.42,1500,centro=True)
+        esc('ceramic_vase_03',(3.6,0,15.95),0,.62,900,centro=True);esc('standing_picture_frame_01',(1.6,0,15.95),-80,1.1,500,centro=True);libros(-1.6,0,15.95,(6,7,8),.95,'#d8c4b0',90,1);esc('gamepad',(-1.6,-.1,16.6),20,.42,1500,centro=True)
 def mesita(x,y):
     with at((x,y,0)):
         esc('side_table_01',(0,.05,0),0,(.70,.80,.80),2200,centro=True);z=4.38

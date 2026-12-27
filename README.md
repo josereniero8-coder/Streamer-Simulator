@@ -39,6 +39,8 @@ Muebles, telas, pisos, plantas, comida, la calle de la ventana y los cielos sale
 
 Los equipos (gabinetes, teclados, mouse, audífonos, micrófonos, cámaras y sillas) están en `src/3d/m3.py`, con relieves finos que `glb.py` hornea como mapa de normales. La ropa, la piel y los ojos de los personajes (`src/3d/ropa.py`, `src/3d/iris.py`) parten de los paquetes de [MakeHuman](https://static.makehumancommunity.org) con licencia CC0.
 
+Lo que va sobre la estantería y la mesita (`src/3d/repi.py`, modelos `3d/repi*.glb`) se hornea aparte con `glb.py`. Si se vuelve a hornear el cuarto, hay que pasar `src/3d/quita.mjs` a `c0.glb` para sacar las copias simplificadas.
+
 ## Sonidos
 
 `src/sonidos.py` corta las grabaciones y las junta en `3d/son.bin`; `src/sound.js` las reproduce y mezcla el ambiente según dónde estés. Son grabaciones CC0 de [Freesound](https://freesound.org), tomadas del conjunto FSD50K:

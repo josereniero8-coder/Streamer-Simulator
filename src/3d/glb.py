@@ -2,7 +2,7 @@
 # Unidades del juego: metros (1 unidad de kit.py = 10 cm). Se nombran: 'm' cuerpo, 'v' vidrio, 'p'/'p2' pantallas.
 import sys,json,time
 from kit import *
-import kit,m1,m2,m3,numpy as np
+import kit,m1,m2,m3,repi,numpy as np
 OUT=sys.argv[1]
 def pelo(o,c1,c2,*a,**k):  # sin hebras: manchas de pelaje en la textura
     M,t,B=nodes('pelo');n=t.nodes.new('ShaderNodeTexNoise');n.inputs['Scale'].default_value=9;n.inputs['Detail'].default_value=8;n.inputs['Roughness'].default_value=.75;co=t.nodes.new('ShaderNodeTexCoord');t.links.new(co.outputs['Object'],n.inputs['Vector']);r=ramp(t,[(.36,c1),(.5,c2),(1,c2)]);t.links.new(n.outputs[0],r.inputs[0]);t.links.new(r.outputs[0],B.inputs['Base Color']);B.inputs['Roughness'].default_value=.95;o.data.materials.clear();o.data.materials.append(M)
@@ -15,9 +15,9 @@ def box2(p,s,ma,bev=.03,rot=(0,0,0),seg=3,taper=None,sub=0):return _b(p,s,ma,bev
 def ring2(p,r,w,ma,rot=(90,0,0),n=72,m=20,s=(1,1,1),arc=(0,360)):return _r(p,r,w,ma,rot,max(12,min(n,int(14+r*18))),max(5,min(m,int(5+w*30))),s,arc)
 def lathe2(prof,ma,p=(0,0,0),rot=(0,0,0),n=64,sub=0):return _l(prof,ma,p,rot,min(n,28),sub)
 for M_ in(kit,m1,m2,m3):M_.cyl,M_.box,M_.ring,M_.lathe=cyl2,box2,ring2,lathe2
-TRI={'case':27000,'mon':6000,'kb':16000,'mouse':7000,'head':11000,'mic':11000,'cam':9000,'light':6000,'deck':5000,'chair':13000,'desk':5000,'rug':3000,'plant':9000,'neon':5000,'wall':7000,'cpu':3500,'gpu':7000,'ram':4000,'mobo':8000,'ssd':3000,'psu':4000,'cool':9000,'net':5000,'led':5000,'home':8000,'dec':2000}
+TRI={'case':27000,'mon':6000,'kb':16000,'mouse':7000,'head':11000,'mic':11000,'cam':9000,'light':6000,'deck':5000,'chair':13000,'desk':5000,'rug':3000,'plant':9000,'neon':5000,'wall':7000,'cpu':3500,'gpu':7000,'ram':4000,'mobo':8000,'ssd':3000,'psu':4000,'cool':9000,'net':5000,'led':5000,'home':8000,'dec':2000,'repi':34000}
 NORM={'case','kb','mouse','head','mic','cam','chair'} # con mapa de relieve
-RES=dict(rug=2048,case=2048,kb=2048,desk=2048,chair=2048,wall=2048) # el resto, 1024
+RES=dict(rug=2048,repi=2048,case=2048,kb=2048,desk=2048,chair=2048,wall=2048) # el resto, 1024
 def fuentes(m):
     """enchufes del material: color, rugosidad, metal, emisión"""
     t=m.node_tree;return t,next((n for n in t.nodes if n.type=='BSDF_PRINCIPLED'),None)
@@ -115,7 +115,7 @@ def exportar(objs,path,q=82):
 def pieza(k,n,v):
     if k=='case':
         m1.FANS.clear();(m3.gab(n) if n else m1.case(n,0,False));return
-    {'mon':m1.monitor,'kb':m3.tecl,'mic':m3.micro,'mouse':m3.raton,'head':m3.cascos,'deck':m1.deck,'cam':m3.camar,'chair':m3.silla,'light':m1.light}.get(k,getattr(m2,k,None))(n,v)
+    {'mon':m1.monitor,'kb':m3.tecl,'mic':m3.micro,'mouse':m3.raton,'head':m3.cascos,'deck':m1.deck,'cam':m3.camar,'chair':m3.silla,'repi':repi.repi,'light':m1.light}.get(k,getattr(m2,k,None))(n,v)
 def main():
     global NIT
     for it in sys.argv[2:]:
@@ -146,7 +146,7 @@ def main():
                 else:B.append(o)
             T_=[o for o in B if o.type=='FONT' or 'fijo' in o];TX=unir(T_,'tx') if T_ else None;m=unir([o for o in B if o not in T_],'m');v=unir(V,'v');p=unir(P1,'p');p2=unir(P2,'p2');[bpy.data.objects.remove(o) for o in L];reducir(m,max(1500,TRI.get(k,6000)-(tris(TX) if TX else 0)));
             if TX:TX.data.shade_smooth();TX.data.set_sharp_from_angle(angle=R(38));bpy.ops.object.select_all(action='DESELECT');TX.select_set(True);m.select_set(True);bpy.context.view_layer.objects.active=m;bpy.ops.object.join()
-            Rz=RES.get(k,1024);desplegar(m);final(m,'m',*hornear(m,Rz,nor=k in NORM and (n>0 or k=='chair')),Rz)
+            Rz=1024 if it in('repi.1','repi.2') else RES.get(k,1024);desplegar(m);final(m,'m',*hornear(m,Rz,nor=k in NORM and (n>0 or k=='chair')),Rz)
             if v:
                 reducir(v,900);M,t,bs=nodes('v');bs.inputs['Base Color'].default_value=(.004,.005,.007,1);bs.inputs['Alpha'].default_value=.2;bs.inputs['Roughness'].default_value=.04;v.data.materials.clear();v.data.materials.append(M)
                 for u in list(v.data.uv_layers):v.data.uv_layers.remove(u)
