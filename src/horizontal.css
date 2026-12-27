@@ -47,3 +47,6 @@ html,body{height:100%;background:#0d1222!important}
 /* pantalla de carga */
 #carga{position:absolute;height:auto!important;bottom:0}#carga img{left:29%;top:50%;width:min(34cqw,70cqh)}#carga .pie{left:50%;right:var(--sr);top:50%;transform:translateY(-50%);padding:0 24px 0 0;margin:0;text-align:left;max-width:420px}#carga h1 b{font-size:min(8.4cqw,66px)}#cb{margin:22px 0 10px}#ct{margin-top:10px}
 @container (max-width:760px){#top,#log{width:204px}#goal{left:calc(var(--sl) + 222px);right:calc(var(--sr) + 160px)}#goal .tile,#goal .ring{display:none}#goal button{padding-left:12px}#nav button{min-width:62px;padding:4px 5px}#toasts{left:calc(var(--sl) + 222px)}#fc{width:98px;height:98px}#gc{left:calc(var(--sl) + 120px);width:84px;height:84px}.acts4{gap:4px;padding-left:4px!important}.acts4 button{font-size:13px}}
+
+/* pantallas chicas */
+@container (max-width:700px){#top{width:206px}#top .pf{gap:6px}#top .pf p{font-size:12px}#top h1{font-size:15px}#top .ava{width:36px;height:36px}#goal{left:calc(var(--sl) + 226px)}#log{width:206px}#sheet header{grid-template-columns:minmax(74px,1fr) auto minmax(74px,1fr)}#sheet header h2{font-size:16px;white-space:nowrap}}
