@@ -296,6 +296,9 @@ def main():
     bm=bmesh.new();bm.from_mesh(g.data);bmesh.ops.delete(bm,geom=[f for f in bm.faces if f.calc_center_median().z>G+1],context='FACES');bm.to_mesh(g.data);bm.free()
     for nm,o in(('n',n),('l',l),('s',g),('h',h),('k',k),('f',f),('f2',f2)):
         M,t,b=nodes(nm);o.data.materials.clear();o.data.materials.append(M)
+        x=bpy.data.objects.get(nm)
+        if x and x!=o:x.name='_'+nm # el juego busca las piezas por su nombre exacto
+        o.name=nm;assert o.name==nm
         for p in o.data.polygons:p.material_index=0
         o.data.transform(Matrix.Scale(10,4)) # exportar() divide entre 10
         o.hide_render=False
