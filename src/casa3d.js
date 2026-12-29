@@ -7,8 +7,15 @@ function medir(){const ios=document.documentElement.classList.contains('ios'),a=
  const s=$('#rot').style,q=v?{sl:t+(ios?14:0),sr:Math.max(0,bo-8),st:0,sb:0}:{sl:Math.max(0,l-6),sr:Math.max(0,r-6),st:t,sb:Math.max(0,bo-8)};s.setProperty('--w',RO.W+'px');s.setProperty('--h',RO.H+'px');for(const k in q)s.setProperty('--'+k,q[k]+'px');s.transform=v?`translateX(${w}px) rotate(90deg)`:'translateZ(0)';RO.sl=q.sl;RO.sr=q.sr;
  const M=window.MUNDO;if(M&&GO){M.talla(RO.W,RO.H,DP3);encuadre()}}
 // nivel de gráficos: se guarda en el dispositivo, no en la partida
-const GRN=['Bajos','Medios','Altos','Ultra'],GRDP=[1,1.5,2,2.5],GR0=()=>{const n=+(localStorage.getItem('graf')??-1);return n>=0&&n<4?n:/Android/.test(navigator.userAgent)&&((navigator.deviceMemory||8)<6||(navigator.hardwareConcurrency||8)<7)?1:2};let NGR=GR0();const dpG=()=>Math.min(GRDP[NGR],devicePixelRatio||1);
-function grafi(n,solo){NGR=clamp(n|0,0,3);if(!solo)try{localStorage.setItem('graf',NGR)}catch{}DP3=dpG();lento=0;if(GO&&window.MUNDO){MUNDO.nivel(NGR);MUNDO.talla(RO.W,RO.H,DP3)}}
+// qué tan potente es el chip gráfico: 0 sencillo, 1 medio, 2 potente. Solo hace falta averiguarlo en Android
+const potG=()=>{if(!/Android/.test(navigator.userAgent))return 2;let n='';try{const g=document.createElement('canvas').getContext('webgl'),x=g.getExtension('WEBGL_debug_renderer_info');n=String(g.getParameter(x?x.UNMASKED_RENDERER_WEBGL:g.RENDERER));g.getExtension('WEBGL_lose_context')?.loseContext()}catch{}
+ let m;if(m=/Adreno\D*(\d{3})/i.exec(n))return m[1]>=830||m[1]>=730&&m[1]<800?2:m[1]<616?0:1;
+ if(/Immortalis/i.test(n))return 2;if(m=/Mali-G(\d+)/i.exec(n))return m[1]>=700?2:m[1]>=600||m[1]>=68&&m[1]<100?1:0;if(/Mali-/i.test(n))return 0;if(m=/Xclipse\D*(\d+)/i.exec(n))return m[1]>=900?2:1;
+ return(navigator.deviceMemory||8)<4||(navigator.hardwareConcurrency||8)<7?0:1};
+const POT=potG(),GRN=['Bajos','Medios','Altos','Ultra'],GRDP=[1,1.5,2,2.5],/* hasta dónde puede bajar la resolución */GRMN=[.75,.9,1,1.25],GR0=()=>{const n=+(localStorage.getItem('graf')??-1);return n>=0&&n<4?n:POT};let NGR=GR0();const dpG=()=>Math.min(GRDP[NGR],devicePixelRatio||1);
+function grafi(n,solo){NGR=clamp(n|0,0,3);if(!solo)try{localStorage.setItem('graf',NGR)}catch{}DP3=dpG();RIT=ritmo();if(GO&&window.MUNDO){MUNDO.nivel(NGR);MUNDO.talla(RO.W,RO.H,DP3)}}
+// l: cuadros medidos, s: cuadros que se saltan, de: cómo iba antes de bajar, pr/esp/su: cuándo probar a subir, mal: veces que no alcanzó
+const ritmo=()=>({l:[],tt:0,s:30,de:null,no:0,ok:0,mal:0,pr:0,esp:2e4,su:-1e9,fin:0});let RIT=ritmo();
 let MOVB=localStorage.getItem('mov')==='0'?0:1;let GO=0,DP3=dpG(),ES3='',M3p=Promise.resolve();
 for(const e of['resize','orientationchange','pageshow'])addEventListener(e,()=>{medir();for(const t of[250,700,1500])setTimeout(medir,t)});
 const anchoP=()=>Math.min(390,Math.max(300,RO.W*.42))+RO.sr;
@@ -86,7 +93,7 @@ const fin=e=>{const p=P.get(e.pointerId),M=M3();if(!p)return;P.delete(e.pointerI
 // teclado, para jugar en computadora
 const K={},T={w:[0,-1],ArrowUp:[0,-1],s:[0,1],ArrowDown:[0,1],a:[-1,0],ArrowLeft:[-1,0],d:[1,0],ArrowRight:[1,0]},mv=()=>{let x=0,y=0;for(const k in K)if(K[k]){x+=T[k][0];y+=T[k][1]}M3()?.joy(clamp(x,-1,1),clamp(y,-1,1))};addEventListener('keydown',e=>{if(e.target.matches?.('input'))return;if(T[e.key]&&!tab&&!LV){K[e.key]=1;mv()}else if(e.key==='e'&&!tab&&!LV)A.uso()});addEventListener('keyup',e=>{if(T[e.key]){K[e.key]=0;mv()}})}
 // ---- un cuadro del mundo: pantallas del monitor y cámara
-let p3K='',p3T=0,p3U=0,p3L=0,lento=0,PC3=null,CH3=null;
+let p3K='',p3T=0,p3U=0,p3L=0,PC3=null,CH3=null;
 // en el monitor curvo asoma un borde arriba y abajo del panel: se pinta como continuación del directo
 function fondoLV(x){const g=x.createLinearGradient(0,0,512,0);x.fillStyle=CCOL[S.col|0];x.fillRect(0,0,512,60);g.addColorStop(0,'#1a144059');g.addColorStop(1,'#1a1440e0');x.fillStyle=g;x.fillRect(0,0,512,60);x.fillStyle='#262a52';x.fillRect(0,60,512,228);const s=$('#scr');if(s)x.drawImage(s,95,60,299,228);x.fillStyle='#17122f';x.fillRect(394,60,118,228)}
 function cuadro3(dt,t,now){const M=M3();if(!M)return;{const l=luzPC();if(l!==luzA){M.luces(l,luzA<0);luzA=l}}const seat=M.sentado,box=$('#modal').classList.contains('open')||$('#party').classList.contains('on')||$('#mini').classList.contains('full');
@@ -95,5 +102,19 @@ function cuadro3(dt,t,now){const M=M3();if(!M)return;{const l=luzPC();if(l!==luz
  if(visto3().T.mon===4&&now-p3U>400){p3U=now;CH3=CH3||cvs(360,632);const y=CH3.getContext('2d');y.setTransform(2,0,0,2,0,0);if(!PCON&&!MEN&&!LV){y.fillStyle='#04060b';y.fillRect(0,0,180,316)}else if(S.fon2&&!LV){const f=fonC(S.fon2-1);y.drawImage(f,(1024-328)/2,0,328,576,0,0,180,316)}else chatS(y,180,316,CALM?2:t);M.pantalla('p2',CH3)}
  // quieto y con algo encima: la mitad de cuadros para no calentar el teléfono
  if((box||seat||tab)&&now-p3L<30)return;const d=Math.min(.1,(now-p3L)/1000);p3L=now;M.paso(d,t);pisa()}
-// si el teléfono no llega, baja la resolución del 3D
-function calidad3(a){if(!GO||DP3<=1)return;lento=a>.024?lento+1:0;if(lento>140){lento=0;DP3=Math.max(1,DP3-.4);MUNDO.talla(RO.W,RO.H,DP3)}}
+// mantiene el juego fluido: mide los cuadros mientras caminas y ajusta la resolución del 3D a lo que el teléfono puede dar
+function calidad3(dt,now){const r=RIT;if(!GO||!M3())return;
+ // no se mide mientras carga, ni quieto frente al monitor o con un menú encima (ahí va a la mitad de cuadros a propósito)
+ if(document.querySelector('#carga')||$('#velo').classList.contains('on')||$('#modal').classList.contains('open')||tab&&!MEN||M3().sentado||r.fin){r.l=[];r.tt=0;r.s=6;return}
+ if(r.s>0){r.s--;return}r.l.push(dt);r.tt+=dt;if(r.l.length<36&&(r.tt<1.3||r.l.length<9))return;
+ // sin los peores cuadros: un tirón suelto no cuenta
+ const k=Math.ceil(r.l.length*.9),m=r.l.sort((a,b)=>a-b).slice(0,k).reduce((a,b)=>a+b)/k,mn=Math.min(GRMN[NGR],dpG());r.l=[];r.tt=0;
+ const baja=()=>{if(!NGR||localStorage.getItem('grafF')===String(NGR))return 0;try{localStorage.setItem('grafB',NGR)}catch{}grafi(NGR-1);toast('Bajé los gráficos para que el juego vaya más fluido');return 1};
+ const pon=d=>{DP3=d;r.s=6;MUNDO.talla(RO.W,RO.H,DP3)};
+ if(r.de){/* ¿sirvió bajar? Si no mejora, el límite es otro (por ejemplo, ahorro de batería): vuelve a como estaba */if(m>r.de.m*.93&&m>.0195){if(++r.no>1){if(m>.04&&baja())return;r.fin=1;return pon(r.de.d)}}else{r.de=null;r.no=0}}
+ if(m>.0195){r.ok=0;if(now-r.su<6000){r.esp*=2;r.su=-1e9}r.pr=now+r.esp;
+  if(DP3>mn+.01){r.de=r.de||{d:DP3,m};return pon(Math.max(mn,Math.round(DP3*clamp(Math.sqrt(.0165/m),.75,.93)*20)/20))}
+  // ni así alcanza: un nivel menos, salvo que lo hayas vuelto a elegir tú
+  if(m>.031&&!r.de&&(r.mal+=m>.05?2:1)>3)baja();
+  return}
+ r.mal=0;if(m<.0175&&DP3<dpG()-.01&&++r.ok>9&&now>r.pr){r.ok=0;r.su=now;pon(Math.min(dpG(),Math.round(DP3*1.12*20)/20))}}

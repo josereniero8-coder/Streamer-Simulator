@@ -29,6 +29,10 @@ public class Juego extends Activity {
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        // 60 cuadros parejos: en pantallas de 90 o 120 Hz el ritmo queda estable y el teléfono se calienta menos
+        WindowManager.LayoutParams a = getWindow().getAttributes();
+        a.preferredRefreshRate = 60f;
+        getWindow().setAttributes(a);
         abre();
     }
 

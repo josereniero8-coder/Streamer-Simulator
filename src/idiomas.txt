@@ -246,7 +246,7 @@ canal malo|bad channel|canal ruim|chaîne nulle
 cuentas baratas|cheap accounts|contas baratas|comptes pas chers
 ¡qué risa!|so funny!|que engraçado!|trop drôle !
 cuenta más|tell us more|conta mais|raconte encore
-JAJAJA|LMAOOO|KKKKKK|MDRRR
+JAJAJA|HAHAHAHA|KKKKKK|MDRRR
 te amo|love you|te amo|je t'adore
 no lo creo|no way|não acredito|j'y crois pas
 ¿y luego?|and then?|e aí?|et après ?
@@ -1987,3 +1987,5 @@ Simulador de Streamer|Streamer Simulator|Simulador de Streamer|Simulateur de Str
 {0} y {1}|{0} and {1}|{0} e {1}|{0} et {1}
 Mouse|Mouse|Mouse|Souris
 Monitor|Monitor|Monitor|Écran
+Bajé los gráficos para que el juego vaya más fluido|Graphics lowered so the game runs more smoothly|Baixei os gráficos para o jogo rodar mais liso|Graphismes baissés pour que le jeu soit plus fluide
+Recomendado para tu teléfono: {0}. Así irá más fluido.|Recommended for your phone: {0}. It will run more smoothly.|Recomendado para o seu celular: {0}. Vai rodar mais liso.|Recommandé pour ton téléphone : {0}. Ce sera plus fluide.
