@@ -167,12 +167,7 @@ const EVL=[
 function offer(){const b=pick(['Nexira','Axion','Lumitech','Hyperion','Raptor','Vantage','Elaris','Bebidas Volt']),n=rnd(2,3),v=Math.max(6,Math.round(audience()*.85)),p=Math.round((50+v*2.4)*n*(1+S.staff.mgr*.25)*(.7+S.rep/200));return{t:'Oferta de '+b,d:`Pagan <b class="good">${usd(p)}</b> por ${n} directos con ${fmt(v)} espectadores de promedio. Tienes 7 días.`,o:[['Firmar',()=>{S.con={b,n,v,p,d:S.m+7,k:0};return`Firmé un contrato con ${b}.`}],['Rechazar',()=>`Rechacé la oferta de ${b}.`]]}}
 
 // ===== AVANZAR EL TIEMPO =====
-function next(){if(LV||$('#velo').classList.contains('on'))return;
- // sin equipo armado no se duerme: hubo quien no vio las cajas y creyó que la PC aparecía sola al otro día
- if(S.name&&S.emp.length){toast('Primero abre las cajas y arma tu setup','no');return ve('cajas')}
- if(M3()&&!CALM)velo('Día '+(S.m+1),async()=>{next2();await M3p;despierta()});else{next2();M3p?.then?.(despierta)}}
-// amaneces mirando tu setup y no la cama
-function despierta(){const M=M3(),g=M?.act?.cosas.mon;if(!g)return;const y=M.yo,dx=g.position.x-y.x,dz=g.position.z-y.z;y.yaw=Math.atan2(-dx,-dz);y.pit=Math.atan2(g.position.y+.1-1.6,Math.hypot(dx,dz))*.7}
+function next(){if(LV||$('#velo').classList.contains('on'))return;if(M3()&&!CALM)velo('Día '+(S.m+1),async()=>{next2();await M3p});else next2()}
 function next2(){open('');cierraDia();S.m++;const ns=seaCk();S.time=free();const q=[];sfx('week');S.q=[...S.q,W0()].slice(-WN);
  if(S.lvl&&S.m%7===1){S.bal+=S.subs*SUBP[S.lvl];if(S.bal>=50){const b=Math.round(S.bal);S.money+=b;S.st.earn+=b;S.bal=0;log(`Livaro me pagó ${usd(b)}.`,'ok')}}
  const net=JOBS[S.job].p;S.money+=net;if(net)log(`Cobré ${usd(net)} de mi trabajo.`);q.push(...correo());
