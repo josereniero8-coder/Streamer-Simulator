@@ -243,7 +243,11 @@ async function cajas(L,e){await document.fonts?.load('600 92px Caveat','Aa').cat
   for(const[px,py,pz,rx,ry]of[[0,.2,-.2595,0,Math.PI],[-.1955,.2,0,0,-PI2],[0,.2,.2595,0,0]]){const n=new T.Mesh(new T.PlaneGeometry(ry===-PI2?.42:.34,ry===-PI2?.105:.085),mt);n.position.set(px,py,pz);n.rotation.y=ry;m.add(n)}
   const o=sombra(.62,.78,.55);o.position.y=.003/q.s;m.add(o);m.position.set(x,0,z);m.rotation.y=a;m.scale.setScalar(q.s);sombrea(m);g.add(m);const r=caja(x,z,q.s);L.cj.push({id:q.id,i,m,r});
   L.zona('cj:'+q.id,'Abrir: '+q.n,r[0],r[1],0,h+.04,r[2],r[3],[[x-.55-.2*q.s,z],[x,z-.6-.2*q.s],[x+.55+.2*q.s,z]].find(p=>!choca(p[0],p[1],RA,L))||[x,z-.8],[x,h*.7,z])}
- if(L.cj.length){L.g.add(g);L.cosas._cajas=g}}
+ if(L.cj.length){L.g.add(g);L.cosas._cajas=g;
+  // en la mudanza, una flecha señala la próxima caja y se ve aunque haya paredes en medio: al llegar nadie sabía dónde estaban
+  const q=L.cj.find(c=>c.id.startsWith('k-'));if(q){FLE=FLE||(()=>{const f=new T.Group,a=new T.MeshBasicMaterial({color:'#ffc928',toneMapped:false,depthTest:false,transparent:true}),b=new T.MeshBasicMaterial({color:'#171a2e',toneMapped:false,depthTest:false,transparent:true});for(const[m,r,o]of[[b,.028,8],[a,0,9]]){const c=new T.Mesh(new T.ConeGeometry(.13+r*1.6,.18+r*2.4,20),m),p=new T.Mesh(new T.CylinderGeometry(.05+r,.05+r,.16+r,16),m);c.rotation.x=Math.PI;c.position.y=.09;p.position.y=.25+r/2;c.renderOrder=p.renderOrder=o;f.add(c,p)}return f})();
+   const[x,z]=[q.m.position.x,q.m.position.z],h=.343*q.m.scale.x+.14;FLE.position.set(x,h,z);g.add(FLE);L.anim.push(t=>{if(FLE.parent!==g)return false;FLE.visible=!MEN;FLE.position.y=h+(CALMA?0:.06*Math.sin(t*4.2));FLE.scale.setScalar(Math.max(1,Math.min(2,CAM.position.distanceTo(FLE.position)*.3)));return g.parent===L.g})}}}
+let FLE=null;
 // ===== ACOMODAR =====
 const MESA=['mon','kb','mouse','mic','head','deck','case'],PARED=['neon','wall','plq'],GRANDE=['desk',...MV],ENPISO=['desk','chair','rug','plant','case','light',...MV],PI2=Math.PI/2;
 const sitio=(L,id)=>L.pos[id]&&(L.pos[id].t!=='m'||MESA.includes(id))?L.pos[id]:L.def[id];

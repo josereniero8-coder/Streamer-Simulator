@@ -223,3 +223,8 @@ html,body{height:100%;background:#0d1222!important}
 #velo{pointer-events:none}#velo.on{pointer-events:auto}
 #goal .g em{font-style:normal;color:#1f7a3d}
 #modal .eaa{display:flex;align-items:center;gap:14px;text-align:left}#modal .eaa img{width:104px;height:auto;flex:none}#modal .eaa p{font-size:15px;line-height:1.35;margin:0 0 7px}
+/* guía de la mudanza: hasta abrir todas las cajas */
+#guia{position:absolute;left:50%;bottom:calc(var(--sb) + 14px);transform:translateX(-50%);width:max-content;max-width:calc(100% - var(--sl) - var(--sr) - 300px);padding:8px 16px;border-radius:12px;background:#171a2ee6;color:#fff;text-align:center;line-height:1.25;pointer-events:none;z-index:2}#guia[hidden]{display:none}#guia b,#guia span{display:block;text-wrap:balance}#guia b{font-size:15px;color:#ffd24a}#guia span{font-size:12.5px;margin-top:1px}
+#app:is(.men,.ed) #guia,#app:has(#sheet.open) #guia,#app:has(#live.on) #guia,#app:has(#modal.open) #guia{display:none}
+#nav .late{animation:late 1.3s ease-in-out infinite}@keyframes late{50%{box-shadow:0 0 0 3px #ffc928,0 0 16px #ffc928aa}}
+@media(prefers-reduced-motion:reduce){#nav .late{animation:none;box-shadow:0 0 0 3px #ffc928}}

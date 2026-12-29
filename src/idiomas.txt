@@ -697,9 +697,13 @@ Arma tu setup|Build your setup|Monte seu setup|Monte ton setup
 Abre las cajas de la mudanza en tu cuarto|Open the moving boxes in your room|Abra as caixas da mudança no quarto|Ouvre les cartons du déménagement dans ta chambre
 Crea tu canal|Create your channel|Crie seu canal|Crée ta chaîne
 En tu PC, abre Web y regístrate en Livaro|On your PC, open Web and sign up on Livaro|No PC, abra Web e cadastre-se no Livaro|Sur ton PC, ouvre Web et inscris-toi sur Livaro
-Abre Cabina en tu PC e inicia la transmisión|Open Cabina on your PC and start the stream|Abra Cabina no PC e inicie a transmissão|Ouvre Cabina sur ton PC et lance le live
+Abre Cabina en tu PC e inicia la transmisión|Open Studio on your PC and start the stream|Abra Estúdio no PC e inicie a transmissão|Ouvre Studio sur ton PC et lance le live
 Compra tu primera mejora|Buy your first upgrade|Compre sua primeira melhoria|Achète ta première amélioration
-Un micrófono es lo que más se nota|A microphone makes the biggest difference|O microfone é o que mais se nota|Le micro est ce qui se remarque le plus
+En tu PC, abre Tienda y mejora tu micrófono|Open Shop on your PC and get a better mic|No PC, abra Loja e melhore seu microfone|Sur ton PC, ouvre Boutique et améliore ton micro
+Tu PC está en las cajas de tu cuarto|Your PC is in the boxes in your room|Seu PC está nas caixas do quarto|Ton PC est dans les cartons de ta chambre
+Toca «Abrir caja» y te llevo hasta ellas|Tap “Open box” and I'll take you there|Toque em “Abrir caixa” e eu levo você até elas|Touche « Ouvrir le carton » et je t'y emmène
+Sigue abriendo las cajas|Keep opening the boxes|Continue abrindo as caixas|Continue d'ouvrir les cartons
+Cada una arma una parte de tu setup|Each one adds a part of your setup|Cada uma monta uma parte do seu setup|Chacun ajoute une partie de ton setup
 Gana un minijuego en vivo|Win a minigame live|Ganhe um minijogo ao vivo|Gagne un mini-jeu en live
 En directo, toca el botón verde|While live, tap the green button|Na live, toque no botão verde|En live, touche le bouton vert
 Responde 3 preguntas del chat|Answer 3 chat questions|Responda 3 perguntas do chat|Réponds à 3 questions du chat
@@ -1225,7 +1229,7 @@ Sé amable|Be kind|Seja gentil|Reste aimable
 Chat en vivo|Live chat|Chat ao vivo|Chat en direct
 Chat del canal|Channel chat|Chat do canal|Chat de la chaîne
 Elige una página|Pick a page|Escolha uma página|Choisis une page
-Cabina|Cabina|Cabina|Cabina
+Cabina|Studio|Estúdio|Studio
 Elige qué transmitir y toca el botón rojo|Pick what to stream and tap the red button|Escolha o que transmitir e toque no botão vermelho|Choisis quoi streamer et touche le bouton rouge
 Paga tus cuentas a tiempo|Pay your bills on time|Pague suas contas a tempo|Paie tes factures à temps
 Real Estate|Real Estate|Real Estate|Real Estate
@@ -1270,7 +1274,7 @@ Color del canal|Channel color|Cor do canal|Couleur de la chaîne
 Color {0}|Color {0}|Cor {0}|Couleur {0}
 Crear canal|Create channel|Criar canal|Créer la chaîne
 Gratis. Con {0} seguidores podrás pedir ser afiliado.|Free. With {0} followers you can apply to be an affiliate.|Grátis. Com {0} seguidores você poderá pedir para ser afiliado.|Gratuit. Avec {0} followers, tu pourras demander à être affilié.
-Abrir Cabina|Open Cabina|Abrir Cabina|Ouvrir Cabina
+Abrir Cabina|Open Studio|Abrir Estúdio|Ouvrir Studio
 Con {0}|With {0}|Com {0}|Avec {0}
 Vista previa|Preview|Prévia|Aperçu
 Iniciar transmisión|Start streaming|Iniciar transmissão|Lancer le live
@@ -1712,7 +1716,7 @@ Hoy abrí mi canal {0} en {1}.|Today I opened my channel {0} on {1}.|Hoje abri m
 {0} también transmite y prometió ayudarme.|{0} streams too and promised to help me.|{0} também transmite e prometeu me ajudar.|{0} streame aussi et a promis de m'aider.
 Con 50 seguidores podré pedir ser afiliado.|With 50 followers I can apply to be an affiliate.|Com 50 seguidores poderei pedir para ser afiliado.|Avec 50 followers, je pourrai demander à être affilié.
 ¡Tu canal ya existe!|Your channel exists!|Seu canal já existe!|Ta chaîne existe !
-está listo para salir en vivo. Los directos se inician desde Cabina.|is ready to go live. Streams are started from Cabina.|está pronto para entrar ao vivo. As lives começam pela Cabina.|est prêt à passer en live. Les lives se lancent depuis Cabina.
+está listo para salir en vivo. Los directos se inician desde Cabina.|is ready to go live. Streams are started from Studio.|está pronto para entrar ao vivo. As lives começam pelo Estúdio.|est prêt à passer en live. Les lives se lancent depuis Studio.
 Ver mi canal|See my channel|Ver meu canal|Voir ma chaîne
 ¿Volver todo a su lugar?|Put everything back?|Voltar tudo ao lugar?|Tout remettre en place ?
 Los muebles y objetos regresan a su sitio de siempre.|Furniture and objects return to their usual spot.|Os móveis e objetos voltam ao lugar de sempre.|Les meubles et objets retrouvent leur place habituelle.
