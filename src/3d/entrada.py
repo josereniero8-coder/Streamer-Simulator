@@ -24,7 +24,7 @@ def guarda(nm,q):
     ig=bpy.data.scenes.new('d');bpy.context.window.scene=ig;me=bpy.data.meshes.new('p');me.from_pydata([(-1,-1,0),(1,-1,0),(1,1,0),(-1,1,0)],[],[(0,1,2,3)]);u=me.uv_layers.new(name='u')
     for i,c in enumerate(((0,0),(1,0),(1,1),(0,1))):u.data[i].uv=c
     M=bpy.data.materials.new('d');M.use_nodes=True;t=M.node_tree;t.nodes.clear();e=t.nodes.new('ShaderNodeEmission');i=t.nodes.new('ShaderNodeTexImage');i.image=im;i.interpolation='Closest';o=t.nodes.new('ShaderNodeOutputMaterial');t.links.new(i.outputs[0],e.inputs[0]);t.links.new(e.outputs[0],o.inputs[0]);me.materials.append(M);ig.collection.objects.link(bpy.data.objects.new('p',me))
-    c=bpy.data.cameras.new('c');c.type='ORTHO';c.ortho_scale=2;co=bpy.data.objects.new('c',c);co.location=(0,0,2);ig.collection.objects.link(co);ig.camera=co;r=ig.render;r.engine='CYCLES';ig.cycles.samples=1;ig.cycles.use_denoising=True;ig.cycles.pixel_filter_type='BOX';ig.cycles.filter_width=.01;r.resolution_x=r.resolution_y=R_;ig.view_settings.view_transform='Standard';r.image_settings.color_mode='RGB';r.filepath=f'{OUT}/l.png';bpy.ops.render.render(write_still=True,scene='d');Image.open(f'{OUT}/l.png').save(f'{OUT}/ent-{nm}.webp',quality=q,method=6);bpy.context.window.scene=sc
+    c=bpy.data.cameras.new('c');c.type='ORTHO';c.ortho_scale=2;co=bpy.data.objects.new('c',c);co.location=(0,0,2);ig.collection.objects.link(co);ig.camera=co;r=ig.render;r.engine='CYCLES';ig.cycles.samples=1;ig.cycles.use_denoising=True;ig.cycles.pixel_filter_type='BOX';ig.cycles.filter_width=.01;r.resolution_x=r.resolution_y=R_;ig.view_settings.view_transform='Standard';r.image_settings.color_mode='RGB';r.filepath=f'{OUT}/l.png';bpy.ops.render.render(write_still=True,scene='d');Image.open(f'{OUT}/l.png').save(f'{OUT}/ent-{nm}.webp',quality=q,method=6);bpy.context.window.scene=sc;bpy.data.scenes.remove(ig)
 if MODO=='limpia':guarda('e',84);guarda('h',86);sys.exit()
 MT=lambda:mat('#b9bdc2',.35);MA='#5b2a14'
 def granito():
@@ -94,12 +94,12 @@ fij=[o for o in bpy.data.objects if o.type in('MESH','FONT','CURVE')]
 # hoja de la 3B (cerrada), por separado
 hoja(-5,Y0+.55,-1,dos=1);numero(-5,Y0+.55,-1,'3B');tirador(-9,Y0+.55,-1,1);tirador(-9,Y0+.55,1,1);cyl((-5,Y0+.26,15),(-5,Y0+.12,15),.22,MT())
 puer=[o for o in bpy.data.objects if o.type in('MESH','FONT','CURVE') and o not in fij]
-area((-5,Y0+22,17),(-5,Y0,10),12,900,'#ffe2b8')
+area((-5,Y0+22,17),(-5,Y0,10),12,900,'#ffe2b8');DEN=[o for o in bpy.data.objects if o.type=='LIGHT'][-1]
 area((X0+1,yc,15),(X0+30,yc,6),9,2600,'#dcecff')
 for x in(-24,-5,16):area((x,yc,H-1.6),(x,yc,0),4,620,'#ffdfae')
 w=sc.world or bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(1,.93,.84,1);w.node_tree.nodes['Background'].inputs[1].default_value=.25
 sc.render.engine='CYCLES';sc.cycles.samples=SPP;sc.cycles.use_denoising=True;sc.view_settings.view_transform='Standard';sc.view_settings.exposure=0;sc.cycles.max_bounces=8;sc.render.threads_mode='AUTO'
-K=float(os.environ.get('K','.05'))
+K=float(os.environ.get('K','.06'))
 for l in bpy.data.lights:l.energy*=K*10
 if MODO=='ver':
     sc.render.resolution_x,sc.render.resolution_y=874,402;sc.cycles.samples=24
@@ -118,6 +118,7 @@ def junta(L,nm,R_):
     o.data.uv_layers.new(name='UVMap');bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.uv.smart_project(angle_limit=1.15,island_margin=.0025,area_weight=0,correct_aspect=True,scale_to_bounds=False);bpy.ops.object.mode_set(mode='OBJECT');print(nm,'tris',sum(len(p.vertices)-2 for p in o.data.polygons));return o
 a=junta(fij,'e',0);h=junta(puer,'h',0)
 for o,R_,q in((a,2048,82),(h,1024,84)):
+    h.hide_render=o is a;DEN.hide_render=o is a # el marco se hornea con la puerta abierta, si no queda negro
     im=bpy.data.images.new('b'+o.name,R_,R_,float_buffer=True)
     for m in {s.material for s in o.material_slots if s.material}:
         n=m.node_tree.nodes.new('ShaderNodeTexImage');n.image=im;n.name='BK';m.node_tree.nodes.active=n
