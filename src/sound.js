@@ -20,17 +20,19 @@ const azar=(a,b)=>a+Math.random()*(b-a),uno=(k,n)=>k+(Math.random()*n|0),tecla=(
 const FSON={};
 function fondoS(k,v,r=1,p=0,ta=.35){if(!ac||ac.state!=='running')return;let f=FSON[k];if(!f){const b=BUF[k];if(!b||v<.002)return;f=FSON[k]={s:ac.createBufferSource(),g:ac.createGain(),q:ac.createStereoPanner?.()};f.s.buffer=b;f.s.loop=true;if(b.z){f.s.loopStart=.07;f.s.loopEnd=.07+b.z}f.g.gain.value=0;f.s.playbackRate.value=r;const x=f.s.connect(f.g);(f.q?x.connect(f.q):x).connect(gA);f.s.start(0,b.z?.07+Math.random()*b.z*.8:0)}
  const t=ac.currentTime;f.g.gain.setTargetAtTime(v,t,ta);f.s.playbackRate.setTargetAtTime(r,t,ta);f.q?.pan.setTargetAtTime(p,t,.12);if(v<.002){f.n=(f.n||0)+1;if(f.n>20){f.s.stop();delete FSON[k]}}else f.n=0}
+// los pájaros cantan unos segundos y se callan un buen rato: de fondo seguido cansaba
+let aveN=0,aveT=8;function canta(dt){if((aveT-=dt)<0){aveN=aveN?0:1;aveT=aveN?azar(5,9):azar(60,130)}return aveN}
 let gira_=0,pasoN=0,tecT=0;
 function ambiente(){if(!ac||ac.state!=='running'||document.hidden)return;const M=window.MUNDO?.listo?MUNDO:null;if(!M){for(const k in FSON)fondoS(k,0);return}
  const y=M.yo,ph=phase(),c=M.act?.cosas?.case?.position,seat=M.sentado,ojo=seat?{x:0,z:.75,yaw:0}:y,de=(x,z,al)=>{const a=x-ojo.x,b=z-ojo.z,d=Math.hypot(a,b),co=Math.cos(ojo.yaw),si=Math.sin(ojo.yaw);return[1/(1+(d/al)**2),clamp((a*co-b*si)/Math.max(.7,d),-1,1)*.7]};
  // los ventiladores arrancan rápido y se van frenando al apagar; en directo giran más
  const on=PCON||BOOT;gira_+=((on?LV||MG.on?1.12:.94:0)-gira_)*(on?.22:.12);if(gira_<.02)gira_=0;const[a,p]=c?de(c.x,c.z,1.1):[0,0];fondoS('pc',gira_*a*.5*(S.T.cool>1?.75:1),.45+gira_*.55,p,.2);
- const[w,q]=[[-2.1,1.3],[-2.1,6.2]].map(z=>de(z[0],z[1],2.2)).sort((a,b)=>b[0]-a[0])[0];fondoS('dia',ph<3?w*[.75,.5,.12][ph]:0,1,q,.8);fondoS('noche',ph>1?w*[0,0,.35,.6][ph]:0,1,q,.8);fondoS('calle',w*[.5,.55,.35,.14][ph]+.02,1,q,.8);
+ const[w,q]=[[-2.1,1.3],[-2.1,6.2]].map(z=>de(z[0],z[1],2.2)).sort((a,b)=>b[0]-a[0])[0];fondoS('dia',canta(.25)&&ph<2&&!LV?w*[.34,.24][ph]*(seat?.55:1):0,1,q,1.1);fondoS('noche',ph>1?w*[0,0,.35,.6][ph]:0,1,q,.8);fondoS('calle',w*[.5,.55,.35,.14][ph]+.02,1,q,.8);
  const[h,hp]=de(-1.8,7.7,1);fondoS('nevera',h>.12?h*.5:0,1,hp);const[l,lp]=de(1.3,.35,.6);fondoS('reloj',l>.2?l*.22:0,1,lp);
  // mientras transmites, tus manos en el teclado y el mouse
  if(LV&&!LV.pause&&!MG.on&&(tecT-=.25)<0){tecT=azar(.5,2.6);if(Math.random()<.72)for(let i=0,t=0,n=2+Math.random()*7|0;i<n;i++,t+=azar(.07,.2))tecla(.16,t);else clic(.16)}}
 setInterval(ambiente,250);
-let pasosN=0;window.__son=()=>({st:ac?.state,buf:Object.keys(BUF).length,fon:Object.fromEntries(Object.entries(FSON).map(([k,f])=>[k,+f.g.gain.value.toFixed(3)])),g:ac&&{fx:gE.gain.value,am:gA.gain.value,mu:mg.gain.value},pasos:pasosN});// para las pruebas
+let pasosN=0;window.__son=()=>({st:ac?.state,buf:Object.keys(BUF).length,fon:Object.fromEntries(Object.entries(FSON).map(([k,f])=>[k,+f.g.gain.value.toFixed(3)])),g:ac&&{fx:gE.gain.value,am:gA.gain.value,mu:mg.gain.value},pasos:pasosN,canta});// para las pruebas
 // pisadas: una por cada vaivén de la caminata; el baño tiene baldosas
 function pisa(){const y=window.MUNDO?.yo;if(!y||!VOL.fx)return;const n=Math.floor(y.paso*.8/Math.PI);if(n===pasoN)return;const v=Math.hypot(y.vx,y.vz);pasoN=n;if(v<.45||MUNDO.sentado)return;const b=y.x>.95&&y.z>4.1&&y.z<6.6;pasosN++;toca(uno(b?'baldosa':'paso',4),{v:azar(.3,.42)*Math.min(1,.5+v/4),r:azar(.92,1.08),p:n%2?.12:-.12,e:.7})}
 function note(f,t,d,v,ty='triangle',o,f2){const a=ac.createOscillator(),g=ac.createGain();a.type=ty;a.frequency.setValueAtTime(f,t);if(f2)a.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0008,t+d);a.connect(g).connect(o||sfB);a.start(t);a.stop(t+d+.05)}

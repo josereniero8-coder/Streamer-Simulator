@@ -17,7 +17,7 @@ H3={f:hashlib.md5(open(O+'/3d/'+f,'rb').read()).hexdigest()[:6] for f in L3}
 # lo más pesado del cuarto empieza a bajar enseguida, sin esperar al código
 r('</title>','</title>'+''.join('<link rel="preload" as="fetch" crossorigin href="3d/%s?%s">'%(f,H3[f]) for f in('pas.glb','c0.glb','calle.bin')))
 r('</head><body>','''<style>html:has(#carga),html:has(#carga) body{background:#16339a!important}</style>
-<script>window.VER="46";window.H3=%s;
+<script>window.VER="47";window.H3=%s;
 // iPhone como app: iOS informa mal el alto; el juego usa la pantalla completa
 if(navigator.standalone===true||/iPhone/.test(navigator.userAgent)&&matchMedia("(display-mode:standalone)").matches)document.documentElement.classList.add("ios")
 </script></head><body>'''%json.dumps(H3,separators=(',',':')))
