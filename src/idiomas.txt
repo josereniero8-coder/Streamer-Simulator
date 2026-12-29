@@ -1993,3 +1993,7 @@ Mouse|Mouse|Mouse|Souris
 Monitor|Monitor|Monitor|Écran
 Bajé los gráficos para que el juego vaya más fluido|Graphics lowered so the game runs more smoothly|Baixei os gráficos para o jogo rodar mais liso|Graphismes baissés pour que le jeu soit plus fluide
 Recomendado para tu teléfono: {0}. Así irá más fluido.|Recommended for your phone: {0}. It will run more smoothly.|Recomendado para o seu celular: {0}. Vai rodar mais liso.|Recommandé pour ton téléphone : {0}. Ce sera plus fluide.
+¡Hola! Tú alquilaste el 3B, ¿verdad?|Hi! You're the one who rented 3B, right?|Oi! Você alugou o 3B, certo?|Bonjour ! C'est toi qui as loué le 3B, non ?
+Esta es tu llave. El primer mes ya está pagado.|Here's your key. The first month is already paid.|Esta é a sua chave. O primeiro mês já está pago.|Voici ta clé. Le premier mois est déjà payé.
+Tus cajas te esperan en el cuarto. ¡Suerte!|Your boxes are waiting in the bedroom. Good luck!|Suas caixas estão esperando no quarto. Boa sorte!|Tes cartons t'attendent dans la chambre. Bonne chance !
+Saltar|Skip|Pular|Passer
