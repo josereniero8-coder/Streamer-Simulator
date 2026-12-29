@@ -14,8 +14,8 @@ const potG=()=>{if(!/Android/.test(navigator.userAgent))return 2;let n='';try{co
  return(navigator.deviceMemory||8)<4||(navigator.hardwareConcurrency||8)<7?0:1};
 const POT=potG(),GRN=['Bajos','Medios','Altos','Ultra'],GRDP=[1,1.5,2,2.5],/* hasta dónde puede bajar la resolución */GRMN=[.75,.9,1,1.25],GR0=()=>{const n=+(localStorage.getItem('graf')??-1);return n>=0&&n<4?n:POT};let NGR=GR0();const dpG=()=>Math.min(GRDP[NGR],devicePixelRatio||1);
 function grafi(n,solo){NGR=clamp(n|0,0,3);if(!solo)try{localStorage.setItem('graf',NGR)}catch{}DP3=dpG();RIT=ritmo();if(GO&&window.MUNDO){MUNDO.nivel(NGR);MUNDO.talla(RO.W,RO.H,DP3)}}
-// l: cuadros medidos, s: cuadros que se saltan, de: cómo iba antes de bajar, pr/esp/su: cuándo probar a subir, mal: veces que no alcanzó
-const ritmo=()=>({l:[],tt:0,s:30,de:null,no:0,ok:0,mal:0,pr:0,esp:2e4,su:-1e9,fin:0});let RIT=ritmo();
+// l: cuadros medidos, s: cuadros que se saltan, de: cómo iba antes de bajar, pr/esp/su: cuándo probar a subir, mal: veces que no alcanzó, sub: subidas (dos como mucho, para que no ande cambiando)
+const ritmo=()=>({l:[],tt:0,sub:0,s:30,de:null,no:0,ok:0,mal:0,pr:0,esp:2e4,su:-1e9,fin:0});let RIT=ritmo();
 let MOVB=localStorage.getItem('mov')==='0'?0:1;let GO=0,DP3=dpG(),ES3='',M3p=Promise.resolve();
 for(const e of['resize','orientationchange','pageshow'])addEventListener(e,()=>{medir();for(const t of[250,700,1500])setTimeout(medir,t)});
 const anchoP=()=>Math.min(390,Math.max(300,RO.W*.42))+RO.sr;
@@ -117,4 +117,4 @@ function calidad3(dt,now){const r=RIT;if(!GO||!M3())return;
   // ni así alcanza: un nivel menos, salvo que lo hayas vuelto a elegir tú
   if(m>.031&&!r.de&&(r.mal+=m>.05?2:1)>3)baja();
   return}
- r.mal=0;if(m<.0175&&DP3<dpG()-.01&&++r.ok>9&&now>r.pr){r.ok=0;r.su=now;pon(Math.min(dpG(),Math.round(DP3*1.12*20)/20))}}
+ r.mal=0;if(m<.0175&&DP3<dpG()-.01&&r.sub<2&&++r.ok>9&&now>r.pr){r.ok=0;r.sub++;r.su=now;pon(Math.min(dpG(),Math.round(DP3*1.12*20)/20))}}

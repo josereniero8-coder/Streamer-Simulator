@@ -347,7 +347,9 @@ function paso(dt,t,ver){reloj=t;if(!listo||!ACT)return;mover(dt);const c=mirar()
  UT.value=t%600;camara(dt);{const c=!!(fijo||cine||MEN||ED.on);if(YOP.sigue(YO,CAM.position.y,t,dt,!c&&YO.z>3.9,!c&&QQ.som&&YO.z<4.3)&&!(cuadro=(cuadro+1)%2))sucio=Math.max(sucio,1);if(YOP.vs!==YOP.s.visible){YOP.vs=YOP.s.visible;sucio=2}}part(dt);edita();apunta();/* las sombras solo se rehacen cuando algo se movió */if((ED.id||ACT.anim.length)&&!(cuadro=(cuadro+1)%3))sucio=1;else if(ED.ul!==ED.id)sucio=2;ED.ul=ED.id;if(ver!==false){pinta(CAM)}}
 // hojas en la calle
 let TH=1;function part(dt){if(!NUB)return;if(!CALMA&&!fijo){if(CALLE&&ACT.fase<3&&(TH-=dt)<0){TH=.7+Math.random()*1.6;const p=[[-19.6,1.9,8],[-20.4,1.6,-6.2],[-6.4,1.2,-6.6],[-6.5,1.2,8]][Math.random()*4|0];NUB.hoja(p[0]+Math.random()*2-1,p[1]+Math.random(),p[2]+Math.random()*3-1.5)}}NUB.paso(dt,[1,.95,.28,.12][ACT?.fase|0])}
-function talla(w,h,dpr){if(NUB)NUB.px.value=h*dpr*1.07;UR.uPx.value=h*dpr;W=w;H=h;R.setPixelRatio(dpr);R.setSize(w,h,false);CAM.aspect=w/h;fov=w/h>1.9?50:56;CAM.fov=fov;CAM.updateProjectionMatrix()}
+let tamV='';function talla(w,h,dpr){const k=w+' '+h+' '+dpr;if(k===tamV)return;tamV=k;if(NUB)NUB.px.value=h*dpr*1.07;UR.uPx.value=h*dpr;W=w;H=h;R.setPixelRatio(dpr);R.setSize(w,h,false);CAM.aspect=w/h;fov=w/h>1.9?50:56;CAM.fov=fov;CAM.updateProjectionMatrix();
+ // cambiar el tamaño borra la imagen: se vuelve a dibujar en el momento o se vería un cuadro negro
+ if(listo&&ACT){camara(0);pinta(CAM)}}
 // nivel de gráficos: 0 bajos, 1 medios, 2 altos, 3 ultra
 function nivel(n){DT.uDk.value=n>0?1:0;const a=QQ;NV=cl(n|0,0,3);QQ=NIV[NV];if(!KEY)return;for(const[l,m]of[[SOL,QQ.sol],[KEY,QQ.key]])if(l.shadow.mapSize.x!==m){l.shadow.map?.dispose();l.shadow.map=null;l.shadow.mapSize.set(m,m)}sucio=3;if(VID)VID.visible=!!QQ.vid;if(!QQ.post)sueltaPost();if(!QQ.piso)sueltaPiso();const L=CASA;L?.esp?.getRenderTarget().setSize(QQ.esp,QQ.esp);if(CALLE?.f!==undefined)calle(CALLE.f).catch(()=>{});else if(AS?.f!==undefined)astro(AS.f)}
 // primero los objetos cercanos y al final paredes, calle y cielo: lo tapado casi no se calcula
