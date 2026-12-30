@@ -2,7 +2,7 @@
 // lo que aparece con el avance: id, condición, nombre, cómo se consigue, dónde se ve
 const UNL=[['mas',()=>S.m>1,'Más actividades','Llega al día 2','act'],['top',()=>S.fol>=30,'Ranking','Llega a 30 seguidores','gente:top'],['neg',()=>S.lvl>0||S.fol>=300,'Negocio','Hazte afiliado','canal:negocio'],['eq',()=>S.fol>=300,'Equipo','Llega a 300 seguidores','canal:negocio'],['copa',()=>S.fol>=100,'Torneos','Llega a 100 seguidores','act'],['marca',()=>S.fol>=500,'Tu marca','Llega a 500 seguidores','canal:negocio']];
 const un=k=>S.un.includes(k),nuevo=w=>S.nu.some(n=>n===w||n.startsWith(w+':'));
-function unlock(){for(const[k,f,n,,w]of UNL)if(!un(k)&&f()){S.un.push(k);marca(w);S.nk=[...(S.nk||[]),k];log(`Desbloqueé algo nuevo: ${n.toLowerCase()}.`,'ok');aviso(`Desbloqueaste: ${n}`,'nw')}}
+function unlock(){for(const[k,f,n,,w]of UNL)if(!un(k)&&f()){S.un.push(k);marca(w);S.nk=[...(S.nk||[]),k];log(`Desbloqueé algo nuevo: ${n.toLowerCase()}.`,'ok');aviso(w==='act'&&M3()?`Desbloqueaste: ${n}. Sal por la puerta de la cocina`:`Desbloqueaste: ${n}`,'nw')}}
 const marca=w=>{if(!S.nu.includes(w))S.nu.push(w)},punto=c=>c?'<i class="pto" title="Hay algo nuevo"></i>':'',
  tagN=k=>S.nk?.includes(k)?'<em class="nuevo">Nuevo</em>':'',
  // cosas que esperan un toque: cobrar una meta o pedir el ascenso

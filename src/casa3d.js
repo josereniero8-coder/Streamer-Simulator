@@ -21,7 +21,7 @@ for(const e of['resize','orientationchange','pageshow'])addEventListener(e,()=>{
 const anchoP=()=>Math.min(390,Math.max(300,RO.W*.42))+RO.sr;
 // dónde queda el monitor cuando te sientas: q según lo que tapa la pantalla
 // los menús se ven dentro del monitor: la imagen del monitor llena la pantalla y el panel va justo encima
-let LADO=0;const enMon=t=>!!t&&!!M3()&&t!=='vida'&&t!=='ajus'&&!(t==='act'&&LADO);
+let LADO=0;const enMon=t=>!!t&&!!M3()&&t!=='vida'&&t!=='ajus'&&t!=='act';
 const poseP=()=>{const a=Math.max(RO.sl,RO.sr)+6;return{w:(RO.W-a*2)/RO.W*(S.T.mon>2?.885:1),h:.935,x:.5,y:.5}};
 function pantallaMon(){ponFon();const c=M3()?.caja(poseP()),s=$('#rot').style;if(!c)return;const e=clamp(c.h/560,.62,1);/* el escritorio se arma a unos 560 px de alto y se reduce al tamaño del monitor */for(const[k,v]of[['x',c.x],['y',c.y],['w',c.w/e],['h',c.h/e]])s.setProperty('--m'+k,v.toFixed(1)+'px');s.setProperty('--me',e.toFixed(4));s.setProperty('--rw',c.w.toFixed(1)+'px');s.setProperty('--rh',c.h.toFixed(1)+'px');FILAS=Math.max(1,Math.floor((c.h/e-64)/92));$('#app').classList.toggle('ancho',c.w/e>900);$('#app').classList.toggle('ultra',c.w/c.h>2.2);s.setProperty('--mr',S.T.mon?'4px':Math.round(c.h/e*.045)+'px')}
 function encuadre(){const M=M3();if(!M)return;if(M.sentado){M.sentar(poseP(),.01);pantallaMon()}M.corre(MEN?-RO.W*.2:tab&&!M.sentado?anchoP()/2:0)}

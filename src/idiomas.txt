@@ -784,6 +784,7 @@ Tu marca|Your brand|Sua marca|Ta marque
 Llega a 500 seguidores|Reach 500 followers|Chegue a 500 seguidores|Atteins 500 followers
 Desbloqueé algo nuevo: {0}.|I unlocked something new: {0}.|Desbloqueei algo novo: {0}.|J'ai débloqué du nouveau : {0}.
 Desbloqueaste: {0}|You unlocked: {0}|Você desbloqueou: {0}|Débloqué : {0}
+Desbloqueaste: {0}. Sal por la puerta de la cocina|You unlocked: {0}. Go out the kitchen door|Você desbloqueou: {0}. Saia pela porta da cozinha|Débloqué : {0}. Sors par la porte de la cuisine
 Hay algo nuevo|There's something new|Tem novidade|Il y a du nouveau
 Nuevo|New|Novo|Nouveau
 Logros: {0} más|Achievements: {0} more|Conquistas: mais {0}|Succès : {0} de plus
@@ -1031,7 +1032,6 @@ Se descontó de tu cuenta|Taken from your account|Descontada da sua conta|Préle
 Venció sin pagar|Expired unpaid|Venceu sem pagar|Expirée sans paiement
 Mensaje de bienvenida|Welcome message|Mensagem de boas-vindas|Message de bienvenue
 No tienes correos.|You have no mail.|Você não tem e-mails.|Tu n'as aucun mail.
-DÍA|DAY|DIA|JOUR
 Cabaña nevada|Snowy cabin|Cabana na neve|Chalet enneigé
 Chimenea y silencio para grabar|Fireplace and silence for recording|Lareira e silêncio para gravar|Cheminée et silence pour enregistrer
 Loft del centro|Downtown loft|Loft do centro|Loft du centre-ville
@@ -1241,8 +1241,6 @@ Tienda|Shop|Loja|Boutique
 Toca lo que quieras mejorar|Tap what you want to upgrade|Toque no que quer melhorar|Touche ce que tu veux améliorer
 Instala juegos para transmitir|Install games to stream|Instale jogos para transmitir|Installe des jeux à streamer
 Más amigos, más público|More friends, more viewers|Mais amigos, mais público|Plus d'amis, plus de public
-Agenda|Planner|Agenda|Agenda
-Elige qué hacer con tu día|Pick what to do with your day|Escolha o que fazer com seu dia|Choisis quoi faire de ta journée
 Fondos|Wallpapers|Fundos|Fonds
 Toca uno para ponerlo|Tap one to set it|Toque em um para usar|Touche un fond pour l'utiliser
 Diario|Diary|Diário|Journal
