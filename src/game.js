@@ -284,6 +284,9 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.1,(now-T0)/1
  if(!LV)return;
  if(now-pt>Math.max(low?33:0,MG.on?60:0,[41,33,33,16,16][stream().i])-4){pt=now;draw(CALM?2:t)}tick(dt,t)}
 addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden){save();if(ac)ac.suspend().catch(()=>{})}else if(ac)audio()});
+// en la web: al volver al juego (o si abrió con una copia guardada) mira si hay algo nuevo publicado y ofrece recargar. VH es la huella de esta copia; sw.js trae la de la última
+let nvT=-1e9;async function hayNueva(){if(!window.VH||window.APK||document.hidden||$('#nuv')||performance.now()-nvT<6e4)return;nvT=performance.now();try{const r=await fetch('sw.js',{cache:'no-store'}),v=r.ok&&/"streamer-(\w+)"/.exec(await r.text())?.[1];if(!v||v===VH||$('#nuv'))return;const b=document.createElement('button');b.id='nuv';b.innerHTML='Hay una versión nueva <b>Actualizar</b>';b.onclick=()=>{save();location.reload()};document.body.append(b)}catch{}}
+document.addEventListener('visibilitychange',hayNueva);addEventListener('pageshow',e=>{if(e.persisted)hayNueva()});setTimeout(hayNueva,2e4);setInterval(hayNueva,9e5);
 carga0();
 medir();hud();const P3=arranca();requestAnimationFrame(frame);
 // pantalla de carga: el juego aparece cuando sus imágenes están listas

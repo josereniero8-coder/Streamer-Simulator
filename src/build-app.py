@@ -17,7 +17,7 @@ H3={f:hashlib.md5(open(O+'/3d/'+f,'rb').read()).hexdigest()[:6] for f in L3}
 # lo más pesado del cuarto empieza a bajar enseguida, sin esperar al código
 r('</title>','</title>'+''.join('<link rel="preload" as="fetch" crossorigin href="3d/%s?%s">'%(f,H3[f]) for f in('pas.glb','c0.glb','calle.bin')))
 r('</head><body>','''<style>html:has(#carga),html:has(#carga) body{background:#16339a!important}</style>
-<script>window.VER="48";window.H3=%s;
+<script>window.VER="48";window.VH="@VH@";window.H3=%s;
 // iPhone como app: iOS informa mal el alto; el juego usa la pantalla completa
 if(navigator.standalone===true||/iPhone/.test(navigator.userAgent)&&matchMedia("(display-mode:standalone)").matches)document.documentElement.classList.add("ios")
 </script></head><body>'''%json.dumps(H3,separators=(',',':')))
@@ -27,13 +27,13 @@ LN={l:hashlib.md5(open(O+'/lang/%s.js'%l,'rb').read()).hexdigest()[:6] for l in(
 r('var IDIO=','var LH=%s,IDIO='%json.dumps(LN,separators=(',',':')))
 r('</body></html>','<script>if("serviceWorker"in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("sw.js").catch(()=>{});navigator.storage?.persist?.();screen.orientation?.lock?.("landscape").catch(()=>{});'
  '/* con el juego ya abierto, guarda los modelos que faltan para jugar sin internet */addEventListener("load",()=>setTimeout(async()=>{if(!navigator.serviceWorker?.controller||navigator.connection?.saveData)return;const c=await caches.open("streamer-3d"),ya=performance.getEntriesByType("resource").map(r=>r.name).join();/* primero lo que ya usa tu cuarto */for(const f of Object.keys(H3).sort((x,y)=>ya.includes("/3d/"+y)-ya.includes("/3d/"+x))){while(document.querySelector("#live.on"))await new Promise(r=>setTimeout(r,3e3));const u="3d/"+f+"?"+H3[f];if(!await c.match(u))try{await fetch(u)}catch{return}await new Promise(r=>setTimeout(r,60))}},2e4))</script></body></html>')
-open(O+'/index.html','w').write(s)
 open(O+'/manifest.webmanifest','w').write('{"name":"Simulador de Streamer","short_name":"Streamer","lang":"es","id":"./","start_url":"./","scope":"./","display":"standalone","orientation":"landscape","background_color":"#16339a","theme_color":"#16339a","icons":[{"src":"icon-192.png?v=14","sizes":"192x192","type":"image/png"},{"src":"icon-512.png?v=14","sizes":"512x512","type":"image/png"},{"src":"icon-512.png?v=14","sizes":"512x512","type":"image/png","purpose":"maskable"}]}')
 I=sorted(f for f in os.listdir(O+'/img') if f.endswith('.webp'))
 h=hashlib.md5(s.encode())
 for f in I:h.update(open(O+'/img/'+f,'rb').read())
 LB='lib/mundo.js?'+hashlib.md5(open(O+'/lib/mundo.js','rb').read()).hexdigest()[:6]
 v=h.hexdigest()[:8]
+open(O+'/index.html','w').write(s.replace('@VH@',v)) # la copia sabe su propia huella: así nota si hay una más nueva
 open(O+'/sw.js','w').write('''const V="streamer-%s",F=["./","manifest.webmanifest","fredoka.woff2","caveat.woff2","icon-180.png","icon-192.png","icon-512.png","%s",%s],M=%s;
 addEventListener("install",e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>skipWaiting())));
 addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("streamer-")&&x!==V&&x!=="streamer-3d").map(x=>caches.delete(x)))).then(()=>caches.open("streamer-3d")).then(async c=>{const ok=new Set(M.map(u=>new URL(u,registration.scope).href));for(const r of await c.keys())if(!ok.has(r.url))await c.delete(r)}).then(()=>clients.claim())));

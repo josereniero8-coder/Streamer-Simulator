@@ -1913,3 +1913,5 @@ Invencible|Unbeatable|Invencível|Imbattable
 Ya tienes 8 amigos|You already have 8 friends|Você já tem 8 amigos|Tu as déjà 8 amis
 Me acosté temprano y descansé bien.|I went to bed early and rested well.|Fui dormir cedo e descansei bem.|Je me suis couché tôt et je me suis bien reposé.
 Duerme más temprano para recuperarte|Go to bed earlier to recover|Durma mais cedo para se recuperar|Couche-toi plus tôt pour récupérer
+Hay una versión nueva|There's a new version|Há uma versão nova|Nouvelle version disponible
+Actualizar|Update|Atualizar|Actualiser
