@@ -5,10 +5,11 @@ La página lista está en la raíz (`index.html`, `sw.js`, `manifest.webmanifest
 - `data.js`: artículos, juegos y metas
 - `items.js`, `art.js`, `paint.js`: dibujos, personajes y escenas
 - `mini.js`: los trece minijuegos
-- `story.js`: historias con consecuencias, premios, torneos, equipo, marca, logros y primeros pasos
+- `story.js`: historias con consecuencias, premios, equipo, marca, logros y primeros pasos
 - `sound.js`: efectos y música
 - `game.js`, `orden.js`: reglas y pantallas
 - `mundo.js`: el mundo 3D (three.js), empaquetado en `lib/mundo.js`
+- `abre.js`: la heladera y las cortinas, que se abren y se cierran
 - `efectos.js`: reflejos, destellos, sombras de contacto, desenfoque de movimiento, partículas y la persona que se ve en el espejo. Los cuatro niveles de gráficos están en `NIV`
 - `casa3d.js`: une las reglas con el mundo: caminar, sentarse, dormir, cajas
 - `pc.js`, `correo.js`, `logos.js`: la PC, sus apps y sus logos
