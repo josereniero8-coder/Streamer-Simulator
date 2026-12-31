@@ -21,7 +21,8 @@ if 'm' in QUE:
         AC.append(d);return len(AC)-1
     def malla(n,p,nr,f,uv=None,lm=None,c=None,la=None):
         u=np.unique(f);r=np.zeros(len(p),np.int64);r[u]=np.arange(len(u));g=lambda a:a[u];p=g(p)
-        at=dict(POSITION=acc(np.stack([p[:,0],p[:,2],-p[:,1]],1).astype(np.float32),5126,'VEC3',1));q=g(nr);at['NORMAL']=acc(np.stack([q[:,0],q[:,2],-q[:,1]],1).astype(np.float32),5126,'VEC3')
+        at=dict(POSITION=acc(np.stack([p[:,0],p[:,2],-p[:,1]],1).astype(np.float32),5126,'VEC3',1))
+        if nr is not None:q=g(nr);at['NORMAL']=acc(np.stack([q[:,0],q[:,2],-q[:,1]],1).astype(np.float32),5126,'VEC3')
         if uv is not None:
             uv=np.array(uv,np.float32)
             if n not in('z_vid','z_lejos'):uv[:,1]=1-uv[:,1] # glTF cuenta desde arriba
@@ -34,7 +35,7 @@ if 'm' in QUE:
     q=np.load(OUT+'/p.npz');N=list(q['N']);F=q['f'];fn=np.cross(q['p'][F[:,1]]-q['p'][F[:,0]],q['p'][F[:,2]]-q['p'][F[:,0]]);nr=np.zeros_like(q['p'])
     for i in range(3):nr[F[:,i]]=fn/np.maximum(1e-9,np.linalg.norm(fn,axis=1,keepdims=True))
     c=kc(q['c']);c[:,3]=0
-    for i,n in enumerate(N):malla('p_'+n,q['p'],nr,F[q['m']==i],q['u'],q['l'],c)
+    for i,n in enumerate(N):malla('p_'+n,q['p'],None,F[q['m']==i],q['u'],q['l'],c)
     z=np.load(OUT+'/z.npz');N=list(z['N']);F=z['f'];v=[np.load(f'{OUT}/v{k}.npy') for k in range(5)];iv=np.unique(F[(z['m']==N.index('ver'))&(z['n'][F[:,0],2]>.9)][:,0])
     # arriba del cordón: el borde que queda bajo la vereda toma la luz del borde de afuera
     for q in v:
@@ -48,7 +49,7 @@ if 'm' in QUE:
         if n=='lejos':C=np.clip(c,0,1)
         # por zonas, para no dibujar lo que la ventana no deja ver: esquina, los dos lados de la calle y tres tramos de avenida
         m=z['p'][k].mean(1);zo=np.where(m[:,0]>-19.7,np.where(m[:,1]>9.5,1,np.where(m[:,1]<-16.5,2,0)),np.where(m[:,0]>-46,3,np.where(m[:,0]>-85,4,5))) if n!='lejos' else np.zeros(len(k),int)
-        for i in np.unique(zo):malla(f'z_{n}{i or ""}',z['p'],nr,k[zo==i],None if n in('liso','auto') else z['u'],None,C,None if n=='lejos' else la)
+        for i in np.unique(zo):malla(f'z_{n}{i or ""}',z['p'],nr if n in('auto','vid','lejos') else None,k[zo==i],None if n in('liso','auto') else z['u'],None,C,None if n=='lejos' else la)
     # árboles: tronco y hojas, con normales de copa redonda para que la luz sea pareja
     for t in('t0','l0','t1','l1'):
         d=json.load(open(os.environ['ARB']+f'/{t}.json'));H=max(d['l']['p'][1::3])

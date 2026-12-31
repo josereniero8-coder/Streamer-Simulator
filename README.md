@@ -38,7 +38,7 @@ La calle de la ventana es un lugar en 3D a escala real, en el mismo mundo que el
 2. `src/3d/calle.py salida ver` saca vistas de prueba y `calle.py salida hornea` calcula la luz por partes: cielo, sol de mañana, de tarde y de atardecer, y faroles.
 3. `src/3d/calle_arma.py salida` escribe `calle.glb` (después pasa por `opt.mjs`), las texturas `calle-*`, los cielos `cielo-*` y `calle.json`.
 
-`src/calle.js` la dibuja: mezcla las luces según la hora y el clima, y hace los reflejos, la lluvia, los charcos, las gotas del vidrio y los relámpagos. El clima (despejado, nublado, lluvia o tormenta) sale del día del juego con `climaDe`, así que es siempre el mismo para la misma partida.
+`src/calle.js` la dibuja: mezcla las luces según la hora y el clima, y hace los reflejos, la lluvia, los charcos, las gotas del vidrio y los relámpagos. Para que corra en cualquier teléfono, la calle se dibuja una sola vez por hora y clima (`retrata`) y la ventana muestra esa imagen, corregida según dónde estés parado; la lluvia y las gotas siguen vivas. Con `entera=1` se dibuja completa en cada cuadro, que es lo que hará falta para caminar por ella. El clima (despejado, nublado, lluvia o tormenta) sale del día del juego con `climaDe`, así que es siempre el mismo para la misma partida.
 
 Las fachadas, faroles, texturas y cielos son de [Poly Haven](https://polyhaven.com) (CC0). Los autos están modelados en `calle.py`.
 

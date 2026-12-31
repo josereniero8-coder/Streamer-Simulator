@@ -3,7 +3,7 @@ import*as T from'three';
 import{Reflector}from'three/examples/jsm/objects/Reflector.js';
 const V3=T.Vector3;
 // 0 bajos, 1 medios, 2 altos, 3 ultra
-export const NIV=[{sol:1024,key:512,esp:256,hoj:.45,hie:.35},{sol:2048,key:1024,esp:384,hoj:.8,hie:.8},{sol:2048,key:1024,esp:640,hoj:1,hie:1,post:1,piso:.4,som:1},{sol:4096,key:2048,esp:1024,hoj:1,hie:1,post:1,piso:.62,ao:1,som:1,x4:1,vid:1}];
+export const NIV=[{sol:1024,key:512,esp:256,hoj:.45,hie:.35},{sol:2048,key:1024,esp:384,hoj:.8,hie:.8},{sol:2048,key:1024,esp:640,hoj:1,hie:1,post:1,piso:.4,som:1},{sol:2048,key:1024,esp:896,hoj:1,hie:1,post:1,piso:.5,ao:1,som:1,x4:1,vid:1}];
 // ---- reflejo del piso: la escena vista desde abajo, un poco borrosa
 export const PI={uPi:{value:null},uPm:{value:new T.Matrix4},uPk:{value:0}};
 export const PISO=/* glsl */`uniform sampler2D uPi;uniform mat4 uPm;uniform float uPk;
