@@ -207,12 +207,12 @@ async function casa(e){// e: T,V,home,fase,pared,pat,led,plq,tro,cajas
  L.T=e.T;const D=L.d,X=D.W/2,t=e.T,dh=DH[t.desk],mon4=t.mon>2&&dh<.7||t.mon===4,mx=mon4&&t.mon!==4?0:t.mon===4?-.12:t.case?.12:.02,suelo=mon4,cx=t.case?(suelo?-dh-.32:-dh+.21):-dh+.16,v=q=>q+t[q]+(e.V[q]?'b':'');
  const Q=[['desk','desk'+t.desk,[0,0,.34]],['chair','chair'+t.chair,[.18,0,.98],t.chair?200:196],['mon','mon'+t.mon,[mx,DZ,.24],0,MS[t.mon]],['case','case'+t.case,[cx,suelo?0:DZ,suelo?.42:.30],t.case?(suelo?20:12):8],['kb',v('kb'),[mx-.03,DZ,.52]],['mouse',v('mouse'),[mx+.3,DZ,.53],-6,1],['mic',v('mic'),[t.mon===4?mx-.5:dh-.13,DZ,.44],-14],['head',v('head'),[dh-.16,DZ,t.mon===4?.56:.2],-20,.85],['cam',v('cam'),[mx,DZ+TOP[t.mon]*MS[t.mon]/10-.012,.25],0,.8,{sb:0,piso:0}]];
  if(t.light)Q.push(['light','light'+t.light,[suelo?-dh-.92:-dh-.5,0,.4],42,1]);if(t.deck)Q.push(['deck','deck'+t.deck,[mx-.36,DZ,.54],8,.8]);if(t.rug)Q.push(['rug','rug'+t.rug,[0,.004,1.55],0,1.7,{sb:0}]);if(t.plant)Q.push(['plant','plant'+t.plant,[-X+.42,0,.42],0,1.35]);
- if(t.neon)Q.push(['neon','neon'+t.neon,[-Math.min(X-.75,1.15),1.42,.03],0,.95,{sb:0}]);if(t.wall)Q.push(['wall','wall'+t.wall,[t.wall>2?-.13:.12,1.36,.03],0,t.wall>2?.95:.92,{sb:0}]);
+ if(t.neon)Q.push(['neon','neon'+t.neon,[-Math.min(X-.75,1.15),1.42,.03],0,.95,{sb:0}]);if(t.wall)Q.push(['wall','wall'+t.wall,[t.wall>2?-.13:.12,1.36,.03],0,t.wall>2?.95:.92,{sb:0}]);if(t.wall>2)for(let i=0;i<Math.min(e.pan|0,PANS.length);i++)Q.push([PANS[i],'wall3',[-.13,1.36,.03],0,.95,{sb:0}]);
  L.fa=e.falta||[];for(let i=Q.length;i--;)if(L.fa.includes(Q[i][0])||Q[i][0]==='cam'&&L.fa.includes('mon'))Q.splice(i,1);
  const pon=[],ids=new Set;for(const[id,m,p,r,s,o]of Q){ids.add(id);const h=JSON.stringify([m,r,s]);if(!nuevo&&L.cosas[id]?.userData.h===h)continue;pon.push([id,m,p,r,s,o,h])}
 
  // dónde va cada cosa si no la has movido: p piso, m sobre el escritorio, d en el piso pero junto al escritorio, c pegada al monitor, w pared
- const F=L.def,caen=[];for(const[id,,p,ro]of Q)F[id]=id==='desk'||id==='rug'||id==='plant'?{t:'p',x:p[0],z:p[2],a:0}:id==='neon'||id==='wall'?{t:'w',l:0,u:p[0],y:p[1]}:id==='cam'?{t:'c',y:p[1]}:{t:id==='chair'||id==='light'||id==='case'&&suelo?'d':'m',x:p[0],z:p[2]-.34,a:gr(ro||0)};
+ const F=L.def,caen=[];for(const[id,,p,ro]of Q)F[id]=id==='desk'||id==='rug'||id==='plant'?{t:'p',x:p[0],z:p[2],a:0}:PARED.includes(id)?{t:'w',l:0,u:p[0],y:p[1]}:id==='cam'?{t:'c',y:p[1]}:{t:id==='chair'||id==='light'||id==='case'&&suelo?'d':'m',x:p[0],z:p[2]-.34,a:gr(ro||0)};
  await Promise.all(pon.map(q=>modelo(q[1])));if(yo!==quien)return;
  for(const id in L.cosas)if(!ids.has(id)&&id!=='plq'&&!id.startsWith('_'))L.quita(id);
  for(const[id,m,p,r,s,o,h]of pon){const antes=!nuevo&&CASA===L&&listo,g=await L.pon(id,m,p,r||0,s||1,o||{});g.userData.h=h;if(antes)caen.push(g)}
@@ -227,7 +227,7 @@ async function casa(e){// e: T,V,home,fase,pared,pat,led,plq,tro,cajas
  if(t.light&&!L.cosas.light.userData.br){const n=t.light-1,m=brillo([1.6,1.9,2.1][n],[1.6,1.9,1.7][n],'#ffe9c8',[.24,.27,.31][n]);m.position.set(0,[1.46,1.52,1.55][n],n>1?0:-.055);L.cosas.light.children[0].add(m);L.cosas.light.traverse(o=>{if(o.isMesh&&o.material.emissiveMap){o.material.emissiveIntensity=2.6;o.material.toneMapped=false}});L.cosas.light.userData.br=1}
  premios(L,e);brilla(L);llaves(L);
  L.zona('cortina','',-2.12,-1.92,.5,2.1,.24,2.16,[-1.3,1.35],[-2,1.25,1.2]);L.zona('heladera','',-1.6,-1.44,.8,1.83,7.63,8.31,[-.62,7.62],[-1.75,1.3,7.95]);L.zona('congela','',-1.6,-1.44,.04,.79,7.63,8.31,[-.62,7.62],[-1.75,.62,7.95]);
- L.pos=e.pos||{};acomoda(L);zonas3(L);await cajas(L,e);if(yo!==quien)return;zonas3(L);for(const g of caen)cae(L,g);
+ L.pos=e.pos||{};acomoda(L);cuelga(L);zonas3(L);await cajas(L,e);if(yo!==quien)return;zonas3(L);for(const g of caen)cae(L,g);
  if(L.nv||nuevo){L.nv=0;L.envT=L.ambiente([0,1.3,Math.min(2,D.D/2)])}
  rayos(L);if(e.look)YOP.viste(e.look).catch(x=>console.warn('persona',x));
  if(CASA&&CASA!==L)ES.remove(CASA.g);const otra=CASA!==L;CASA=L;E=e;if(ACT!==L)entrar(L);else{ES.environment=L.envT;focos()}luzC([...FON]);rotula();if(otra)nace()}
@@ -259,7 +259,7 @@ async function cajas(L,e){await document.fonts?.load('600 92px Caveat','Aa').cat
    const[x,z]=[q.m.position.x,q.m.position.z],h=.343*q.m.scale.x+.14;FLE.position.set(x,h,z);g.add(FLE);L.anim.push(t=>{if(FLE.parent!==g)return false;FLE.visible=!MEN&&!FIL;FLE.position.y=h+(CALMA?0:.06*Math.sin(t*4.2));FLE.scale.setScalar(Math.max(1,Math.min(2,CAM.position.distanceTo(FLE.position)*.3)));return g.parent===L.g})}}}
 let FLE=null;
 // ===== ACOMODAR =====
-const MESA=['mon','kb','mouse','mic','head','deck','case'],PARED=['neon','wall','plq'],GRANDE=['desk',...MV],ENPISO=['desk','chair','rug','plant','case','light',...MV],PI2=Math.PI/2;
+const MESA=['mon','kb','mouse','mic','head','deck','case'],PANS=Array.from({length:11},(_,i)=>'pan'+(i+2)),PARED=['neon','wall','plq',...PANS],GRANDE=['desk',...MV],ENPISO=['desk','chair','rug','plant','case','light',...MV],PI2=Math.PI/2;
 // lo guardado antes de que el giro incluyera el del modelo no trae r: se le suma y todo queda como estaba
 const sitio=(L,id)=>{const q=L.pos[id];return!q||q.t==='m'&&!MESA.includes(id)?L.def[id]:q.r||q.t==='w'?q:{...q,a:(q.a||0)+(L.cosa(id).userData.giro||0)}};
 // la forma de cada objeto en capas de 4 cm [x0,x1,y0,y1,z0,z1]: así choca solo lo que se ve. cu es la caja sin el cable apoyado en la mesa
@@ -302,14 +302,20 @@ function zonas3(L,sin){const D=L.d;L.dyn=(L.cj||[]).map(c=>c.r);/* al caminar cu
 // ¿sigue en su lugar de fábrica? Ahí algunas cosas ya se tocan (la mesita y la cama, la planta y el aro) y se tienen que poder devolver
 const fabrica=(L,i)=>{const d=L.def[i],q=L.lg[i],g=L.cosa(i).position,k=L.lg.desk,K=L.def.desk;if(d.t==='m')return q.t==='m'&&Math.hypot(q.x-d.x,q.z-d.z)<.05;let x=d.x,z=d.z;if(d.t==='d'){if(k.a||Math.hypot(k.x-K.x,k.z-K.z)>.02)return false;x+=k.x;z+=k.z}return Math.hypot(g.x-x,g.z-z)<.12};
 // ¿cabe ahí? devuelve por qué no
-function pega(L,id){const D=L.d,q=L.lg[id],HAY='Ya hay algo ahí',ya=i=>fabrica(L,id)&&fabrica(L,i);
- if(q.t==='w'){const R=i=>{const b=L.cosa(i).userData.caja,g=L.lg[i],[m,n]=ancho(b,g.l);return[g.u+m,g.u+n,g.y+b.min.y,g.y+b.max.y]},r=R(id);if(q.l===1&&toca2(r,[.3,2.1,.6,2.2])>.004)return'La ventana estorba';if(q.l===3&&toca2(r,[D.p-.55,D.p+.55,0,2.2])>.004)return'La puerta estorba';for(const i of PARED)if(i!==id&&L.cosas[i]&&L.lg[i].l===q.l){const o=R(i);if(Math.min(r[1],o[1])-Math.max(r[0],o[0])>.01&&Math.min(r[3],o[3])-Math.max(r[2],o[2])>.01)return HAY}return''}
+function pega(L,id,sin=[]){const D=L.d,q=L.lg[id],HAY='Ya hay algo ahí',ya=i=>fabrica(L,id)&&fabrica(L,i);
+ if(q.t==='w'){const R=i=>{const b=L.cosa(i).userData.caja,g=L.lg[i],[m,n]=ancho(b,g.l);return[g.u+m,g.u+n,g.y+b.min.y,g.y+b.max.y]},r=R(id);if(q.l===1&&toca2(r,[.3,2.1,.6,2.2])>.004)return'La ventana estorba';if(q.l===3&&toca2(r,[D.p-.55,D.p+.55,0,2.2])>.004)return'La puerta estorba';for(const i of PARED)if(i!==id&&!sin.includes(i)&&L.cosas[i]&&L.lg[i].l===q.l){const o=R(i);if(Math.min(r[1],o[1])-Math.max(r[0],o[0])>.01&&Math.min(r[3],o[3])-Math.max(r[2],o[2])>.01)return HAY}return''}
  const yo=ocupa(L,id,0);if(q.t==='m'){for(const i of MESA)if(i!==id&&L.cosas[i]&&L.lg[i].t==='m'&&choque(yo,ocupa(L,i),.012)&&!ya(i))return HAY;return''}
  if(id==='rug')return'';if(choque(yo,piso([D.p-.5,D.p+.5,D.D-.75,D.D]),.01))return'Tapa la puerta';if((L.cj||[]).some(c=>choque(yo,piso(c.r,.4),.02)))return'Hay una caja ahí';
  for(const i of ENPISO)if(i!==id&&i!=='rug'&&enPiso(L,i)&&!(L.lg[i].t==='d'&&id==='desk')&&choque(ocupa(L,id,i==='chair'),ocupa(L,i,id==='chair'),.015)&&!ya(i))return HAY;
  // delante del escritorio tiene que haber sitio para sentarse
  {const k=L.lg.desk,E=[];for(const[u,v]of[[-.3,.45],[.3,.95]]){const[a,b]=rota(u,v,k.a);E.push([k.x+a,k.z+b])}const f=[Math.min(E[0][0],E[1][0]),Math.max(E[0][0],E[1][0]),Math.min(E[0][1],E[1][1]),Math.max(E[0][1],E[1][1])];if(f[0]<-D.W/2-.01||f[1]>D.W/2+.01||f[2]<-.01||f[3]>D.D+.01)return'No queda sitio para sentarte';for(const i of ENPISO)if(i!=='rug'&&i!=='chair'&&i!=='desk'&&enPiso(L,i)&&choque(piso(f,1.3),ocupa(L,i),.08))return'No queda sitio para sentarte'}
  return''}
+// a cada bloque de paneles nuevo le busca un lugar libre: primero pegado a otro, después donde haya pared a la vista, y se lo guarda
+function cuelga(L){const D=L.d,X=D.W/2,Q=[];for(const id of PANS){if(!L.cosas[id]||L.pos[id])continue;const b=L.cosas[id].userData.caja,w=b.max.x-b.min.x,h=b.max.y-b.min.y,P=['wall',...PANS].filter(i=>i!==id&&L.cosas[i]&&!Q.includes(i)&&(i==='wall'||L.pos[i])).map(i=>L.lg[i]),C=P.flatMap(p=>[[w,0],[-w,0],[0,h],[0,-h]].map(([u,y])=>({t:'w',l:p.l,u:p.u+u,y:p.y+y})));
+  for(const y of[1.36,.42])for(const l of[0,2,3,1])for(let u=l%3?0:-X;u<=(l%3?D.D:X);u+=.1)C.push({t:'w',l,u,y});
+  // los que todavía no tienen lugar no estorban
+  const sin=PANS.filter(i=>i!==id&&!L.pos[i]),alza=i=>{const o=ocupa(L,i),y=L.cosa(i).position.y;return{...o,p:o.p.map(p=>[p[0],p[1],p[2]+y,p[3]+y,p[4],p[5]])}},va=(q,todo)=>{const e=encaja(L,id,q);if(Math.abs(e.u-q.u)+Math.abs(e.y-q.y)>.06)return false;pone(L,id,e);if(pega(L,id,sin)||e.l===3&&Math.abs(e.u+.24)<w/2+.07&&e.y<1.24&&e.y+h>1.04/* el interruptor */)return false;if(todo)return true;const yo=alza(id);return![...ENPISO,...MESA].some(i=>L.cosa(i)&&choque(yo,alza(i),.01))};
+  const q=C.find(q=>va(q))||C.find(q=>va(q,1));if(!q){Q.push(id);pone(L,id,L.def[id]);continue}const f={...L.lg[id]};for(const k of['u','y'])f[k]=Math.round(f[k]*1e4)/1e4;L.pos={...L.pos,[id]:f};cb.cuelga?.(id,f)}}
 const ED={on:0,ve:null,id:null,no:''};let MARCO=null;
 // lo que señala un rayo, comparando con la caja de cada objeto
 const rayo=new T.Ray,INV=new T.Matrix4;

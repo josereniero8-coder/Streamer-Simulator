@@ -137,7 +137,7 @@ Pósters|Posters|Pôsteres|Posters
 Pósters y repisa|Posters and shelf|Pôsteres e prateleira|Posters et étagère
 Con figuras|With figures|Com bonecos|Avec figurines
 Paneles acústicos|Acoustic panels|Painéis acústicos|Panneaux acoustiques
-Mejora el audio|Improves audio|Melhora o áudio|Améliore le son
+12 planchas por bloque. El primero mejora el audio|12 tiles per block. The first one improves audio|12 placas por bloco. O primeiro melhora o áudio|12 plaques par bloc. Le premier améliore le son
 Ambiente y audio|Ambience and audio|Ambiente e áudio|Ambiance et son
 Alfombra|Rug|Tapete|Tapis
 Sin alfombra|No rug|Sem tapete|Sans tapis
@@ -875,6 +875,15 @@ No hay luz. Paga la factura en Correo.|The power is out. Pay the bill in Mail.|S
 ¡Tu setup está listo!|Your setup is ready!|Seu setup está pronto!|Ton setup est prêt !
 Abriste tu caja|You opened your box|Você abriu a caixa|Carton ouvert
 Elegir dónde va|Choose where it goes|Escolher onde vai|Choisir où le mettre
+Elegir dónde van|Choose where they go|Escolher onde vão|Choisir où les mettre
+{0} bloques|{0} blocks|{0} blocos|{0} blocs
+Uno menos|One less|Um a menos|Un de moins
+Uno más|One more|Um a mais|Un de plus
+Tienes {0} de {1}|You have {0} of {1}|Você tem {0} de {1}|Tu en as {0} sur {1}
+Compré {0} bloques de paneles acústicos por {1}.|I bought {0} blocks of acoustic panels for {1}.|Comprei {0} blocos de painéis acústicos por {1}.|J'ai acheté {0} blocs de panneaux acoustiques pour {1}.
+¿Vender este bloque de paneles?|Sell this block of panels?|Vender este bloco de painéis?|Vendre ce bloc de panneaux ?
+Vendí un bloque de paneles acústicos por {0}.|I sold a block of acoustic panels for {0}.|Vendi um bloco de painéis acústicos por {0}.|J'ai vendu un bloc de panneaux acoustiques pour {0}.
+Te dan {0} por los otros bloques.|You get {0} for the other blocks.|Você recebe {0} pelos outros blocos.|Tu reçois {0} pour les autres blocs.
 ¡A usarlo!|Let's use it!|Bora usar!|C'est parti !
 Tu {0} necesita una placa mejor|Your {0} needs a better motherboard|{0}: precisa de uma placa-mãe melhor|{0} : il faut une meilleure carte mère
 No caben tus juegos|Your games don't fit|Seus jogos não cabem|Tes jeux ne rentrent pas

@@ -22,7 +22,7 @@ chair:{g:'room',n:'Silla',t:[['Silla de plástico',0,'Duele la espalda'],['Nordi
 desk:{g:'room',n:'Escritorio',t:[['Mesa plegable',0,'Se tambalea'],['Nordika Pino',120,'Firme'],['Escritorio en L negro',330,'Con borde RGB'],['FlexLine Nogal',780,'Altura regulable']],fx:'Ambiente'},
 led:{g:'room',n:'Tiras LED',t:[['Sin LED',0,''],['Tira LED',35,'Detrás del escritorio'],['LED en todo el cuarto',120,'Techo y escritorio']],fx:'Ambiente'},
 neon:{g:'room',n:'Letrero',t:[['Pared vacía',0,''],['Rayo de neón',80,''],['Letrero LIVE',220,'']],fx:'Ambiente'},
-wall:{g:'room',n:'Pared',t:[['Sin decorar',0,''],['Pósters',30,'3 pósters'],['Pósters y repisa',130,'Con figuras'],['Paneles acústicos',340,'Mejora el audio']],fx:'Ambiente y audio'},
+wall:{g:'room',n:'Pared',t:[['Sin decorar',0,''],['Pósters',30,'3 pósters'],['Pósters y repisa',130,'Con figuras'],['Paneles acústicos',340,'12 planchas por bloque. El primero mejora el audio']],fx:'Ambiente y audio'},
 rug:{g:'room',n:'Alfombra',t:[['Sin alfombra',0,''],['Alfombra redonda',40,''],['Alfombra felpuda',150,'']],fx:'Ambiente'},
 plant:{g:'room',n:'Plantas',t:[['Sin plantas',0,''],['Suculenta y monstera',35,''],['Rincón verde',120,'']],fx:'Ambiente y ánimo'}};
 const GAMES=[

@@ -102,3 +102,6 @@
 #enc .volu{grid-template-columns:62px 1fr;padding:0 4px;min-height:36px;text-align:left}#enc .lk{border:0;background:none;color:inherit;text-decoration:underline;font:500 14px/1 Fredoka,sans-serif;padding:9px}
 /* en directo usa toda la pantalla: dentro del monitor curvo no cabe */
 #rot:has(.m3 #live.on) #modal:has(#enc){left:0;top:0;width:100%;height:100%!important;border-radius:0;padding:calc(var(--st) + 8px) calc(var(--sr) + 14px) calc(var(--sb) + 8px) calc(var(--sl) + 14px)!important}#rot:has(.m3 #live.on) #modal .box:has(#enc){width:min(620px,100%)}
+
+/* cantidad de bloques de paneles a comprar */
+.cant{display:grid;gap:6px;flex:none}.cant>div{display:flex;align-items:center;justify-content:space-between;gap:6px}.cant b{min-width:26px;text-align:center;font-size:18px}.cant .btn.p{min-width:44px;padding:4px 0;font-size:20px}
