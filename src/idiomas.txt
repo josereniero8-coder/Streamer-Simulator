@@ -1928,3 +1928,16 @@ Actualizar|Update|Atualizar|Actualiser
 Ajuste de cámara|Camera settings|Ajuste de câmera|Réglage de la caméra
 Inclinar|Tilt|Inclinar|Incliner
 Restablecer|Reset|Voltar ao original|Réinitialiser
+Aviso diario|Daily reminder|Aviso diário|Rappel quotidien
+Aviso diario: {0}|Daily reminder: {0}|Aviso diário: {0}|Rappel quotidien : {0}
+Tu premio diario te espera|Your daily reward is waiting|Seu prêmio diário está esperando|Ta récompense du jour t'attend
+Hay un premio y tres misiones nuevas para tu canal.|There's a reward and three new missions for your channel.|Há um prêmio e três missões novas para o seu canal.|Une récompense et trois nouvelles missions attendent ta chaîne.
+Llevas {0} días seguidos. Entra hoy y recoge el premio del día {1}.|You're on a {0}-day streak. Come back today for the day {1} reward.|Você está há {0} dias seguidos. Entre hoje e pegue o prêmio do dia {1}.|Tu en es à {0} jours d'affilée. Reviens aujourd'hui pour la récompense du jour {1}.
+Entra hoy y recoge el premio del día {0}.|Come back today for the day {0} reward.|Entre hoje e pegue o prêmio do dia {0}.|Reviens aujourd'hui pour la récompense du jour {0}.
+Listo: te avisaremos a las 19:00|Done: we'll remind you at 19:00|Pronto: vamos avisar às 19:00|C'est fait : rappel à 19 h
+Aviso diario apagado|Daily reminder off|Aviso diário desligado|Rappel quotidien désactivé
+Te avisa a las 19:00 si todavía no recogiste el premio del día.|Reminds you at 19:00 if you haven't collected the daily reward yet.|Avisa às 19:00 se você ainda não pegou o prêmio do dia.|Te prévient à 19 h si tu n'as pas encore récupéré la récompense du jour.
+Avisarme cuando esté el próximo premio|Remind me when the next reward is ready|Me avise quando o próximo prêmio chegar|Me prévenir pour la prochaine récompense
+Probar el aviso en 10 segundos|Test the reminder in 10 seconds|Testar o aviso em 10 segundos|Tester le rappel dans 10 secondes
+El aviso llega en 10 segundos|The reminder arrives in 10 seconds|O aviso chega em 10 segundos|Le rappel arrive dans 10 secondes
+Avisos|Reminders|Avisos|Rappels

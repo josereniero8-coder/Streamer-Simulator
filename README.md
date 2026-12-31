@@ -78,3 +78,5 @@ Lo que va sobre la estantería y la mesita (`src/3d/repi.py`, modelos `3d/repi*.
 ## App de Android
 
 `android/` es la app para Play Store: muestra el mismo juego, con todos los archivos adentro y sin internet. Después de compilar el juego: `python3 android/prepara.py` y, en `android/`, `gradle -Pfirma=<firma.properties> :app:bundleRelease`. La clave de firma no está en el repositorio.
+
+Aviso diario (`Aviso.java`, solo en Android): la persona lo activa en Ajustes o al recoger el premio del día. Lo programa el propio teléfono, a las 19:00 y solo si ese día falta recoger el premio. Si no vuelve, avisa cuatro veces en una semana y se detiene. Los textos salen de `src/meta.js`, en el idioma del juego. `gradle :app:assemblePrueba` arma una app aparte («Streamer PRUEBA») con un botón en Ajustes que lo manda a los 10 segundos.

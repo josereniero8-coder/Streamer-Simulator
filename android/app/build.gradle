@@ -6,9 +6,11 @@ if (project.hasProperty('firma')) file(project.property('firma')).withInputStrea
 android {
     namespace 'com.simuladordestreamer.juego'
     compileSdk 36
-    defaultConfig { applicationId 'com.simuladordestreamer.juego'; minSdk 26; targetSdk 36; versionCode ver; versionName '0.' + ver }
+    defaultConfig { applicationId 'com.simuladordestreamer.juego'; minSdk 26; targetSdk 36; versionCode ver; versionName '0.' + ver; manifestPlaceholders = [nombre: '@string/app'] }
     signingConfigs { subida { if (firma.archivo) { storeFile file(firma.archivo); storePassword firma.clave; keyAlias firma.alias; keyPassword firma.clave } } }
-    buildTypes { release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'); if (firma.archivo) signingConfig signingConfigs.subida } }
+    buildTypes { release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'); if (firma.archivo) signingConfig signingConfigs.subida }
+        // para probar en un teléfono: se instala al lado de la de Play, con su propia partida, y puede mandar el aviso a los 10 segundos
+        prueba { initWith release; applicationIdSuffix '.prueba'; signingConfig signingConfigs.debug; manifestPlaceholders = [nombre: 'Streamer PRUEBA'] } }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     androidResources { noCompress 'glb', 'bin', 'webp', 'woff2' }
     bundle { language { enableSplit false } }

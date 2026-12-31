@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- aviso diario: se pide solo si la persona lo activa; el segundo lo vuelve a programar al reiniciar -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <uses-feature android:glEsVersion="0x00030000" android:required="true"/>
-    <application android:label="@string/app" android:icon="@mipmap/icono" android:appCategory="game" android:isGame="true"
+    <application android:label="${nombre}" android:icon="@mipmap/icono" android:appCategory="game" android:isGame="true"
         android:allowBackup="true" android:hardwareAccelerated="true" android:largeHeap="true" android:theme="@style/Juego"
         android:enableOnBackInvokedCallback="false">
         <activity android:name=".Juego" android:exported="true" android:launchMode="singleTask" android:screenOrientation="sensorLandscape"
@@ -11,5 +14,13 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <receiver android:name=".Aviso" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+                <action android:name="android.intent.action.TIME_SET"/>
+                <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
+            </intent-filter>
+        </receiver>
     </application>
 </manifest>
