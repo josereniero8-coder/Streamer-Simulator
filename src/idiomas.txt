@@ -166,7 +166,6 @@ Avenida 2099|Avenue 2099|Avenida 2099|Avenue 2099
 Mundo abierto exigente|Demanding open world|Mundo aberto exigente|Monde ouvert exigeant
 Llega a 100 seguidores|Reach 100 followers|Chegue a 100 seguidores|Atteins 100 followers
 Mejora 3 piezas de la PC|Upgrade 3 PC parts|Melhore 3 peças do PC|Améliore 3 pièces du PC
-Gana un torneo|Win a tournament|Ganhe um torneio|Gagne un tournoi
 Llega a 1000 seguidores|Reach 1000 followers|Chegue a 1000 seguidores|Atteins 1000 followers
 Consigue 25 suscriptores|Get 25 subscribers|Consiga 25 inscritos|Obtiens 25 abonnés
 Contrata a alguien para tu equipo|Hire someone for your team|Contrate alguém para sua equipe|Embauche quelqu'un dans ton équipe
@@ -176,8 +175,6 @@ Juega Avenida 2099 a 60 FPS|Play Avenue 2099 at 60 FPS|Jogue Avenida 2099 a 60 F
 Lanza tu línea de ropa|Launch your clothing line|Lance sua linha de roupas|Lance ta ligne de vêtements
 Reúne 5000 espectadores|Gather 5000 viewers|Reúna 5000 espectadores|Réunis 5000 spectateurs
 Llega a 100 000 seguidores|Reach 100,000 followers|Chegue a 100 000 seguidores|Atteins 100 000 followers
-Gana el Mundial de Creadores|Win the Creators World Cup|Ganhe o Mundial de Criadores|Gagne le Mondial des Créateurs
-Mundial de Creadores|Creators World Cup|Mundial de Criadores|Mondial des Créateurs
 Llega a un millón de seguidores|Reach one million followers|Chegue a um milhão de seguidores|Atteins un million de followers
 Abre tu estudio de videojuegos|Open your game studio|Abra seu estúdio de jogos|Ouvre ton studio de jeux vidéo
 Llega a 10 millones de seguidores|Reach 10 million followers|Chegue a 10 milhões de seguidores|Atteins 10 millions de followers
@@ -566,26 +563,7 @@ Abrir el sobre|Open the envelope|Abrir o envelope|Ouvrir l'enveloppe
 ¡Ganaste!|You won!|Você ganhou!|Tu as gagné !
 El premio es para|The award goes to|O prêmio vai para|Le prix est pour
 Siguiente|Next|Próximo|Suivant
-Copa del Barrio|Neighborhood Cup|Copa do Bairro|Coupe du Quartier
-Copa Nacional|National Cup|Copa Nacional|Coupe Nationale
-Cuartos de final|Quarterfinals|Quartas de final|Quarts de finale
-Semifinal|Semifinal|Semifinal|Demi-finale
-Final|Final|Final|Finale
-{0}. {1} hizo|{0}. {1} scored|{0}. {1} fez|{0}. {1} a fait
 Jugar|Play|Jogar|Jouer
-{0}: supera los {1} puntos|{0}: beat {1} points|{0}: supere os {1} pontos|{0} : dépasse {1} points
-¡Gané la {0}! Cobré {1} y llegaron {2} seguidores.|I won the {0}! I earned {1} and {2} followers came.|Ganhei a {0}! Recebi {1} e chegaram {2} seguidores.|J'ai gagné : {0} ! J'ai touché {1} et {2} followers sont arrivés.
-¡Campeón!|Champion!|Vitória total!|Victoire finale !
-¡Ganaste la ronda!|You won the round!|Você ganhou a rodada!|Tu as gagné la manche !
-Superaste a {0} con {1} puntos.|You beat {0} with {1} points.|Você superou {0} com {1} pontos.|Tu as battu {0} avec {1} points.
-Siguiente ronda|Next round|Próxima rodada|Manche suivante
-Perdí en {0} de la {1} y me llevé {2}.|I lost in the {0} of the {1} and took home {2}.|Perdi em {0} da {1} e levei {2}.|{1} : j'ai perdu en {0} et gagné {2}.
-cuartos|quarterfinals|quartas|quarts
-semifinal|semifinal|semifinal|demi-finale
-la final|final|final|finale
-Fin del torneo|End of the tournament|Fim do torneio|Fin du tournoi
-Hiciste {0} puntos y {1} hizo {2}.|You scored {0} points and {1} scored {2}.|Você fez {0} pontos e {1} fez {2}.|Tu as fait {0} points et {1} en a fait {2}.
-Premio de consuelo: {0}|Consolation prize: {0}|Prêmio de consolação: {0}|Lot de consolation : {0}
 Volver|Back|Voltar|Retour
 Editor de video|Video editor|Editor de vídeo|Monteur vidéo
 Publica clips todos los días|Publishes clips every day|Publica clipes todos os dias|Publie des clips tous les jours
@@ -625,9 +603,6 @@ Despedir|Dismiss|Demitir|Renvoyer
 Tu marca {0}|Your brand {0}|Sua marca {0}|Ta marque {0}
 Deja unos {0} por día. Depende de tu público y tu reputación.|Makes about {0} a day. Depends on your audience and reputation.|Rende uns {0} por dia. Depende do seu público e reputação.|Rapporte environ {0} par jour. Dépend de ton public et de ta réputation.
 Necesitas 500 seguidores|You need 500 followers|Você precisa de 500 seguidores|Il te faut 500 followers
-Torneos {0}|Tournaments {0}|Torneios {0}|Tournois {0}
-Vuelve el día {0}|Back on day {0}|Volta no dia {0}|Retour le jour {0}
-Tres rondas. Premio: {0}|Three rounds. Prize: {0}|Três rodadas. Prêmio: {0}|Trois manches. Prix : {0}
 Fiel a tu público|Loyal to your audience|Fiel ao seu público|Fidèle à ton public
 Recoge el premio diario 7 días seguidos|Collect the daily reward 7 days in a row|Pegue o prêmio diário 7 dias seguidos|Récupère la récompense du jour 7 jours de suite
 En la portada|On the front page|Na capa|En page d'accueil
@@ -669,7 +644,6 @@ Ten 5 amigos streamers|Have 5 streamer friends|Tenha 5 amigos streamers|Aie 5 am
 Uña y carne|Inseparable|Unha e carne|Inséparables
 Amistad del 95 % con alguien|95% friendship with someone|Amizade de 95% com alguém|95 % d'amitié avec quelqu'un
 Campeón|Champion|Vencedor de copas|As des tournois
-Gana 8 torneos|Win 8 tournaments|Ganhe 8 torneios|Gagne 8 tournois
 Premiado|Award winner|Premiação|Palmarès
 Gana un Premio Directo|Win a Live Award|Ganhe um Prêmio Live|Gagne un Live Award
 La bestia|The beast|A fera|La bête
@@ -769,17 +743,13 @@ Pelo {0} y {1}|{0} hair and {1}|Cabelo {0} e {1}|Cheveux {0} et {1}
 Empezó la temporada: {0}.|The season began: {0}.|Começou a temporada: {0}.|La saison a commencé : {0}.
 Llega a {0} seguidores|Reach {0} followers|Chegue a {0} seguidores|Atteins {0} followers
 Haz {0} directos|Do {0} streams|Faça {0} lives|Fais {0} lives
-Gana {0} torneos|Win {0} tournaments|Ganhe {0} torneios|Gagne {0} tournois
 Logra {0} puntajes perfectos|Get {0} perfect scores|Consiga {0} pontuações perfeitas|Obtiens {0} scores parfaits
-Más actividades|More activities|Mais atividades|Plus d'activités
-Llega al día 2|Reach day 2|Chegue ao dia 2|Atteins le jour 2
 Ranking|Ranking|Ranking|Classement
 Llega a 30 seguidores|Reach 30 followers|Chegue a 30 seguidores|Atteins 30 followers
 Negocio|Business|Negócio|Affaires
 Hazte afiliado|Become an affiliate|Vire afiliado|Deviens affilié
 Equipo|Team|Equipe|Équipe
 Llega a 300 seguidores|Reach 300 followers|Chegue a 300 seguidores|Atteins 300 followers
-Torneos|Tournaments|Torneios|Tournois
 Tu marca|Your brand|Sua marca|Ta marque
 Llega a 500 seguidores|Reach 500 followers|Chegue a 500 seguidores|Atteins 500 followers
 Desbloqueé algo nuevo: {0}.|I unlocked something new: {0}.|Desbloqueei algo novo: {0}.|J'ai débloqué du nouveau : {0}.
@@ -787,14 +757,7 @@ Desbloqueaste: {0}|You unlocked: {0}|Você desbloqueou: {0}|Débloqué : {0}
 Hay algo nuevo|There's something new|Tem novidade|Il y a du nouveau
 Nuevo|New|Novo|Nouveau
 Logros: {0} más|Achievements: {0} more|Conquistas: mais {0}|Succès : {0} de plus
-Más público en tu próximo directo|More viewers on your next stream|Mais público na próxima live|Plus de public à ton prochain live
 Un amigo nuevo|A new friend|Uma amizade nova|Un nouvel ami
-Amistad|Friendship|Amizade|Amitié
-Entre $90 y $160|Between $90 and $160|Entre $90 e $160|Entre $90 et $160
-Permite el soporte técnico|Allows tech support work|Libera o suporte técnico|Permet le support technique
-$90 por día, ocupa tus mañanas|$90 a day, takes your mornings|$90 por dia, ocupa suas manhãs|$90 par jour, occupe tes matinées
-$190 por día, ocupa tus mañanas|$190 a day, takes your mornings|$190 por dia, ocupa suas manhãs|$190 par jour, occupe tes matinées
-Recuperas tus mañanas|You get your mornings back|Você recupera suas manhãs|Tu récupères tes matinées
 Ánimo|Mood|Ânimo|Moral
 Salud|Health|Saúde|Santé
 Carisma|Charisma|Carisma|Charisme
@@ -802,15 +765,9 @@ Habilidad|Skill|Habilidade|Talent
 Ya es hora de dormir|It's time to sleep|Já é hora de dormir|C'est l'heure de dormir
 Te faltan {0}|You're short {0}|Faltam {0}|Il te manque {0}
 Ocupa la|Takes the|Ocupa a|Occupe :
-No gasta tiempo|Takes no time|Não gasta tempo|Ne prend pas de temps
-Mañana|Morning|Manhã|Matin
-Tarde|Afternoon|Tarde|Après-midi
-Noche|Night|Noite|Soir
 Ir a dormir|Go to sleep|Ir dormir|Aller dormir
 Tu canal|Your channel|Seu canal|Ta chaîne
-Cuidarte y aprender|Self-care and learning|Se cuidar e aprender|Bien-être et apprentissage
 Amigos|Friends|Amigos|Amis
-Trabajo: {0}|Job: {0}|Trabalho: {0}|Travail : {0}
 Te limita el internet|Your internet holds you back|A internet te limita|Ton internet te limite
 Te limita la PC|Your PC holds you back|O PC te limita|Ton PC te limite
 La mejor imagen posible|The best image possible|A melhor imagem possível|La meilleure image possible
@@ -999,7 +956,7 @@ Volvió la luz|The power is back|A luz voltou|Le courant est revenu
 Pagaste {0}|You paid {0}|Você pagou {0}|Tu as payé {0}
 No hay luz|No power|Sem luz|Pas de courant
 Te cortaron la luz porque la factura venció. Con la reconexión son|Your power was cut because the bill is overdue. With the reconnection it's|Cortaram sua luz porque a conta venceu. Com a religação são|Courant coupé : la facture est en retard. Avec la reconnexion, ça fait
-Te faltan {0}. Puedes conseguir un trabajo desde la puerta de la cocina.|You're short {0}. You can get a job from the kitchen door.|Faltam {0}. Você pode arrumar um trabalho pela porta da cozinha.|Il te manque {0}. Tu peux trouver du travail par la porte de la cuisine.
+Te faltan {0}. Si no lo consigues, un amigo te ayudará en unos días.|You're short {0}. If you can't get it, a friend will help you out in a few days.|Faltam {0}. Se você não conseguir, um amigo vai te ajudar em alguns dias.|Il te manque {0}. Si tu n'y arrives pas, un ami t'aidera dans quelques jours.
 Pagada|Paid|Paga|Payée
 Descontada|Deducted|Descontada|Prélevée
 Vencida|Expired|Vencida|Expirée
@@ -1031,7 +988,6 @@ Se descontó de tu cuenta|Taken from your account|Descontada da sua conta|Préle
 Venció sin pagar|Expired unpaid|Venceu sem pagar|Expirée sans paiement
 Mensaje de bienvenida|Welcome message|Mensagem de boas-vindas|Message de bienvenue
 No tienes correos.|You have no mail.|Você não tem e-mails.|Tu n'as aucun mail.
-DÍA|DAY|DIA|JOUR
 Cabaña nevada|Snowy cabin|Cabana na neve|Chalet enneigé
 Chimenea y silencio para grabar|Fireplace and silence for recording|Lareira e silêncio para gravar|Cheminée et silence pour enregistrer
 Loft del centro|Downtown loft|Loft do centro|Loft du centre-ville
@@ -1241,8 +1197,6 @@ Tienda|Shop|Loja|Boutique
 Toca lo que quieras mejorar|Tap what you want to upgrade|Toque no que quer melhorar|Touche ce que tu veux améliorer
 Instala juegos para transmitir|Install games to stream|Instale jogos para transmitir|Installe des jeux à streamer
 Más amigos, más público|More friends, more viewers|Mais amigos, mais público|Plus d'amis, plus de public
-Agenda|Planner|Agenda|Agenda
-Elige qué hacer con tu día|Pick what to do with your day|Escolha o que fazer com seu dia|Choisis quoi faire de ta journée
 Fondos|Wallpapers|Fundos|Fonds
 Toca uno para ponerlo|Tap one to set it|Toque em um para usar|Touche un fond pour l'utiliser
 Diario|Diary|Diário|Journal
@@ -1290,11 +1244,6 @@ Dame una idea|Give me an idea|Me dê uma ideia|Donne-moi une idée
 Tu PC no puede|Your PC can't run it|Seu PC não roda|Ton PC ne peut pas
 Más juegos|More games|Mais jogos|Plus de jeux
 Tu equipo|Your gear|Seu equipamento|Ton matériel
-Solo streamer|Streamer only|Só streamer|Streamer seulement
-Medio turno en una cafetería|Part-time at a café|Meio período em uma cafeteria|Mi-temps dans un café
-Cafetería y streams|Café and streams|Cafeteria e lives|Café et lives
-Medio turno en soporte técnico|Part-time in tech support|Meio período em suporte técnico|Mi-temps au support technique
-Soporte y streams|Support and streams|Suporte e lives|Support et lives
 Mi canal {0} empieza una etapa nueva con {1} seguidores.|My channel {0} starts a new stage with {1} followers.|Meu canal {0} começa uma nova etapa com {1} seguidores.|Ma chaîne {0} entame une nouvelle étape avec {1} followers.
 {0} también transmite y es mi mejor amistad del medio.|{0} streams too and is my best friend in the scene.|{0} também transmite e é minha melhor amizade do meio.|{0} streame aussi et c'est mon meilleur soutien du milieu.
 Early Access {0}. {1}. 3D {2}. Pantalla {3}×{4}, ventana {5}×{6}, juego {7}, bordes {8}|Early Access {0}. {1}. 3D {2}. Screen {3}×{4}, window {5}×{6}, game {7}, edges {8}|Early Access {0}. {1}. 3D {2}. Tela {3}×{4}, janela {5}×{6}, jogo {7}, bordas {8}|Early Access {0}. {1}. 3D {2}. Écran {3}×{4}, fenêtre {5}×{6}, jeu {7}, bords {8}
@@ -1310,7 +1259,6 @@ Estrella|Star|Estrela|Étoile
 Horas al aire en 7 días|Hours on air in 7 days|Horas no ar em 7 dias|Heures de live en 7 jours
 Días con directo, de los últimos 7|Days with a stream, of the last 7|Dias com live, dos últimos 7|Jours avec live, sur les 7 derniers
 Promedio de espectadores|Average viewers|Média de espectadores|Moyenne de spectateurs
-Torneos ganados|Tournaments won|Torneios vencidos|Tournois gagnés
 Puntajes perfectos|Perfect scores|Pontuações perfeitas|Scores parfaits
 Directos hechos|Streams done|Lives feitas|Lives faits
 Es tendencia|Trending|Em alta|Tendance
@@ -1337,7 +1285,6 @@ Toca para enviar tu solicitud|Tap to send your application|Toque para enviar seu
 Esconder|Hide|Esconder|Masquer
 Mostrar|Show|Mostrar|Afficher
 Abrir caja|Open box|Abrir caixa|Ouvrir le carton
-Actividades|Activities|Atividades|Activités
 Mi canal|My channel|Meu canal|Ma chaîne
 Gente|People|Pessoas|Gens
 Yo|Me|Eu|Moi
@@ -1434,51 +1381,9 @@ Rostro A|Face A|Rosto A|Visage A
 Rostro B|Face B|Rosto B|Visage B
 Piel|Skin|Pele|Peau
 Pelo|Hair|Cabelo|Cheveux
-Editar clips|Edit clips|Editar clipes|Monter des clips
-Tu próximo directo tendrá más alcance|Your next stream will reach further|Sua próxima live terá mais alcance|Ton prochain live aura plus de portée
-Edité mis mejores momentos y gané {0} seguidores.|I edited my best moments and gained {0} followers.|Editei meus melhores momentos e ganhei {0} seguidores.|J'ai monté mes meilleurs moments et gagné {0} followers.
-Directo benéfico|Charity stream|Live beneficente|Live caritatif
-Mejora tu imagen y tu ánimo|Improves your image and mood|Melhora sua imagem e seu ânimo|Améliore ton image et ton moral
-Junté {0} para un hospital y gané {1} seguidores.|I raised {0} for a hospital and gained {1} followers.|Juntei {0} para um hospital e ganhei {1} seguidores.|J'ai récolté {0} pour un hôpital et gagné {1} followers.
 Buscar streamers|Look for streamers|Procurar streamers|Chercher des streamers
-Conoces a alguien con un canal como el tuyo|You meet someone with a channel like yours|Você conhece alguém com um canal como o seu|Tu rencontres quelqu'un avec une chaîne comme la tienne
 Conocí a {0}, que tiene {1} seguidores.|I met {0}, with {1} followers.|Conheci {0}, com {1} seguidores.|J'ai rencontré {0}, qui a {1} followers.
 Escribí a varios canales, pero nadie contestó.|I wrote to several channels, but nobody answered.|Escrevi a vários canais, mas ninguém respondeu.|J'ai écrit à plusieurs chaînes, mais personne n'a répondu.
-Noche de juegos con tus amigos|Game night with your friends|Noite de jogos com seus amigos|Soirée jeux avec tes amis
-Mejora todas tus amistades|Improves all your friendships|Melhora todas as suas amizades|Améliore toutes tes amitiés
-Jugamos hasta tarde sin cámaras y nos reímos muchísimo.|We played until late off camera and laughed so much.|Jogamos até tarde sem câmeras e rimos muito.|On a joué tard sans caméra et beaucoup ri.
-Ir al gimnasio|Go to the gym|Ir à academia|Aller à la salle de sport
-Fui al gimnasio y me siento mejor.|I went to the gym and feel better.|Fui à academia e me sinto melhor.|Je suis allé à la salle et je me sens mieux.
-Descansar de las pantallas|Take a break from screens|Descansar das telas|Se reposer des écrans
-Ánimo y salud|Mood and health|Ânimo e saúde|Moral et santé
-Pasé un buen rato lejos de las pantallas.|I had a good time away from screens.|Passei um bom tempo longe das telas.|J'ai passé un bon moment loin des écrans.
-Ir al médico|See the doctor|Ir ao médico|Aller chez le médecin
-Recupera salud|Restores health|Recupera saúde|Rend de la santé
-El médico me recetó dormir más y sentarme derecho.|The doctor told me to sleep more and sit up straight.|O médico mandou dormir mais e sentar direito.|Le médecin m'a dit de dormir plus et de me tenir droit.
-Ir a terapia|Go to therapy|Ir à terapia|Aller en thérapie
-Recupera ánimo|Restores mood|Recupera ânimo|Rend du moral
-La terapia me ayudó a manejar la presión del canal.|Therapy helped me handle the pressure of the channel.|A terapia me ajudou com a pressão do canal.|La thérapie m'a aidé à gérer la pression de la chaîne.
-Hacer una escapada|Take a getaway|Fazer uma viagem curta|Partir en escapade
-Mucho ánimo|Lots of mood|Muito ânimo|Beaucoup de moral
-Me escapé {0} y volví con energía.|I got away {0} and came back full of energy.|Viajei {0} e voltei com energia.|Je suis parti {0} et revenu plein d'énergie.
-a la playa|to the beach|para a praia|à la plage
-a la montaña|to the mountains|para a montanha|à la montagne
-a una ciudad enorme|to a huge city|para uma cidade enorme|dans une ville immense
-a visitar castillos|to visit castles|para visitar castelos|visiter des châteaux
-Practicar videojuegos|Practice video games|Praticar jogos|S'entraîner aux jeux
-Practiqué hasta que me dolieron los dedos.|I practiced until my fingers hurt.|Pratiquei até doerem os dedos.|Je me suis entraîné jusqu'à en avoir mal aux doigts.
-Curso de comunicación|Communication course|Curso de comunicação|Cours de communication
-Tomé un curso para hablar mejor frente a la cámara.|I took a course to speak better on camera.|Fiz um curso para falar melhor diante da câmera.|J'ai suivi un cours pour mieux parler face caméra.
-Reparar computadoras|Repair computers|Consertar computadores|Réparer des ordinateurs
-Ganas entre $90 y $160|Earn between $90 and $160|Ganhe entre $90 e $160|Gagne entre $90 et $160
-Reparé computadoras del barrio y gané ${0}.|I repaired computers in the neighborhood and earned ${0}.|Consertei computadores do bairro e ganhei ${0}.|J'ai réparé des ordinateurs du quartier et gagné ${0}.
-Curso de reparación|Repair course|Curso de conserto|Cours de réparation
-Permite trabajar en soporte técnico|Lets you work in tech support|Permite trabalhar em suporte técnico|Permet de travailler au support technique
-Terminé el curso de reparación de computadoras.|I finished the computer repair course.|Terminei o curso de conserto de computadores.|J'ai fini le cours de réparation d'ordinateurs.
-Empecé a trabajar medio turno en una cafetería.|I started working part-time at a café.|Comecei a trabalhar meio período em uma cafeteria.|J'ai commencé un mi-temps dans un café.
-Empecé a trabajar en soporte técnico.|I started working in tech support.|Comecei a trabalhar em suporte técnico.|J'ai commencé à travailler au support technique.
-Renunciar y vivir del canal|Quit and live off the channel|Pedir demissão e viver do canal|Démissionner et vivre de la chaîne
-Renuncié para dedicarme por completo al canal.|I quit to focus fully on the channel.|Pedi demissão para me dedicar ao canal.|J'ai démissionné pour me consacrer à la chaîne.
 Torneo en la playa|Beach tournament|Torneio na praia|Tournoi à la plage
 Una marca de bebidas organiza partidas al aire libre y te invita a transmitir.|A drinks brand is hosting outdoor matches and invites you to stream.|Uma marca de bebidas organiza partidas ao ar livre e te convida a transmitir.|Une marque de boissons organise des parties en plein air et t'invite à streamer.
 Transmitir desde la arena|Stream from the sand|Transmitir da areia|Streamer depuis le sable
@@ -1661,7 +1566,6 @@ Firmé un contrato con {0}.|I signed a contract with {0}.|Assinei um contrato co
 Rechazar|Reject|Recusar|Refuser
 Rechacé la oferta de {0}.|I rejected {0}'s offer.|Recusei a oferta de {0}.|J'ai refusé l'offre de {0}.
 Livaro me pagó {0}.|Livaro paid me {0}.|Livaro me pagou {0}.|Livaro m'a payé {0}.
-Cobré {0} de mi trabajo.|I got {0} from my job.|Recebi {0} do meu trabalho.|J'ai touché {0} de mon travail.
 {0}: {1} hoy.|{0}: {1} today.|{0}: {1} hoje.|{0} : {1} aujourd'hui.
 Mi editor publicó clips: {0} seguidores nuevos.|My editor published clips: {0} new followers.|Publicaram meus clipes: {0} seguidores novos.|Mon monteur a publié des clips : {0} nouveaux followers.
 Superé a {0} en seguidores.|I passed {0} in followers.|Superei {0} em seguidores.|J'ai dépassé {0} en followers.
@@ -1950,7 +1854,6 @@ Este juego todavía está en desarrollo, así que puedes encontrar errores o cos
 Cualquier comentario nos ayuda a mejorarlo. ¡Gracias por jugar!|Any comment helps us improve it. Thanks for playing!|Qualquer comentário nos ajuda a melhorar. Agradecemos por jogar!|Chaque commentaire nous aide à l'améliorer. Merci de jouer !
 Apagar la luz|Turn off the light|Apagar a luz|Éteindre la lumière
 Encender la luz|Turn on the light|Acender a luz|Allumer la lumière
-Salir|Go out|Sair|Sortir
 Abrir:|Open:|Abrir:|Ouvrir :
 Usar la PC|Use the PC|Usar o PC|Utiliser le PC
 Dormir|Sleep|Dormir|Dormir
@@ -1965,8 +1868,6 @@ No queda sitio para sentarte|No room left to sit down|Não sobra lugar para sent
 Te dan {0} y el lugar queda vacío.|You get {0} and the spot will be empty.|Você recebe {0} e o lugar fica vazio.|Tu reçois {0} et l'emplacement restera vide.
 El lugar queda vacío.|The spot will be empty.|O lugar fica vazio.|L'emplacement restera vide.
 Cambiaste el título a «{0}».|You changed the title to “{0}”.|Você mudou o título para “{0}”.|Nouveau titre : « {0} ».
-la Mundial|§|a Mundial|§
-el Mundial|§|o Mundial|§
 de el|§|§|§
 Tu cuarto en 3D|Your room in 3D|Seu quarto em 3D|Ta chambre en 3D
 Diario. Toca para verlo completo|Diary. Tap to see it all|Diário. Toque para ver completo|Journal. Touche pour tout voir
@@ -1982,7 +1883,6 @@ Cargando Simulador de Streamer|Loading Streamer Simulator|Carregando Simulador d
 Simulador de Streamer|Streamer Simulator|Simulador de Streamer|Simulateur de Streamer
 , {0} y {1}.|, {0} and {1}.|, {0} e {1}.|, {0} et {1}.
 . Aplaudes con tu mejor sonrisa.|. You clap with your best smile.|. Você aplaude com seu melhor sorriso.|. Tu applaudis avec ton plus beau sourire.
-{0} puntos|{0} points|{0} pontos|{0} points
 . {0} al mes|. {0} a month|. {0} por mês|. {0} par mois
 {0} de {1}|{0} of {1}|{0} de {1}|{0} sur {1}
 {0}{1} de {2}|{0}{1} of {2}|{0}{1} de {2}|{0}{1} sur {2}
@@ -1997,3 +1897,19 @@ Recomendado para tu teléfono: {0}. Así irá más fluido.|Recommended for your 
 Esta es tu llave. El primer mes ya está pagado.|Here's your key. The first month is already paid.|Esta é a sua chave. O primeiro mês já está pago.|Voici ta clé. Le premier mois est déjà payé.
 Tus cajas te esperan en el cuarto. ¡Suerte!|Your boxes are waiting in the bedroom. Good luck!|Suas caixas estão esperando no quarto. Boa sorte!|Tes cartons t'attendent dans la chambre. Bonne chance !
 Saltar|Skip|Pular|Passer
+Cerrar las cortinas|Close the curtains|Fechar as cortinas|Fermer les rideaux
+Abrir las cortinas|Open the curtains|Abrir as cortinas|Ouvrir les rideaux
+Abrir la heladera|Open the fridge|Abrir a geladeira|Ouvrir le frigo
+Cerrar la heladera|Close the fridge|Fechar a geladeira|Fermer le frigo
+Abrir el congelador|Open the freezer|Abrir o congelador|Ouvrir le congélateur
+Cerrar el congelador|Close the freezer|Fechar o congelador|Fermer le congélateur
+Minijuegos ganados|Minigames won|Minijogos vencidos|Mini-jeux gagnés
+Gana 40 minijuegos|Win 40 minigames|Ganhe 40 minijogos|Gagne 40 mini-jeux
+Gana 250 minijuegos|Win 250 minigames|Ganhe 250 minijogos|Gagne 250 mini-jeux
+Gana 5 minijuegos en vivo|Win 5 minigames live|Ganhe 5 minijogos ao vivo|Gagne 5 mini-jeux en direct
+Gana 120 minijuegos en vivo|Win 120 minigames live|Ganhe 120 minijogos ao vivo|Gagne 120 mini-jeux en direct
+Gana {0} minijuegos en vivo|Win {0} minigames live|Ganhe {0} minijogos ao vivo|Gagne {0} mini-jeux en direct
+Invencible|Unbeatable|Invencível|Imbattable
+Ya tienes 8 amigos|You already have 8 friends|Você já tem 8 amigos|Tu as déjà 8 amis
+Me acosté temprano y descansé bien.|I went to bed early and rested well.|Fui dormir cedo e descansei bem.|Je me suis couché tôt et je me suis bien reposé.
+Duerme más temprano para recuperarte|Go to bed earlier to recover|Durma mais cedo para se recuperar|Couche-toi plus tôt pour récupérer

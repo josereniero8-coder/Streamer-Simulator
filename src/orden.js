@@ -1,6 +1,6 @@
-// ===== ORDEN DEL JUEGO: DESBLOQUEOS, AVISOS, ACTIVIDADES Y REPETIR EL DÍA =====
+// ===== ORDEN DEL JUEGO: DESBLOQUEOS Y AVISOS =====
 // lo que aparece con el avance: id, condición, nombre, cómo se consigue, dónde se ve
-const UNL=[['mas',()=>S.m>1,'Más actividades','Llega al día 2','act'],['top',()=>S.fol>=30,'Ranking','Llega a 30 seguidores','gente:top'],['neg',()=>S.lvl>0||S.fol>=300,'Negocio','Hazte afiliado','canal:negocio'],['eq',()=>S.fol>=300,'Equipo','Llega a 300 seguidores','canal:negocio'],['copa',()=>S.fol>=100,'Torneos','Llega a 100 seguidores','act'],['marca',()=>S.fol>=500,'Tu marca','Llega a 500 seguidores','canal:negocio']];
+const UNL=[['top',()=>S.fol>=30,'Ranking','Llega a 30 seguidores','gente:top'],['neg',()=>S.lvl>0||S.fol>=300,'Negocio','Hazte afiliado','canal:negocio'],['eq',()=>S.fol>=300,'Equipo','Llega a 300 seguidores','canal:negocio'],['marca',()=>S.fol>=500,'Tu marca','Llega a 500 seguidores','canal:negocio']];
 const un=k=>S.un.includes(k),nuevo=w=>S.nu.some(n=>n===w||n.startsWith(w+':'));
 function unlock(){for(const[k,f,n,,w]of UNL)if(!un(k)&&f()){S.un.push(k);marca(w);S.nk=[...(S.nk||[]),k];log(`Desbloqueé algo nuevo: ${n.toLowerCase()}.`,'ok');aviso(`Desbloqueaste: ${n}`,'nw')}}
 const marca=w=>{if(!S.nu.includes(w))S.nu.push(w)},punto=c=>c?'<i class="pto" title="Hay algo nuevo"></i>':'',
@@ -20,12 +20,8 @@ function pump(){if(tE||!TQ.length)return;if(LV||MG.on||$('#modal').classList.con
 function toast(m,c=''){show(m,c,2200)}
 function aviso(m,c='ok'){const l=TQ.filter(t=>t[1]===c&&/^Logro/.test(t[0]));if(/^Logro/.test(m)&&l.length>1){const i=TQ.indexOf(l[l.length-1]),k=+(TQ[i][0].match(/^Logros: (\d+)/)?.[1]||1);TQ[i]=[`Logros: ${k+1} más`,c]}else TQ.push([m,c]);if(!tE)pump()}
 
-// ---- actividades en tarjetas: lo que ganas, lo que cuesta
-const GN={clip:['Más público en tu próximo directo'],char:['Reputación',['mood',14]],meet:['Un amigo nuevo'],party:['Amistad',['mood',14]],gym:[['health',11],['mood',5]],walk:[['mood',17],['health',5]],doc:[['health',22]],psy:[['mood',24]],trip:[['mood',32],['health',6]],train:[['skill',7]],voice:[['car',8]],gig:['Entre $90 y $160'],fix:['Permite el soporte técnico'],cafe:['$90 por día, ocupa tus mañanas'],tec:['$190 por día, ocupa tus mañanas'],quit:['Recuperas tus mañanas']},
- STN={mood:'Ánimo',health:'Salud',car:'Carisma',skill:'Habilidad'},TARDE=['voice','trip','fix','cafe','tec'],MASN={voice:1,fix:1,cafe:1,trip:1};
-const cards=q=>{const l=ACT.filter(a=>q.includes(a[1])&&a[6]()&&(un('mas')||!TARDE.includes(a[0])));return l.length?`<div class="cards">${l.map(a=>{const c=a[5](),g=GN[a[0]]||[a[3]],no=S.time<a[4]?'Ya es hora de dormir':c&&S.money<c?`Te faltan ${usd(c-S.money)}`:'',rec=g.some(x=>Array.isArray(x)&&(x[0]==='mood'||x[0]==='health')&&S[x[0]]<35);return`<button class="card ${rec&&!no?'rec':''}" data-a="act:${a[0]}" ${no?'disabled':''}>${tile(AI[a[0]],'c'+ACT.indexOf(a)%6)}<h3>${a[2]}${MASN[a[0]]?tagN('mas'):''}</h3><span class="gn">${g.map(x=>Array.isArray(x)?`<span aria-label="${STN[x[0]]}">${ic(x[0])}+${x[1]}</span>`:`<span>${x}</span>`).join('')}</span><span class="cs">${no||[a[4]?'Ocupa la '+MOM():GN[a[0]].length>1||a[1]==='vida'?'No gasta tiempo':'',c?usd(c):''].filter(Boolean).join(', ')}</span></button>`}).join('')}</div>`:''};
-const SOL='M12 7.500a4.500 4.500 0 1 0 0 9a4.500 4.500 0 0 0 0-9M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400',PDIA=[['Mañana','M3 18h18M7 18a5 5 0 0 1 10 0M12 5v4M5 10l2 1.500M19 10l-2 1.500'],['Tarde',SOL],['Noche','M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z']];
-const actUI=()=>`<div class="dia3">${PDIA.map(([n,d],i)=>`<span class="${i<3-S.time?'ya':i===3-S.time?'on':''}">${gli(d)}${n}</span>`).join('')}</div>${S.time?'':'<button class="btn" data-a="next">Ir a dormir</button>'}${S.reg?`<p class="sec">Tu canal</p>${cards(['canal'])}`:''}${un('copa')?cupUI():''}<p class="sec">Cuidarte y aprender</p>${cards(['vida'])}<p class="sec">Amigos</p>${cards(['gente'])}<p class="sec">Trabajo: ${JOBS[S.job].n.toLowerCase()}</p>${cards(['job'])}`;
+// ---- conocer a otro streamer: gasta una parte del día
+const buscaUI=()=>{const no=S.time<1?'Ya es hora de dormir':fr().length>7?'Ya tienes 8 amigos':'';return`<div class="cards"><button class="card" data-a="meet" ${no?'disabled':''}>${tile('two','c2')}<h3>Buscar streamers</h3><span class="gn"><span>Un amigo nuevo</span></span><span class="cs">${no||'Ocupa la '+MOM()}</span></button></div>`};
 
 // ---- tu imagen y tu sonido, dentro de la tienda
 const porque=()=>{const q=stream();return q.by==='net'?'Te limita el internet':q.by==='cpu'?'Te limita la PC':'La mejor imagen posible'},

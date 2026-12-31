@@ -4,7 +4,7 @@ const LIVN='Livaro',CCOL=['#ff5a3c','#7a4dff','#0fa88f','#e8398b','#2b7bff','#e3
 // programas: pantalla que abren, nombre y para qué sirven. Los logos están en logos.js
 const APPS={web:['web','Web','Elige una página'],cab:['vivo','Cabina','Elige qué transmitir y toca el botón rojo'],mail:['mail','Mail','Paga tus cuentas a tiempo'],casas:['casas','Real Estate','Busca tu próxima casa'],sis:['sis','Mi PC','Cuida tu PC y mejora sus piezas']};
 // páginas de la Web
-const SITES={canal:[LIVN,'Así va tu canal'],tienda:['Tienda','Toca lo que quieras mejorar'],jue:['Juegos','Instala juegos para transmitir'],gente:['Amigos','Más amigos, más público'],act:['Agenda','Elige qué hacer con tu día'],fondo:['Fondos','Toca uno para ponerlo'],log:['Diario','Todo lo que has vivido']};
+const SITES={canal:[LIVN,'Así va tu canal'],tienda:['Tienda','Toca lo que quieras mejorar'],jue:['Juegos','Instala juegos para transmitir'],gente:['Amigos','Más amigos, más público'],fondo:['Fondos','Toca uno para ponerlo'],log:['Diario','Todo lo que has vivido']};
 const appDe=t=>t==='web'||SITES[t]?'web':Object.keys(APPS).find(k=>APPS[k][0]===t)||'',gli=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`,
  apI=k=>lg(k),siI=t=>t==='canal'?livL():lg(t),siD=t=>t==='canal'?!S.reg||dot('canal'):t==='jue'||t==='fondo'||t==='log'?0:dot(t),
  apD=k=>k==='mail'?mailN():k==='web'&&Object.keys(SITES).some(siD);
