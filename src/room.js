@@ -17,12 +17,12 @@ const myBack=()=>{const T=S.T;return{h:0,c:S.dec.wall?WALLC[S.dec.wall]:RW[0],p:
  frBack=f=>{const n=Math.floor(f.fol)%7,h=f.fol>5e4?4:f.fol>9e3?3:f.fol>1500?2:f.fol>200?1:0,i=f.n.length+f.n.charCodeAt(0);return{h,c:WALLC[1+i%6],p:h===3?2:1,wall:i%4,neon:h>1?i%3:0,plant:(i>>1)%3,d:0,f:h>2?3:h>1?2:1}};
 
 // ---- tu webcam: el fondo es tu cuarto visto desde la cámara, a donde apunte el monitor
-let CR=null,CRb=null,CRt=-1e9,CRk='';
+let CR=null,CRl=null,CRb=null,CRt=-1e9,CRk='';
 // encuadre de tu cámara: zoom (0,5 a 3), giro y altura (-1 a 1)
 const ENC0=()=>[1,0,0],encL=e=>Array.isArray(e)?[clamp(+e[0]||1,.5,3),clamp(+e[1]||0,-1,1),clamp(+e[2]||0,-1,1)]:ENC0();
-function camReal(){const M=M3();if(!M)return null;const n=performance.now(),k=ES3+S.T.cam+Math.round(M.luz*4)+S.enc;/* mientras mueves el encuadre, el cuarto se dibuja pocas veces por segundo */if(CR&&k!==CRk&&n-CRt<90)return CRb;if(CR&&k===CRk&&n-CRt<(S.T.led&&!LEDC[S.dec.led|0]&&!CALM?800:5000))return CRb;CR=CR||cvs(640,360);const x=CR.getContext('2d');if(!M.foto(x,640,360,S.enc))return CRb;CRt=n;CRk=k;
+function camReal(){const M=M3();if(!M)return null;const n=performance.now(),k=ES3+S.T.cam+Math.round(M.luz*4)+S.enc;/* mientras mueves el encuadre, el cuarto se dibuja pocas veces por segundo */if(CR&&k!==CRk&&n-CRt<90)return CRb;if(CR&&k===CRk&&n-CRt<(S.T.led&&!LEDC[S.dec.led|0]&&!CALM?800:5000))return CRb;CR=CR||cvs(640,360);const bo=S.T.cam>1,x=CR.getContext('2d');if(bo)CRl=CRl||cvs(640,360);if(!M.foto(x,640,360,S.enc,bo?CRl.getContext('2d'):x))return CRb;CRt=n;CRk=k;
  // cada cámara enfoca distinto: la de 480p es gruesa y las buenas desenfocan el fondo
- let r=CR;for(const z of[[214],[],[250,480],[128,60,128,300]][S.T.cam]||[]){const c=cvs(z,z*.5625),y=c.getContext('2d');y.imageSmoothingQuality='high';y.drawImage(r,0,0,c.width,c.height);r=c}return CRb=r}
+ let r=bo?CRl:CR;for(const z of[[214],[],[250,480],[128,60,128,300]][S.T.cam]||[]){const c=cvs(z,z*.5625),y=c.getContext('2d');y.imageSmoothingQuality='high';y.drawImage(r,0,0,c.width,c.height);r=c}return CRb=r}
 // lo que hace la persona ahora mismo, para su cuerpo en 3D
 const gesto=r=>{const b=CALM?1:r.bt<.06?1-r.bt/.06:r.bt<.1?0:r.bt<.22?(r.bt-.1)/.12:1;return{y:r.y,r:r.r+r.x*.6,yw:r.yw,mo:r.mo,sm:r.sm,br:r.br,em:r.em,ci:r.em==='laugh'?Math.max(.55,1-b):r.em==='wow'?0:1-b,luz:S.T.light}};
 function miCam(x,w,h,t){const img=camReal(),v=img&&M3().webcam(gesto(rig('me',S.look,S.T.head)),img,S.T.cam?CR:img,S.enc);shot(x,w,rig('me',S.look,S.T.head),t,{img:v||img,solo:!!v,b:img?0:myBack(),led:!img&&S.T.led?LEDC[S.dec.led|0]||`hsl(${t*28%360} 90% 58%)`:0,dark:[.2,.06,0,0][S.T.light],cam:S.T.cam,chair:S.T.chair,sea:!img},h)}
