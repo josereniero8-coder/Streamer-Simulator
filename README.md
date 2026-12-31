@@ -51,7 +51,7 @@ Muebles, telas, pisos, plantas y comida salen de fotos y escaneos de [Poly Haven
 - `real.py`: materiales de foto y escaneos para los equipos y la decoración. `packu.py` cambia solo algunos retratos de la tienda.
 - Al hornear con `pasillo.py`, día y noche tienen que salir de la misma corrida.
 
-Los equipos (gabinetes, teclados, mouse, audífonos, micrófonos, cámaras y sillas) están en `src/3d/m3.py`, con relieves finos que `glb.py` hornea como mapa de normales. La ropa, la piel y los ojos de los personajes (`src/3d/ropa.py`, `src/3d/iris.py`) parten de los paquetes de [MakeHuman](https://static.makehumancommunity.org) con licencia CC0.
+Los equipos (gabinetes, teclados, mouse, audífonos, micrófonos, cámaras y sillas) están en `src/3d/m3.py`, con relieves finos que `glb.py` hornea como mapa de normales. El micrófono de radio, la silla negra, las luces de pie y los paneles acústicos están en `src/3d/nuevos.py`. La ropa, la piel y los ojos de los personajes (`src/3d/ropa.py`, `src/3d/iris.py`) parten de los paquetes de [MakeHuman](https://static.makehumancommunity.org) con licencia CC0.
 
 Lo que va sobre la estantería y la mesita (`src/3d/repi.py`, modelos `3d/repi*.glb`) se hornea aparte con `glb.py`. Si se vuelve a hornear el cuarto, hay que pasar `src/3d/quita.mjs` a `c0.glb` para sacar las copias simplificadas.
 

@@ -228,12 +228,7 @@ def wall(n,v=0):
         scan('book_encyclopedia_set_01',(-1.42,-.45,1.39),0,.4);scan('ceramic_vase_03',(-.12,-.45,1.39),20,.3)
         lathe([(0,0),(.4,0),(.4,.18),(.12,.24),(.09,.5),(.28,.62),(.42,.95),(.44,1.35),(.38,1.35),(.34,.95),(0,.7)],mat('#e0b04a',.18,1),(.65,-.45,1.39));[ring((.65+s*.5,-.45,2.45),.2,.035,mat('#e0b04a',.18,1)) for s in(-1,1)]
         box((1.75,-.45,1.75),(.85,.6,.72),mat('#22252b',.35),.06);box((1.75,-.755,1.8),(.68,.01,.5),m1.SC(e=2),.02);return
-    cs=['#7a4bd8','#2b2e36','#ff5fa2','#2b2e36','#35b8d8','#2b2e36','#7a4bd8','#2b2e36','#ff5fa2']
-    for i in range(9):
-        x,z=(i%3-1)*1.42,.75+(i//3)*1.42;m=mat(cs[i],.97,bump=.6,bs=60,sheen=.3);box((x,.1,z),(1.38,.12,1.38),m,.02)
-        if i%2:[poly([(-.13,0),(.13,0),(0,.36)],1.36,m,(x-.52+j*.26,.05,z),rot=(0,0,0),bev=.01) if 0 else box((x-.52+j*.26,-.08,z),(.15,.3,1.36),m,.05) for j in range(5)]
-        else:
-            bm=bmesh.new();q=.68;b=[bm.verts.new((sx*q,.05,sz*q)) for sx,sz in((-1,-1),(1,-1),(1,1),(-1,1))];t=bm.verts.new((0,-.35,0));[bm.faces.new((b[j],b[(j+1)%4],t)) for j in range(4)];o=bm_obj(bm,m,smooth=0);o.location=(x,0,z)
+    import nuevos;nuevos.espuma()
 def fur(o,c1,c2,L=.09,n=9000,wid=.006,seed=1):
     M,t,B=nodes('fur');h=t.nodes.new('ShaderNodeHairInfo');r=ramp(t,[(0,c1),(.45,c2),(1,c2)]);t.links.new(h.outputs['Intercept'],r.inputs[0]);t.links.new(r.outputs[0],B.inputs['Base Color']);B.inputs['Roughness'].default_value=.6;B.inputs['Sheen Weight'].default_value=.3;o.data.materials.append(M)
     p=o.modifiers.new('p','PARTICLE_SYSTEM').particle_system.settings;p.type='HAIR';p.count=n;p.hair_length=L;p.render_type='PATH';p.child_type='INTERPOLATED';p.rendered_child_count=12;p.material=len(o.data.materials);p.root_radius=wid*10;p.tip_radius=wid*2;p.radius_scale=.1;p.roughness_1=L*.2;p.roughness_2=L*.25;p.clump_factor=.25;p.brownian_factor=L*.12;p.render_step=3;return p

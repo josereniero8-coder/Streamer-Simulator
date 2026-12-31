@@ -88,8 +88,8 @@ Aro Newell 14"|Newell 14" ring|Ring light Newell 14"|Anneau Newell 14"
 De pie, más alto que el monitor|Standing, taller than the monitor|De pé, mais alto que o monitor|Sur pied, plus haut que l'écran
 Aro Elaris 18"|Elaris 18" ring|Ring light Elaris 18"|Anneau Elaris 18"
 De pie, luz pareja y con control|Standing, even light with remote|De pé, luz uniforme e com controle|Sur pied, lumière uniforme et télécommande
-Aro Elaris Pro 26"|Elaris Pro 26" ring|Ring light Elaris Pro 26"|Anneau Elaris Pro 26"
-De pie, el más grande: luz de estudio|Standing, the biggest: studio light|De pé, o maior: luz de estúdio|Sur pied, le plus grand : lumière de studio
+Panel Elaris Pro|Elaris Pro panel|Painel Elaris Pro|Panneau Elaris Pro
+Panel LED de pie: luz de estudio|Standing LED panel: studio light|Painel de LED de pé: luz de estúdio|Panneau LED sur pied : lumière de studio
 Panel de atajos|Shortcut deck|Painel de atalhos|Panneau de raccourcis
 Sin panel|No deck|Sem painel|Sans panneau
 Usas el teclado|You use the keyboard|Você usa o teclado|Tu utilises le clavier
@@ -108,7 +108,7 @@ Duele la espalda|Hurts your back|Dói as costas|Fait mal au dos
 Nordika Marcus|Nordika Marcus|Nordika Marcus|Nordika Marcus
 De oficina, con ruedas|Office chair, with wheels|De escritório, com rodinhas|De bureau, à roulettes
 Gamer reclinable|Reclining gamer chair|Gamer reclinável|Gamer inclinable
-Malla y soporte lumbar|Mesh and lumbar support|Tela e apoio lombar|Maille et soutien lombaire
+Gamer negra, con almohadas|Black gaming chair with pillows|Gamer preta, com almofadas|Gamer noire, avec coussins
 Gastas menos energía|You spend less energy|Você gasta menos energia|Tu dépenses moins d'énergie
 Escritorio|Desk|Mesa|Bureau
 Mesa plegable|Folding table|Mesa dobrável|Table pliante
@@ -136,7 +136,7 @@ Pósters|Posters|Pôsteres|Posters
 3 pósters|3 posters|3 pôsteres|3 posters
 Pósters y repisa|Posters and shelf|Pôsteres e prateleira|Posters et étagère
 Con figuras|With figures|Com bonecos|Avec figurines
-Panel acústico|Acoustic panel|Painel acústico|Panneau acoustique
+Paneles acústicos|Acoustic panels|Painéis acústicos|Panneaux acoustiques
 Mejora el audio|Improves audio|Melhora o áudio|Améliore le son
 Ambiente y audio|Ambience and audio|Ambiente e áudio|Ambiance et son
 Alfombra|Rug|Tapete|Tapis
@@ -897,7 +897,7 @@ El teclado|The keyboard|O teclado|Le clavier
 El mouse|The mouse|O mouse|La souris
 El micrófono|The microphone|O microfone|Le micro
 Los audífonos|The headphones|Os fones|Le casque
-El aro de luz|The ring light|O ring light|L'anneau lumineux
+La luz de pie|The standing light|A luz de pé|La lampe sur pied
 El panel de atajos|The shortcut deck|O painel de atalhos|Le panneau de raccourcis
 La alfombra|The rug|O tapete|Le tapis
 La planta|The plant|A planta|La plante
