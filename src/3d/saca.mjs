@@ -1,0 +1,4 @@
+import{NodeIO}from'@gltf-transform/core';import{ALL_EXTENSIONS}from'@gltf-transform/extensions';import{dequantize}from'@gltf-transform/functions';import{MeshoptDecoder}from'meshoptimizer';import fs from'fs';
+await MeshoptDecoder.ready;const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.decoder':MeshoptDecoder});const d=await io.read(process.argv[2]);
+const mul=(m,v)=>[0,1,2].map(i=>m[i]*v[0]+m[4+i]*v[1]+m[8+i]*v[2]+m[12+i]);
+for(const n of d.getRoot().listNodes()){const M=n.getMesh();if(!M)continue;for(const p of M.listPrimitives()){const k=p.getMaterial()?.getName()||'';if(!/^esc/.test(k))continue;const P=p.getAttribute('POSITION'),U=p.getAttribute('TEXCOORD_0'),m=n.getWorldMatrix(),o={p:[],u:[],i:[...p.getIndices().getArray()]};for(let i=0;i<P.getCount();i++){o.p.push(mul(m,P.getElement(i,[])));o.u.push(U.getElement(i,[]))}fs.writeFileSync(process.argv[3],JSON.stringify(o));console.log(n.getName(),k,P.getCount(),o.i.length/3)}}
