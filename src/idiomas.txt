@@ -1916,3 +1916,6 @@ Me acosté temprano y descansé bien.|I went to bed early and rested well.|Fui d
 Duerme más temprano para recuperarte|Go to bed earlier to recover|Durma mais cedo para se recuperar|Couche-toi plus tôt pour récupérer
 Hay una versión nueva|There's a new version|Há uma versão nova|Nouvelle version disponible
 Actualizar|Update|Atualizar|Actualiser
+Ajustar cámara|Adjust camera|Ajustar câmera|Régler la caméra
+Inclinar|Tilt|Inclinar|Incliner
+Restablecer|Reset|Voltar ao original|Réinitialiser

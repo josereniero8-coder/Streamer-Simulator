@@ -18,7 +18,9 @@ const myBack=()=>{const T=S.T;return{h:0,c:S.dec.wall?WALLC[S.dec.wall]:RW[0],p:
 
 // ---- tu webcam: el fondo es tu cuarto visto desde la cámara, a donde apunte el monitor
 let CR=null,CRb=null,CRt=-1e9,CRk='';
-function camReal(){const M=M3();if(!M)return null;const n=performance.now(),k=ES3+S.T.cam+Math.round(M.luz*4);if(CR&&k===CRk&&n-CRt<(S.T.led&&!LEDC[S.dec.led|0]&&!CALM?800:5000))return CRb;CR=CR||cvs(640,360);const x=CR.getContext('2d');if(!M.foto(x,640,360))return CRb;CRt=n;CRk=k;
+// encuadre de tu cámara: zoom (0,5 a 3), giro y altura (-1 a 1)
+const ENC0=()=>[1,0,0],encL=e=>Array.isArray(e)?[clamp(+e[0]||1,.5,3),clamp(+e[1]||0,-1,1),clamp(+e[2]||0,-1,1)]:ENC0();
+function camReal(){const M=M3();if(!M)return null;const n=performance.now(),k=ES3+S.T.cam+Math.round(M.luz*4)+S.enc;/* mientras mueves el encuadre, el cuarto se dibuja pocas veces por segundo */if(CR&&k!==CRk&&n-CRt<90)return CRb;if(CR&&k===CRk&&n-CRt<(S.T.led&&!LEDC[S.dec.led|0]&&!CALM?800:5000))return CRb;CR=CR||cvs(640,360);const x=CR.getContext('2d');if(!M.foto(x,640,360,S.enc))return CRb;CRt=n;CRk=k;
  // cada cámara enfoca distinto: la de 480p es gruesa y las buenas desenfocan el fondo
  let r=CR;for(const z of[[214],[],[250,480],[128,60,128,300]][S.T.cam]||[]){const c=cvs(z,z*.5625),y=c.getContext('2d');y.imageSmoothingQuality='high';y.drawImage(r,0,0,c.width,c.height);r=c}return CRb=r}
-function miCam(x,w,h,t){const img=camReal();shot(x,w,rig('me',S.look,S.T.head),t,{img,b:img?0:myBack(),led:!img&&S.T.led?LEDC[S.dec.led|0]||`hsl(${t*28%360} 90% 58%)`:0,dark:[.2,.06,0,0][S.T.light],cam:S.T.cam,chair:S.T.chair,sea:!img},h)}
+function miCam(x,w,h,t){const img=camReal();shot(x,w,rig('me',S.look,S.T.head),t,{img,b:img?0:myBack(),led:!img&&S.T.led?LEDC[S.dec.led|0]||`hsl(${t*28%360} 90% 58%)`:0,dark:[.2,.06,0,0][S.T.light],cam:S.T.cam,chair:S.T.chair,sea:!img,v:S.enc},h)}
