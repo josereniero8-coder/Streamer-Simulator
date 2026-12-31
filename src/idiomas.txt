@@ -910,6 +910,7 @@ Toca «Mover» para tomarlo|Tap “Move” to pick it up|Toque em “Mover” pa
 Camina y apunta a lo que quieras mover|Walk and aim at what you want to move|Ande e aponte para o que quer mover|Marche et vise ce que tu veux déplacer
 Cancelar|Cancel|Cancelar|Annuler
 Girar|Rotate|Girar|Tourner
+Enderezar|Straighten|Endireitar|Redresser
 Colocar|Place|Colocar|Placer
 Mover|Move|Mover|Déplacer
 Luz|Power|Luz|Électricité
