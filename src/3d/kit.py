@@ -213,3 +213,16 @@ def frame_cam(az=-28,el=16,lens=90,pad=1.1,asp=1):
     return cam(c+d*D,c,lens)
 def studio(sz=5):
     k=sz/5;world(.55);area((-6*k,-7*k,9*k),(0,0,2*k),6*k,900*k*k);area((8*k,-3*k,5*k),(0,0,2*k),4*k,330*k*k,'#dfe9ff');area((2*k,8*k,8*k),(0,0,2*k),5*k,620*k*k);area((0,-12*k,1.5*k),(0,0,2*k),4*k,90*k*k)
+def guarda(OUT,nm,sal,q):
+    """quita el ruido del horneado (se fotografía un plano con la imagen) y la guarda lista para el juego"""
+    import numpy as np;from PIL import Image
+    A=np.load(f'{OUT}/{nm}.npy');m=A.max(-1)<1e-3
+    for _ in range(12): # rellena lo que quedó vacío entre piezas
+        c=np.zeros(m.shape,np.float32);t=np.zeros_like(A)
+        for d in((1,0),(-1,0),(0,1),(0,-1)):w=np.roll(~m,d,(0,1)).astype(np.float32);t+=np.roll(A,d,(0,1))*w[...,None];c+=w
+        k=m&(c>0);A[k]=t[k]/c[k][:,None];m=m&~k
+    v=A.max(-1);A=np.where((v>.8)[...,None],A*((.8+.2*np.tanh((v-.8)/.6))/np.maximum(v,1e-5))[...,None],A);R_=len(A);im=bpy.data.images.new('l',R_,R_,float_buffer=True,alpha=False);im.colorspace_settings.name='Linear Rec.709';im.pixels.foreach_set(np.concatenate([A[::-1],np.ones((R_,R_,1),np.float32)],-1).astype(np.float32).ravel());im.update()
+    sc=bpy.context.scene;ig=bpy.data.scenes.new('d');bpy.context.window.scene=ig;me=bpy.data.meshes.new('p');me.from_pydata([(-1,-1,0),(1,-1,0),(1,1,0),(-1,1,0)],[],[(0,1,2,3)]);u=me.uv_layers.new(name='u')
+    for i,c in enumerate(((0,0),(1,0),(1,1),(0,1))):u.data[i].uv=c
+    M=bpy.data.materials.new('d');M.use_nodes=True;t=M.node_tree;t.nodes.clear();e=t.nodes.new('ShaderNodeEmission');i=t.nodes.new('ShaderNodeTexImage');i.image=im;i.interpolation='Closest';o=t.nodes.new('ShaderNodeOutputMaterial');t.links.new(i.outputs[0],e.inputs[0]);t.links.new(e.outputs[0],o.inputs[0]);me.materials.append(M);ig.collection.objects.link(bpy.data.objects.new('p',me))
+    c=bpy.data.cameras.new('c');c.type='ORTHO';c.ortho_scale=2;co=bpy.data.objects.new('c',c);co.location=(0,0,2);ig.collection.objects.link(co);ig.camera=co;r=ig.render;r.engine='CYCLES';ig.cycles.samples=1;ig.cycles.use_denoising=True;ig.cycles.pixel_filter_type='BOX';ig.cycles.filter_width=.01;r.resolution_x=r.resolution_y=R_;ig.view_settings.view_transform='Standard';r.image_settings.color_mode='RGB';r.filepath=f'{OUT}/l.png';bpy.ops.render.render(write_still=True,scene='d');Image.open(f'{OUT}/l.png').save(f'{OUT}/{sal}.webp',quality=q,method=6);bpy.context.window.scene=sc;bpy.data.scenes.remove(ig)
