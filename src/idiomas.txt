@@ -855,7 +855,7 @@ Ajustes|Settings|Ajustes|Réglages
 {0}, día {1}, {2} seguidores|{0}, day {1}, {2} followers|{0}, dia {1}, {2} seguidores|{0}, jour {1}, {2} followers
 Sin canal|No channel|Sem canal|Sans chaîne
 Nuevo juego|New game|Novo jogo|Nouvelle partie
-Early Access {0}|Early Access {0}|Early Access {0}|Early Access {0}
+Early Access|Early Access|Early Access|Early Access
 Canal nuevo|New channel|Canal novo|Nouvelle chaîne
 Hoy empiezo de nuevo. Primero tengo que armar mi equipo.|Today I start over. First I have to set up my gear.|Hoje começo de novo. Primeiro tenho que montar meu equipamento.|Aujourd'hui, je recommence. D'abord, je dois installer mon matériel.
 COMERCIAL ANDÉN|ANDÉN TRADING CO.|COMERCIAL ANDÉN|COMMERCIAL ANDÉN
