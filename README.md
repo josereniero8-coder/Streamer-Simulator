@@ -26,18 +26,29 @@ La fuente Fredoka se distribuye con su propia licencia (`fredoka-LICENSE.txt`). 
 
 Todo se modela con Blender (`pip install bpy`) desde `src/3d/`. `glb.py` exporta cada pieza a `3d/`, y `cuartos.py` arma el cuarto. `pasillo.py` suma la cocina y el baño, y hornea la luz de toda la casa, de día y de noche (`pas-*` y `c0-*`; `python pasillo.py salida ver` saca vistas de prueba). `icons.py` y `pack.py` hacen las miniaturas de `img/`. `nevera.py` arma el interior de la heladera (`nev*`) con los objetos escaneados de la cocina, que saca `saca.mjs` de `pas.glb`.
 
-La persona del espejo sale de `cuerpo.py` (`cu*`). `detalles.py` hace el detalle fino que se ve al acercarse (`t-det.webp`), y `clases.py` marca en los modelos del cuarto qué es madera, tela o pintura. `hojas.py` dibuja las hojas de los árboles. La calle usa `calle-nx-*` (4096) solo en Ultra.
+La persona del espejo sale de `cuerpo.py` (`cu*`). `detalles.py` hace el detalle fino que se ve al acercarse (`t-det.webp`), y `clases.py` marca en los modelos del cuarto qué es madera, tela o pintura.
 
 El logo sale de `logo.py`, y `logopack.py` genera los iconos, `img/logo.webp` y las pantallas de inicio de iPhone (`inicio/`).
 
+## La calle y el clima
+
+La calle de la ventana es un lugar en 3D a escala real, en el mismo mundo que el departamento (la vereda está 6,46 m más abajo), pensado para poder salir más adelante. Todavía falta la fachada de nuestro edificio: por ahora solo aparece en los reflejos.
+
+1. `src/3d/arboles.mjs` genera los árboles con [ez-tree](https://github.com/dgreenheck/ez-tree) (MIT, `ez-tree-LICENSE.txt`).
+2. `src/3d/calle.py salida ver` saca vistas de prueba y `calle.py salida hornea` calcula la luz por partes: cielo, sol de mañana, de tarde y de atardecer, y faroles.
+3. `src/3d/calle_arma.py salida` escribe `calle.glb` (después pasa por `opt.mjs`), las texturas `calle-*`, los cielos `cielo-*` y `calle.json`.
+
+`src/calle.js` la dibuja: mezcla las luces según la hora y el clima, y hace los reflejos, la lluvia, los charcos, las gotas del vidrio y los relámpagos. El clima (despejado, nublado, lluvia o tormenta) sale del día del juego con `climaDe`, así que es siempre el mismo para la misma partida.
+
+Las fachadas, faroles, texturas y cielos son de [Poly Haven](https://polyhaven.com) (CC0). Los autos están modelados en `calle.py`.
+
 ## Fotos y modelos escaneados
 
-Muebles, telas, pisos, plantas, comida, la calle de la ventana y los cielos salen de fotos y escaneos de [Poly Haven](https://polyhaven.com) (licencia CC0). `src/3d/baja.py` los descarga a la carpeta `PH`. Las paltas de la heladera son el modelo Avocado de [glTF-Sample-Assets](https://github.com/KhronosGroup/glTF-Sample-Assets) (Microsoft, CC0).
+Muebles, telas, pisos, plantas y comida salen de fotos y escaneos de [Poly Haven](https://polyhaven.com) (licencia CC0). `src/3d/baja.py` los descarga a la carpeta `PH`. Las paltas de la heladera son el modelo Avocado de [glTF-Sample-Assets](https://github.com/KhronosGroup/glTF-Sample-Assets) (Microsoft, CC0).
 
 - `foto.py`: texturas `f-*` y pisos/paredes `t-*`; en la casa cada malla usa un material por familia (madera, lino, lana, pintura, atlas de escaneos), el tinte va en el color de vértice y la luz en su propia textura.
 - `telas.py`: ropa de cama simulada (`CAMA`).
 - `real.py`: materiales de foto y escaneos para los equipos y la decoración. `packu.py` cambia solo algunos retratos de la tienda.
-- `hondura.py` (profundidad con Depth Anything V2, solo al preparar) y `calle_foto.py`: la calle real en 360° con paralaje, en cuatro momentos del día.
 - Al hornear con `pasillo.py`, día y noche tienen que salir de la misma corrida.
 
 Los equipos (gabinetes, teclados, mouse, audífonos, micrófonos, cámaras y sillas) están en `src/3d/m3.py`, con relieves finos que `glb.py` hornea como mapa de normales. La ropa, la piel y los ojos de los personajes (`src/3d/ropa.py`, `src/3d/iris.py`) parten de los paquetes de [MakeHuman](https://static.makehumancommunity.org) con licencia CC0.
@@ -60,6 +71,8 @@ Lo que va sobre la estantería y la mesita (`src/3d/repi.py`, modelos `3d/repi*.
 | Público y aplausos | 397434, 138111 | FoolBoyMedia, snakebarney |
 | Pájaros, ciudad y grillos | 207120, 394913, 202749 | ahill86, nikviolinist97, rayjensen |
 | Heladera y reloj | 413566, 256544 | p0lter, Kodack |
+
+`src/sonidos_clima.py` agrega la lluvia ([Rain on Window Loop](https://opengameart.org/content/rain-on-window-loop)) y el trueno ([Rain + Long Thunder](https://opengameart.org/content/rain-long-thunder)), los dos CC0 de OpenGameArt.
 
 ## App de Android
 
