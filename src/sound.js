@@ -27,7 +27,7 @@ function ambiente(){if(!ac||ac.state!=='running'||document.hidden)return;const M
  const y=M.yo,ph=phase(),c=M.act?.cosas?.case?.position,seat=M.sentado,ojo=seat?{x:0,z:.75,yaw:0}:y,de=(x,z,al)=>{const a=x-ojo.x,b=z-ojo.z,d=Math.hypot(a,b),co=Math.cos(ojo.yaw),si=Math.sin(ojo.yaw);return[1/(1+(d/al)**2),clamp((a*co-b*si)/Math.max(.7,d),-1,1)*.7]};
  // los ventiladores arrancan rápido y se van frenando al apagar; en directo giran más
  const on=PCON||BOOT;gira_+=((on?LV||MG.on?1.12:.94:0)-gira_)*(on?.22:.12);if(gira_<.02)gira_=0;const[a,p]=c?de(c.x,c.z,1.1):[0,0];fondoS('pc',gira_*a*.5*(S.T.cool>1?.75:1),.45+gira_*.55,p,.2);
- const[w,q]=[[-2.1,1.3],[-2.1,6.2]].map(z=>de(z[0],z[1],2.2)).sort((a,b)=>b[0]-a[0])[0];fondoS('dia',canta(.25)&&ph<2&&!LV?w*[.34,.24][ph]*(seat?.55:1):0,1,q,1.1);fondoS('no'+'che',ph>1?w*[0,0,.35,.6][ph]:0,1,q,.8);fondoS('calle',w*[.5,.55,.35,.14][ph]+.02,1,q,.8);
+ const[w,q]=[[-2.1,1.3],[-2.1,6.2]].map(z=>de(z[0],z[1],2.2)).sort((a,b)=>b[0]-a[0])[0];const llu=[0,0,.75,1][M.clima|0],cer=1-.55*(M.abierto?.[0]||0);fondoS('lluvia',llu*(.10+w*.62)*cer*(LV?.45:1),M.clima>2?1:.96,q*.6,1.2);fondoS('dia',canta(.25)&&ph<2&&!LV&&!llu?w*[.34,.24][ph]*(seat?.55:1):0,1,q,1.1);fondoS('no'+'che',ph>1&&!llu?w*[0,0,.35,.6][ph]:0,1,q,.8);fondoS('calle',w*[.5,.55,.35,.14][ph]+.02,1,q,.8);
  const[h,hp]=de(-1.8,7.7,1);fondoS('nevera',h>.12?h*.5:0,1,hp);const[l,lp]=de(1.3,.35,.6);fondoS('reloj',l>.2?l*.22:0,1,lp);
  // mientras transmites, tus manos en el teclado y el mouse
  if(LV&&!LV.pause&&!MG.on&&(tecT-=.25)<0){tecT=azar(.5,2.6);if(Math.random()<.72)for(let i=0,t=0,n=2+Math.random()*7|0;i<n;i++,t+=azar(.07,.2))tecla(.16,t);else clic(.16)}}
