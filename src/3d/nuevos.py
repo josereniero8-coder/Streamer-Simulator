@@ -177,7 +177,7 @@ def luz_pie(n,c=0):[luz1,luz2,luz3][n-1](c)
 # ===== PANEL ACÚSTICO =====
 def espuma(nx=4,nz=3,q=3.2):
     """un solo objeto: nx x nz planchas de espuma en cuña, una acostada y la siguiente parada"""
-    T=[TI('espuma',c,.98,0,osc=.42,rel=.8,obj=1.1) for c in('#303238','#2b2d33')];K=8;g=q-.004;fo=.13;al=.42
+    T=[TI('espuma',c,.98,0,osc=.42,rel=.8,obj=1.1) for c in('#adb3bd','#a2a7b1')];K=8;g=q-.004;fo=.13;al=.42
     perf=[(0,0),(.16,.10),(.40,.86),(.46,.98),(.54,.98),(.60,.86),(.84,.10)] # una cuña con la punta roma
     S=[((i+a)*g/K-g/2,-fo-h*(al-.1)) for i in range(K) for a,h in perf]+[(g/2,-fo)]
     for j in range(nz):
