@@ -11,6 +11,7 @@ La página lista está en la raíz (`index.html`, `sw.js`, `manifest.webmanifest
 - `mundo.js`: el mundo 3D (three.js), empaquetado en `lib/mundo.js`
 - `abre.js`: la heladera y las cortinas, que se abren y se cierran
 - `efectos.js`: reflejos, destellos, sombras de contacto, desenfoque de movimiento, partículas y la persona que se ve en el espejo. Los cuatro niveles de gráficos están en `NIV`
+- `webcam.js`: la persona en 3D que se ve en la cámara del directo, sentada, con los brazos en el teclado y el mouse. El cuarto queda guardado como fondo y solo ella se dibuja en cada cuadro
 - `casa3d.js`: une las reglas con el mundo: caminar, sentarse, dormir, cajas
 - `pc.js`, `correo.js`, `logos.js`: la PC, sus apps y sus logos
 - `src/chat.js`: el chat del directo (personas, emotes, insignias, mensajes y segundo monitor). `src/casas.js`: la app Real Estate; sus maquetas salen de `src/3d/obra.py`.

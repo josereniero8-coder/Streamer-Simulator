@@ -108,7 +108,7 @@ function cuadro3(dt,t,now){const M=M3();if(!M)return;{const l=luzPC();if(l!==luz
  if(now-p3T>(LV?seat?200:600:1500)){p3T=now;PC3=PC3||cvs(640,360);const x=PC3.getContext('2d');x.setTransform(1.25,0,0,1.25,0,0);if(LV)fondoLV(x);else if(!PCON&&!MEN){x.fillStyle='#04060b';x.fillRect(0,0,512,288)}else escri(x,$('#app').classList.contains('mon'));M.pantalla('p',PC3)}
  if(visto3().T.mon===4&&now-p3U>400){p3U=now;CH3=CH3||cvs(360,632);const y=CH3.getContext('2d');y.setTransform(2,0,0,2,0,0);if(!PCON&&!MEN&&!LV){y.fillStyle='#04060b';y.fillRect(0,0,180,316)}else if(S.fon2&&!LV){const f=fonC(S.fon2-1);y.drawImage(f,(1024-328)/2,0,328,576,0,0,180,316)}else chatS(y,180,316,CALM?2:t);M.pantalla('p2',CH3)}
  // quieto y con algo encima: la mitad de cuadros para no calentar el teléfono
- if((box||seat||tab)&&now-p3L<30)return;const d=Math.min(.1,(now-p3L)/1000);p3L=now;M.paso(d,t);pisa()}
+ if((box||seat||tab)&&now-p3L<(LV&&seat||tab==='vivo'?NGR<2?48:40:30))return;const d=Math.min(.1,(now-p3L)/1000);p3L=now;M.paso(d,t);pisa()}
 // mantiene el juego fluido: mide los cuadros mientras caminas y ajusta la resolución del 3D a lo que el teléfono puede dar
 function calidad3(dt,now){const r=RIT;if(!GO||!M3())return;
  // no se mide mientras carga, ni quieto frente al monitor o con un menú encima (ahí va a la mitad de cuadros a propósito)
