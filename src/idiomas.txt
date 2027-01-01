@@ -823,9 +823,33 @@ Tus últimos directos|Your latest streams|Suas últimas lives|Tes derniers lives
 de promedio|on average|em média|en moyenne
 Lo que viene|Coming next|O que vem|À venir
 Lo que ya ganas por tu nivel|What your level already gives you|O que seu nível já te dá|Ce que ton niveau t'apporte déjà
-Saldo en Livaro {0}|Livaro balance {0}|Saldo no Livaro {0}|Solde Livaro {0}
-Pago mínimo de $50|Minimum payout of $50|Pagamento mínimo de $50|Paiement minimum de $50
-Se paga cada 7 días si llegas al mínimo. Si no, se acumula.|Paid every 7 days if you reach the minimum. If not, it adds up.|Pago a cada 7 dias se você atingir o mínimo. Se não, acumula.|Versé tous les 7 jours si tu atteins le minimum. Sinon, ça s'accumule.
+Tu próximo cobro {0}|Your next payout {0}|Seu próximo pagamento {0}|Ton prochain paiement {0}
+Cobras mañana|Payout tomorrow|Você recebe amanhã|Paiement demain
+Cobras en {0} días|Payout in {0} days|Você recebe em {0} dias|Paiement dans {0} jours
+Suscriptores: {0}|Subscribers: {0}|Inscritos: {0}|Abonnés : {0}
+Anuncios y suscripciones nuevas|Ads and new subscriptions|Anúncios e inscrições novas|Pubs et nouveaux abonnements
+Livaro te paga cada 7 días. Las donaciones las recibes al terminar cada directo.|Livaro pays you every 7 days. You get donations at the end of each stream.|O Livaro te paga a cada 7 dias. As doações chegam no fim de cada live.|Livaro te paie tous les 7 jours. Tu reçois les dons à la fin de chaque live.
+¡Día de cobro!|Payday!|Dia de pagamento!|Jour de paie !
+Pasaron 7 días y Livaro te pagó.|7 days have passed and Livaro paid you.|Passaram 7 dias e o Livaro te pagou.|7 jours ont passé et Livaro t'a payé.
+Cobrar {0}|Collect {0}|Receber {0}|Encaisser {0}
+Mañana cobras {0}|You get paid {0} tomorrow|Amanhã você recebe {0}|Demain tu reçois {0}
+suscriptor|subscriber|inscrito|abonné
+suscriptores|subscribers|inscritos|abonnés
+Modos del chat|Chat modes|Modos do chat|Modes du chat
+Modo lento|Slow mode|Modo lento|Mode lent
+{0} s + solo subs|{0} s + subs only|{0} s + só inscritos|{0} s + abonnés
+Lento: {0} s|Slow: {0} s|Lento: {0} s|Lent : {0} s
+Solo suscriptores|Subscribers only|Só inscritos|Abonnés seulement
+Tiempo que cada persona espera entre mensajes.|How long each person waits between messages.|Tempo que cada pessoa espera entre mensagens.|Temps d'attente de chacun entre deux messages.
+Se activa al ser afiliado.|Unlocks when you become an affiliate.|Libera quando você vira afiliado.|Disponible quand tu deviens affilié.
+Se activa al ser afiliado|Unlocks when you become an affiliate|Libera quando você vira afiliado|Disponible quand tu deviens affilié
+Todavía no tienes suscriptores.|You don't have subscribers yet.|Você ainda não tem inscritos.|Tu n'as pas encore d'abonnés.
+Todavía no tienes suscriptores|You don't have subscribers yet|Você ainda não tem inscritos|Tu n'as pas encore d'abonnés
+Sin trolls, pero con menos gente en el chat.|No trolls, but fewer people in chat.|Sem trolls, mas com menos gente no chat.|Pas de trolls, mais moins de monde dans le chat.
+Modo lento: cada persona puede escribir cada {0} segundos.|Slow mode: each person can write every {0} seconds.|Modo lento: cada pessoa pode escrever a cada {0} segundos.|Mode lent : chacun peut écrire toutes les {0} secondes.
+Modo lento desactivado.|Slow mode off.|Modo lento desativado.|Mode lent désactivé.
+Ahora solo escriben los suscriptores.|Only subscribers can write now.|Agora só os inscritos escrevem.|Seuls les abonnés peuvent écrire maintenant.
+Ahora puede escribir todo el mundo.|Everyone can write now.|Agora todo mundo pode escrever.|Tout le monde peut écrire maintenant.
 Patrocinio|Sponsorship|Patrocínio|Sponsoring
 Directos con {0} espectadores o más|Streams with {0} viewers or more|Lives com {0} espectadores ou mais|Lives avec {0} spectateurs ou plus
 Sin contrato. Las ofertas llegan al avanzar el tiempo.|No contract. Offers come as time goes by.|Sem contrato. As ofertas chegam com o tempo.|Aucun contrat. Les offres arrivent avec le temps.

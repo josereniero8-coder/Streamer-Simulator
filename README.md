@@ -16,7 +16,7 @@ La página lista está en la raíz (`index.html`, `sw.js`, `manifest.webmanifest
 - `manos.js`: los brazos en primera persona: manos libres, agarrar objetos, llevar muebles por los bordes y la llave al llegar. Usa los mismos brazos que `webcam.js`
 - `casa3d.js`: une las reglas con el mundo: caminar, sentarse, dormir, cajas
 - `pc.js`, `correo.js`, `logos.js`: la PC, sus apps y sus logos
-- `src/chat.js`: el chat del directo (personas, emotes, insignias, mensajes y segundo monitor). `src/casas.js`: la app Real Estate; sus maquetas salen de `src/3d/obra.py`.
+- `src/chat.js`: el chat del directo (personas, emotes, insignias, mensajes, modo lento, solo suscriptores y segundo monitor). `src/casas.js`: la app Real Estate; sus maquetas salen de `src/3d/obra.py`.
 - `horizontal.css`, `apps.css`: interfaz horizontal y apps de la PC
 
 Para regenerarla después de un cambio: `T3=<carpeta con three, esbuild y acorn instalados> sh src/build.sh && python3 src/build-app.py`.

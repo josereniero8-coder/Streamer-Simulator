@@ -44,7 +44,7 @@ function fielD(f){if(f.i<0&&f.v>2&&R01()<.6){const l=VIDF.map((_,i)=>i).filter(i
  const fal=S.ud?S.m-S.ud:0;if(fal>1&&!LV.af){LV.af=1;return{m:fal>2?'¡Volviste! Pensé que habías dejado el canal':'Ayer no hubo directo, ¿todo bien?',r:'Todo bien, necesitaba descansar. ¡Gracias por preguntar!'}}
  if(S.hab[S.time]>2)return{m:S.time===1?'Ya cené y aquí estoy, como siempre :cora:':'Aquí estoy, como siempre a esta hora :cora:',r:'¡Qué bueno verte otra vez!'};
  return{m:pick(['¿Cómo va el día?','¡Otra vez por aquí! :pulgar:','Hoy necesitaba reírme un rato']),r:'¡Qué bueno verte otra vez!'}}
-function fielVive(){const L=LV,q=L.fi?.[0];if(!q||L.t<q.t||L.mini)return;L.fi.shift();const d=fielD(q.f);chatAdd('q',d.m,q.f.n);const o=L.chat[L.chat.length-1];o.fi=q.f;o.fd=d;o.el.classList.add('fi');if(d.h)(L.fq=L.fq||[]).push(q.f)}
+function fielVive(){const L=LV,q=L.fi?.[0];if(!q||L.t<q.t||L.mini)return;L.fi.shift();const d=fielD(q.f);chatAdd('q',d.m,q.f.n,1);const o=L.chat[L.chat.length-1];o.fi=q.f;o.fd=d;o.el.classList.add('fi');if(d.h)(L.fq=L.fq||[]).push(q.f)}
 // al contestarle
 function fielR(o){const f=o.fi,d=o.fd,L=LV;L.fq=(L.fq||[]).filter(x=>x!==f);S.st.rep++;f.a=Math.min(10,f.a+1);add('car',.3*aire(L));add('mood',.6);hy(9);sfx('coin');chatAdd('yo',`@${f.n} ${d.r}`);sube('cora',3);
  if(!d.h)return;const s=VIDF[f.i];if(f.p<s.length-1){f.d=S.m+s[f.p][2];f.p++;return}
