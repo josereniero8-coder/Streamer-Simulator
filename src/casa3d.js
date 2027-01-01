@@ -60,7 +60,7 @@ function apaga(){if(BOOT)clearTimeout(BOOT);if(PCON)sfx('nopc');PCON=BOOT=0;AB=[
 function enciende(ya){if(PCON||BOOT&&!ya)return;if(S.corte)return sinLuz();const f=()=>{BOOT=0;PCON=1;pcEst();if(tab)SPL=''};if(ya){clearTimeout(BOOT);return f()}sfx('pc');BOOT=setTimeout(f,CALM?250:1700);pcEst()}
 function lleva(t){const M=M3();if(!M)return;const ap=$('#app').classList,mon=enMon(t);ap.toggle('mon',mon);if(!mon){ap.remove('ya')}if(!t){M.corre(0);if(M.sentado&&!LV)M.parar();return}if(mon){pantallaMon();M.corre(0);if(M.sentado&&ap.contains('ya'))return;if(!M.sentado)sfx('silla');M.sentar(poseP(),.75).then(()=>{if(enMon(tab)&&!LV)ap.add('ya')})}else if(M.sentado)M.parar().then(()=>{if(tab===t)M.corre(anchoP()/2)});else M.corre(anchoP()/2)}
 const USO={pc:()=>open('pc'),cama:()=>next(),armario:()=>{sfx('cajon');vs='ropa';open('vida')},logros:()=>{vs='logros';open('vida')},cortina:()=>{S.cort=S.cort?0:1;sfx('cortina');hud();save()},heladera:()=>abreH(0),congela:()=>abreH(1),cajas:()=>abreCaja(pendC()[0]?.id)};
-function usar(id){if(!id||LV||MG.on)return;audio();if(id.startsWith('cj:'))return abreCaja(id.slice(3));if(id.startsWith('luz'))return llaveLuz(+id[3]);USO[id]?.()}
+function usar(id){if(!id||LV||MG.on)return;audio();if(!/^(mon|chair|case|desk)/.test(id))M3()?.tocaMano();if(id.startsWith('cj:'))return abreCaja(id.slice(3));if(id.startsWith('luz'))return llaveLuz(+id[3]);USO[id]?.()}
 const abreH=i=>sfx(M3()?.puertaH(i)?'abreh':'cierrah');
 // interruptores: 0 cuarto, 1 cocina, 2 baño
 function llaveLuz(i){sfx('interr');if(S.corte)return toast('No hay luz. Paga la factura en Correo.','no');S.lz[i]=S.lz[i]?0:1;hud();save()}

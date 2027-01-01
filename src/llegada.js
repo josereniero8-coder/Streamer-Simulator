@@ -31,4 +31,6 @@ export class Llegada{
   const qa=new T.Quaternion().setFromEuler(new T.Euler(0,P.g.rotation.y,Math.sin(t*3)*.08)),qb=C.quaternion.clone().multiply(new T.Quaternion().setFromEuler(new T.Euler(-.15,-.35+Math.sin(t*1.7)*.1,-.25))),qc=new T.Quaternion().setFromEuler(new T.Euler(Math.PI/2,0,sv(t,11.1,11.6)*1.5,'ZXY'));L.quaternion.copy(qa).slerp(qb,x).slerp(qc,w);
   // la puerta se abre hacia adentro
   const ab=sv(t,12,13.3);this.hoja.rotation.y=-1.5*ab;if(L.visible&&ab>0)L.visible=false;return t>=DUR}
+ // la llave mientras la tienes tú, vista desde tus ojos
+ mia(C){return this.t>TOMA+.3&&this.t<11.9&&this.ll.visible?this.ll.position.clone().applyMatrix4(C.matrixWorldInverse):null}
  fin(){this.P.g.visible=false;this.G.removeFromParent();this.hoja.rotation.y=0;this.mt.forEach(m=>m.dispose());this.ll.traverse(q=>{q.geometry?.dispose();q.material?.map?.dispose();q.material?.dispose()});for(const t of[this.D.a,this.D.b])t.dispose()}}
