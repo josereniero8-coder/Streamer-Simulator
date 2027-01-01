@@ -11,7 +11,7 @@ html,body{height:100%;background:#0d1222!important}
 #stats{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;padding:0 10px 5px!important;background:none}.need{display:grid;grid-template-columns:20px 1fr;gap:6px;align-items:center;font-size:13px}.need .ico{width:20px;height:20px;grid-row:auto}.need .bar{grid-column:auto;height:9px;background:#33415f}.need span,.need b{display:none}
 #time{display:flex;align-items:center;gap:5px;min-height:28px;padding:3px 10px 5px;background:none;border:0;color:#dbe5f6;font-size:13px}#time i{width:11px;height:11px;background:#44526f}#time em{color:#b9c6de}#time button{min-height:26px;padding:0 9px;font-size:13px;background:#2a80de}
 .float{right:8px!important;left:auto!important;top:100%!important;z-index:9}
-#log{left:calc(var(--sl) + 10px);top:calc(var(--st) + 126px);width:232px;min-height:0;padding:5px 10px;border-radius:10px;background:#0f1830a6;color:#dbe5f6;font-size:13px;line-height:1.3;text-align:left;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#log{left:calc(var(--sl) + 10px);top:calc(var(--st) + 142px);width:232px;min-height:0;padding:5px 10px;border-radius:10px;background:#0f1830a6;color:#dbe5f6;font-size:13px;line-height:1.3;text-align:left;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #log[hidden]{display:none}#log:after{content:"";position:absolute;inset:-4px}
 /* misión: arriba al centro */
 #goal{left:calc(var(--sl) + 254px);right:calc(var(--sr) + 168px);top:calc(var(--st) + 8px);display:flex;justify-content:center}#goal button{display:flex;align-items:center;gap:9px;width:auto;max-width:380px;min-height:46px;padding:4px 14px 4px 6px;border-radius:12px;background:#fff6d6;border:0;color:var(--ink)}#goal.tu button{box-shadow:0 0 0 2px var(--gold)}#goal .g{font-size:13px;line-height:1.25}#goal .g b{font-size:14px}#goal .tile{width:34px;height:34px}
@@ -117,7 +117,7 @@ html,body{height:100%;background:#0d1222!important}
 /* ===== botones y menús compactos ===== el monitor tiene su propia escala, por eso los paneles excluyen .mon */
 #top,#log{width:196px}#top{border-radius:10px}#top .pf{gap:7px;padding:5px 9px 3px 5px}#top .ava{width:34px;height:34px;margin:0}#top h1{font-size:14px}#top .pf p{font-size:12px}#top .m .big{font-size:15.5px}
 #stats{padding:0 9px 3px!important;gap:3px 9px}.need{grid-template-columns:16px 1fr;gap:5px}.need .ico{width:16px;height:16px}.need .bar{height:7px}#time{min-height:22px;padding:1px 9px 4px;font-size:12px;gap:4px}#time i{width:9px;height:9px}#time button{min-height:24px;font-size:12px}
-#log{top:calc(var(--st) + 100px);font-size:12px;padding:4px 9px}
+#log{top:calc(var(--st) + 115px);font-size:12px;padding:4px 9px}
 #goal{left:calc(var(--sl) + 216px);right:calc(var(--sr) + 112px)}#goal button{min-height:38px;padding:3px 12px 3px 6px;gap:7px;max-width:330px;border-radius:10px;position:relative}#goal button:after{content:"";position:absolute;inset:-4px}#goal .g{font-size:12px;line-height:1.2}#goal .g b{font-size:13px}#goal .tile{width:27px;height:27px}#goal .ring{font-size:14px}
 #ics{gap:7px}#ics button{width:40px;height:40px;border-radius:10px}#ics button:after,#nav button:after{content:"";position:absolute;inset:-4px}#ics .ico{width:25px;height:25px}#ics svg.i{width:21px;height:21px}#ics i{min-width:18px;height:18px;font-size:12px;line-height:18px}
 #joy{width:96px;height:96px;left:calc(var(--sl) + 22px);bottom:calc(var(--sb) + 16px)}#joy i{width:42px;height:42px;margin:-21px}
@@ -215,7 +215,7 @@ html,body{height:100%;background:#0d1222!important}
 /* ===== menús del cuarto más chicos ===== */
 #top,#log{width:152px}#top{border-radius:9px;background:#0f1830c4}#top .pf{gap:6px;padding:4px 7px 2px 4px}#top .ava{width:26px;height:26px}#top h1{font-size:12px}#top .pf p{font-size:10.5px;line-height:1.2}#top .m .big{font-size:13px}#top .m p{font-size:10.5px}
 #stats{padding:0 7px 2px!important;gap:2px 7px}.need{grid-template-columns:13px 1fr;gap:4px}.need .ico{width:13px;height:13px}.need .bar{height:5px}#time{min-height:18px;padding:0 7px 3px;font-size:10.5px;gap:3px}#time i{width:7px;height:7px}#time button{min-height:22px;font-size:11px}
-#log{top:calc(var(--st) + 80px);font-size:10.5px;line-height:1.25;padding:3px 7px;border-radius:8px}
+#log{top:calc(var(--st) + 93px);font-size:10.5px;line-height:1.25;padding:3px 7px;border-radius:8px}
 #goal,#toasts{left:calc(var(--sl) + 170px)}#goal{gap:4px;align-items:flex-start}#goal button:first-child{min-height:30px;padding:2px 9px 2px 5px;gap:6px;max-width:290px;border-radius:9px;background:#fff6d6e6}#goal.tu button:first-child{box-shadow:0 0 0 1.5px var(--gold)}#goal .g{font-size:10.5px;line-height:1.2}#goal .g b{font-size:11.5px}#goal .tile{width:20px;height:20px;border-radius:5px}#goal .ring{font-size:11px}
 #goal .ga,#goal.tu .ga{flex:none;width:30px;min-height:30px;padding:0;display:grid;place-items:center;border-radius:9px;background:#fff6d6e6;box-shadow:none}#goal .ga:after{inset:-7px}#goal .ga svg{width:16px;height:16px;fill:none;stroke:#6b5310;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}#goal.oc button:first-child{display:none}#goal.oc .ga{min-height:22px;width:40px;background:#fff6d6b8}
 @container (max-width:760px){#top,#log{width:148px}#top .pf p{font-size:10.5px}#top .ava{width:24px;height:24px}#goal,#toasts{left:calc(var(--sl) + 164px)}}
