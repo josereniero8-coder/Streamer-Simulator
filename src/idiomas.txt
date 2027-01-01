@@ -2048,3 +2048,6 @@ mañana madrugo, pero me quedo un rato más|early start tomorrow, but I'll stay 
 se escuchó tu panza :jaja:|I heard your stomach :jaja:|deu para ouvir sua barriga :jaja:|on a entendu ton ventre :jaja:
 Por la noche y los fines de semana hay más gente conectada.|There are more people online at night and on weekends.|À noite e nos fins de semana tem mais gente online.|Le soir et le week-end, il y a plus de monde en ligne.
 Transmite a la misma hora y tu público se acostumbra.|Stream at the same time and your audience gets used to it.|Transmita no mesmo horário e seu público se acostuma.|Streame à la même heure et ton public s'habitue.
+Estilo de los gráficos|Graphics style|Estilo dos gráficos|Style graphique
+Dibujo animado|Cartoon|Desenho animado|Dessin animé
+Realista|Realistic|Realista|Réaliste

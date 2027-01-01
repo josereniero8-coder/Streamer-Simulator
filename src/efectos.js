@@ -1,6 +1,7 @@
 // ===== CALIDAD, DESTELLOS, REFLEJOS Y PERSONAJE =====  lo usa mundo.js
 import*as T from'three';
 import{Reflector}from'three/examples/jsm/objects/Reflector.js';
+import{recto,DIB}from'./dibujo.js';
 const V3=T.Vector3;
 // 0 bajos, 1 medios, 2 altos, 3 ultra
 export const NIV=[{sol:1024,key:512,esp:256,hoj:.45,hie:.35},{sol:2048,key:1024,esp:384,hoj:.8,hie:.8},{sol:2048,key:1024,esp:640,hoj:1,hie:1,post:1,piso:.4,som:1},{sol:2048,key:1024,esp:896,hoj:1,hie:1,post:1,piso:.5,ao:1,som:1,x4:1,vid:1}];
@@ -58,7 +59,7 @@ const lin=c=>new T.Color(c),div=(a,b)=>new T.Color(a.r/b.r,a.g/b.g,a.b/b.b),REF=
 export class Persona{
  constructor(K){this.K=K;/* uCa cabeza, uPa vaivén al caminar, uBr brazo derecho levantado */this.u={uCa:{value:0},uPa:{value:0},uEy:{value:EY},uBr:{value:0}};this.g=new T.Group;this.g.visible=false;this.s=new T.Group;this.s.visible=false;this.k='';this.t0=2}
  async pieza(n){return this.K.pide('cu'+n,async()=>{const r=await this.K.modelo(n),o={};r.traverse(m=>{if(m.isMesh)o[m.name.replace(/[._]?\d+$/,'')]=plano(m)});return o})}
- mat(o,extra){const m=new T.MeshStandardMaterial({roughness:.7,envMap:this.K.neutro(),...o});m.onBeforeCompile=q=>{doblado(q,this.u,this.DOB);extra?.(q)};m.customProgramCacheKey=()=>'cu'+(this.kd||'')+(extra?extra.k:'');return m}
+ mat(o,extra){const m=recto(new T.MeshStandardMaterial({roughness:.7,envMap:this.K.neutro(),...o}));m.onBeforeCompile=q=>{doblado(q,this.u,this.DOB);extra?.(q)};m.customProgramCacheKey=()=>'cu'+(this.kd||'')+(extra?extra.k:'');return m}
  async viste(l){// l: {skin,hair,hood,style,f,top,gl,ne,bd}
   const k=JSON.stringify(l);if(k===this.k)return;this.k=k;const im=n=>this.K.imagen(this.K.U(n+'.webp')),st=l.style|0,L=['cu-t'+(l.top|0),'cu-p'+(st===3?3:st)];if(st===3)L.push('cu-c');if(l.gl)L.push('cu-g'+l.gl);if(l.ne)L.push('cu-n'+l.ne);if(l.bd&&l.f!==1)L.push('cu-v'+l.bd);
   const[B,...P]=await Promise.all([this.pieza('cu'),...L.map(n=>this.pieza(n))]),tx={};await Promise.all(['cu-a','cu-b','cu-oa','cu-ob','cu-m','cu-r','cu-j','cu-z',...L.filter(n=>!/-[pv]/.test(n))].map(async n=>{tx[n]=await im(n)}));if(k!==this.k)return;
@@ -67,7 +68,7 @@ export class Persona{
   this.cara=null;const boca=q=>{q.fragmentShader=q.fragmentShader.replace('#include <common>','#include <common>\nvarying float vBo;').replace('#include <opaque_fragment>','outgoingLight*=1.-vBo*.94;\n#include <opaque_fragment>')};boca.k='b';pon(B[ab],this.mat({map:tx['cu-'+ab],color:piel,roughness:.52},this.DOB?boca:undefined));pon(B['o'+ab],this.mat({map:tx['cu-o'+ab],roughness:.08}));pon(B['s'+ab],this.mat({color:'#140d0b',side:T.DoubleSide},sinDos));pon(B['c'+ab],this.mat({color:pelo.clone().multiplyScalar(.55),side:T.DoubleSide,vertexColors:true},sinDos));pon(B.m,this.mat({map:tx['cu-m'],color:piel,roughness:.55}));if([1,4].includes(l.top|0))pon(B.r,this.mat({map:tx['cu-r'],color:piel,roughness:.55},mete('1.21','1.30')));if((l.top|0)!==5)pon(B.j,this.mat({map:tx['cu-j'],roughness:.95},mete('.91','.95')));pon(B.z,this.mat({map:tx['cu-z'],roughness:.8}));
   L.forEach((n,i)=>{for(const q in P[i])pon(P[i][q],/-[pv]/.test(n)?this.mat({color:pelo.clone().multiplyScalar(l.ba||1).lerp(lin('#fff'),.02),side:T.DoubleSide,vertexColors:true,roughness:.62,envMapIntensity:.55},sinDos):/-[tc]/.test(n)?this.mat({map:tx[n],roughness:.9},tel):this.mat({map:tx[n],roughness:.3,metalness:l.ne===1&&/-n/.test(n)?.7:0}))});
   for(const G of[this.g,this.s])for(const c of[...G.children]){G.remove(c);if(G===this.g)c.material.dispose()}
-  this.sm=this.sm||new T.MeshBasicMaterial({colorWrite:false,depthWrite:false});if(!this.dm){this.dm=new T.MeshDepthMaterial({side:T.DoubleSide});this.dm.onBeforeCompile=q=>doblado(q,this.u)}
+  this.sm=this.sm||recto(new T.MeshBasicMaterial({colorWrite:false,depthWrite:false}));if(!this.dm){this.dm=recto(new T.MeshDepthMaterial({side:T.DoubleSide}));this.dm.onBeforeCompile=q=>doblado(q,this.u)}
   for(const[g,m]of N){if(!g)continue;const o=new T.Mesh(g,m);o.frustumCulled=false;o.layers.set(1);this.g.add(o);if(g===B[ab])this.cara=o;if(g===B.z)o.userData.pie=1;const h=new T.Mesh(g,this.sm);h.frustumCulled=false;h.castShadow=true;h.customDepthMaterial=this.dm;this.s.add(h)}
   this.listo=1;this.nuevo=1}
  parpadea(dt){if(this.cara?.morphTargetInfluences){this.t0-=dt;const u=-this.t0/.16;if(this.t0<0)this.cara.morphTargetInfluences[0]=Math.max(0,Math.sin(Math.min(1,u)*Math.PI));if(u>1){this.t0=1.8+Math.random()*3.5;this.cara.morphTargetInfluences[0]=0}}}
