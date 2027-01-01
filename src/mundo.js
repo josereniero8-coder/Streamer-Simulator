@@ -360,6 +360,7 @@ function manos(t,dt){if(!ACT||!E?.look)return;MAO=MAO||new Manos({pide,modelo,im
  if(g!==MAOo){fantasma(MAOo,0);MAOo=g||null;const z=c&&c.getSize(new V3);MAO.lleva=!!z&&z.x<.75&&z.y<.55&&z.z<.5&&!PARED.includes(id);MAO.toma(MAO.lleva?g:null,c);if(MAO.lleva)fantasma(g,1)}
  if(g&&!MAO.lleva){g.updateMatrixWorld();let a=9,b=-9,y=0,n=0;const v=new V3;for(let i=0;i<8;i++){v.set(i&1?c.max.x:c.min.x,i&2?c.max.y:c.min.y,i&4?c.max.z:c.min.z).applyMatrix4(g.matrixWorld).applyMatrix4(CAM.matrixWorldInverse);const d=Math.max(.3,-v.z);a=Math.min(a,v.x/d);b=Math.max(b,v.x/d);y+=v.y/d;n++}lados=[[-a*.48,y/n*.48],[b*.48,y/n*.48]]}
  const z=YO.z>4.07?YO.x>.57?2:1:0,l=FOC.uLz.value[z],lla=FIL?.L.mia?.(CAM);
+ if(FIL){const o=FIL.L.ll,d=lla?MAO.s:FIL.L.G;if(o.parent!==d)d.add(o)}
  MAO.va=MAO.paso(CAM,{ver:lla||!(fijo||cine||MEN||FIL||window.MUNDO.camP),yo:YO,t,dt,calma:CALMA,luz:[l.x,l.y,l.z],env:ES.environment,lados,llave:lla})}
 const ED={on:0,ve:null,id:null,no:''};let MARCO=null;
 // lo que señala un rayo, comparando con la caja de cada objeto

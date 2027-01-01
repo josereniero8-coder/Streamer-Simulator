@@ -33,4 +33,4 @@ export class Llegada{
   const ab=sv(t,12,13.3);this.hoja.rotation.y=-1.5*ab;if(L.visible&&ab>0)L.visible=false;return t>=DUR}
  // la llave mientras la tienes tú, vista desde tus ojos
  mia(C){return this.t>TOMA+.3&&this.t<11.9&&this.ll.visible?this.ll.position.clone().applyMatrix4(C.matrixWorldInverse):null}
- fin(){this.P.g.visible=false;this.G.removeFromParent();this.hoja.rotation.y=0;this.mt.forEach(m=>m.dispose());this.ll.traverse(q=>{q.geometry?.dispose();q.material?.map?.dispose();q.material?.dispose()});for(const t of[this.D.a,this.D.b])t.dispose()}}
+ fin(){this.P.g.visible=false;this.G.removeFromParent();this.ll.removeFromParent();this.hoja.rotation.y=0;this.mt.forEach(m=>m.dispose());this.ll.traverse(q=>{q.geometry?.dispose();q.material?.map?.dispose();q.material?.dispose()});for(const t of[this.D.a,this.D.b])t.dispose()}}
