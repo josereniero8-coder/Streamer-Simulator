@@ -54,6 +54,8 @@ Muebles, telas, pisos, plantas y comida salen de fotos y escaneos de [Poly Haven
 
 Los equipos (gabinetes, teclados, mouse, audífonos, micrófonos, cámaras y sillas) están en `src/3d/m3.py`, con relieves finos que `glb.py` hornea como mapa de normales. El micrófono de radio, la silla negra, las luces de pie y los paneles acústicos están en `src/3d/nuevos.py`. La ropa, la piel y los ojos de los personajes (`src/3d/ropa.py`, `src/3d/iris.py`) parten de los paquetes de [MakeHuman](https://static.makehumancommunity.org) con licencia CC0.
 
+Las placas de seguidores (`3d/plq1..4.glb`: bronce, plata, oro y diamante) salen de `src/3d/placas.py`, que también hace sus retratos para la celebración (`img/plq*.webp`). El nombre del canal lo escribe el juego sobre la chapa (`premios` en `mundo.js`).
+
 Lo que va sobre la estantería y la mesita (`src/3d/repi.py`, modelos `3d/repi*.glb`) se hornea aparte con `glb.py`. Si se vuelve a hornear el cuarto, hay que pasar `src/3d/quita.mjs` a `c0.glb` para sacar las copias simplificadas.
 
 ## Sonidos
