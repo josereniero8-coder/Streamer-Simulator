@@ -237,3 +237,9 @@ html,body{height:100%;background:#0d1222!important}
 /* aviso de versión nueva: nunca encima de un directo, de un aviso ni de un panel */
 #nuv{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 12px);transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:10px;padding:7px 7px 7px 14px;border:0;border-radius:14px;background:#14204a;color:#fff;font:500 14px Fredoka,sans-serif;white-space:nowrap;box-shadow:0 4px 14px #0006}#nuv b{background:#ffc72e;color:#2b1d00;border-radius:10px;padding:7px 12px;font-weight:600}
 body:has(#live.on) #nuv,body:has(#modal.open) #nuv,body:has(#sheet.open) #nuv,body:has(#party.on) #nuv,body:has(#carga) #nuv{display:none}
+/* comida, horario y gente fiel */
+#stats{grid-template-columns:1fr 1fr 1fr}#app #stats button.need{min-height:0;padding:0;background:none;border:0;box-shadow:none;color:inherit;position:relative;text-align:left}#app #stats button.need:after{content:"";position:absolute;inset:-9px -8px}#stats button.need .bar{display:block}
+.hor{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;margin:4px 10px;padding:8px 12px;border-radius:8px;background:#262b3a;color:#fff;font-size:15px}.hor>span:nth-of-type(1){text-align:right;color:#ffd88a}.hor small{grid-row:2;grid-column:1;font-size:13px;color:#b9c0d2}.hor .lv{grid-row:2;grid-column:2;justify-self:end}
+.avf{width:44px;height:44px;flex:none}.avf svg{width:100%;height:100%;display:block}
+#modal .dos .acts{grid-template-columns:1fr 1fr!important}
+#app #chat .q.fi{flex-wrap:wrap}#chat .fi .cu{flex:1 0 70%}#chat .fi em{margin-left:auto}

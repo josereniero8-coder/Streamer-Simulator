@@ -23,7 +23,7 @@ vec3 cara(vec3 p){vBo=0.;if(p.y<1.47||p.z<-.09)return p;vec3 o=p;p.y-=uFa*smooth
 vec3 brazo(vec3 q,vec3 v,float n,int i){float s=i==0?1.:-1.;q.x*=s;v.x*=s;vec3 ho=${f3(HO)},co=${f3(CO)},mu=${f3(MU)},d1=${f3(D1)},d2=${f3(D2)},de=${f3(DE)};
  float a=dot(q-co,d2)/${L2.toFixed(5)},wc=smoothstep(-.048,.048,dot(q-co,normalize(d1+d2))),wm=smoothstep(-.022,.026,dot(q-mu,normalize(d2+de)));vec3 A,B,C;float tw=uDe[i].x*smoothstep(.05,1.,a);
  // dedos: se doblan en los nudillos y en las dos falanges; el pulgar se arrima aparte (uPu)
- vec3 ee=vec3(0.,.60,.80),h=q,hn=v;float lar=dot(q-mu,de),lat=dot(q-mu,ee);if(lar>.0){float cu=uDe[i].y+uDe[i].z*sin(uDe[i].w+lat*150.),pu=smoothstep(.034,.050,lat)*smoothstep(.090,.084,lar)*smoothstep(.012,.045,lar)*uPu[i],me=step(.0,1.-step(.044,lat)*step(lar,.088)-.5);
+ vec3 ee=vec3(0.,.60,.80),h=q,hn=v;float lar=dot(q-mu,de),lat=dot(q-mu,ee);if(lar>.0){float cu=uDe[i].y+uDe[i].z*sin(uDe[i].w+lat*150.),th=.034+max(0.,lar-.050)*.90,pu=smoothstep(th,th+.012,lat)*smoothstep(.090,.0845,lar)*smoothstep(.012,.045,lar)*uPu[i],me=1.-step(.054,lat)*step(lar,.0875);
   float k=.126-abs(lat-.012)*.20,a3=cu*.35*smoothstep(-.007,.007,lar-k-.026)*me,a2=cu*.60*smoothstep(-.008,.008,lar-k)*me,a1=cu*.65*smoothstep(.078,.100,lar)*me;
   vec3 n3=mu+de*(k+.026)+vec3(.003,0.,0.),n2=mu+de*k+vec3(.008,0.,0.),n1=mu+de*.089+vec3(.012,0.,0.);h=n3+ej(h-n3,ee,-a3);h=n2+ej(h-n2,ee,-a2);h=n1+ej(h-n1,ee,-a1);hn=ej(v,ee,-a1-a2-a3);
   if(pu!=0.){vec3 np=mu+de*.020+ee*.024;h=np+ej(h-np,vec3(1.,0.,0.),pu);hn=ej(hn,vec3(1.,0.,0.),pu);}}

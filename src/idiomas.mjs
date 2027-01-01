@@ -29,7 +29,7 @@ export function pasa(src,ok,ve){const a=parse(src,{ecmaVersion:2024,sourceType:/
    return'`'+T.map(o=>{const u=o.t==='x'&&una(o.p);if(u)return es(u.x)+'${'+u.c+'}'+es(u.z);return o.p.map(x=>typeof x==='string'?es(x):'${'+da(x,null)+'}').join('')}).join('')+'`'}
   return copia(n)}
  return src.slice(0,a.start)+copia(a)+src.slice(a.end)}
-export const ARCH='people data paint items art sound mini story meta room orden casa3d correo logos casas chat pc game mundo'.split(' ');
+export const ARCH='people data paint items art sound mini story meta habitos room orden casa3d correo logos casas chat pc game mundo'.split(' ');
 if(process.argv[2]){const[,,D,O]=process.argv,T=fs.readFileSync(D+'/idiomas.txt','utf8').split('\n').filter(Boolean).map(l=>l.split('|')),ok=new Set(T.map(l=>l[0])),us=new Set,nu=[];
  const H=fs.readFileSync(D+'/head.html','utf8');for(const f of ['minis',...ARCH])fs.writeFileSync(`${O}/${f}.js`,pasa(fs.readFileSync(`${D}/${f}.js`,'utf8'),ok,k=>ok.has(k)?us.add(k):nu.push(f+': '+k)));
  fs.mkdirSync(D+'/../lang',{recursive:true});['en','pt','fr'].forEach((l,i)=>fs.writeFileSync(`${D}/../lang/${l}.js`,'LD='+JSON.stringify(Object.fromEntries(T.filter(t=>t[i+1]!==t[0]).map(t=>[t[0],t[i+1]])))));

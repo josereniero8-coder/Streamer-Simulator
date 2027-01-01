@@ -30,12 +30,12 @@ export class Manos{
     else if(uno){/* algo chico lo agarra la derecha */d=new V3(-.30,.10,1).normalize();p=new V3(-1,-.12,-.25).normalize();w=new V3(-.01+ob.x/2,this.ce.y-.004,this.ce.z-.005).addScaledVector(d,-.085).addScaledVector(p,-.026);c=.95}
     else{/* se sostiene por los costados, con los dedos por debajo si es chato */const ch=ob.y<.09;d=new V3(ch?-.75:-.22,ch?-.05:.25,1).normalize();p=ch?new V3(-.42,.90,-.05):new V3(-1,.05,.1);p.normalize();w=new V3(ob.x/2,this.ce.y+(ch?-.020:Math.max(-.02,-.17-this.ce.y+0)),this.ce.z+(ch?.03:-.03)).addScaledVector(d,-.088).addScaledVector(p,-.030);c=ch?.35:.35}}
    else if(e.lados){/* algo grande: las manos lo toman de los bordes */const q=e.lados[i];w=new V3(cl(q[0]+.045,.13,Math.min(.34,f*.50*.8)),cl(q[1],-.20,-.055),.40);d=new V3(-.10,.22,1);p=new V3(-1,.0,.25);c=.16}
-   else if(e.llave&&i){const q=e.llave;w=new V3(-q.x+.012,q.y-.022,-q.z-.105);d=new V3(-.12,.16,1);p=new V3(-.95,-.3,0);c=1.05}
+   else if(e.llave&&i){const q=e.llave;w=new V3(q.x+.030,q.y-.004,-q.z-.100);d=new V3(-.12,.16,1);p=new V3(-.95,-.3,0);c=1.05}
    else[w,d,p,c]=this.libre(i,an,i?to:0);
    if(!ob){w.x+=n(.9,i*2)*.003;w.y+=n(1.25,i)*.004+(calma?0:Math.cos(pa*1.6)*.007*m);w.z+=calma?0:s*Math.sin(pa*.8)*.045*m}
    const r=e.llave&&i?1:k*(to?1.8:1);M.w.lerp(w,Math.min(1,r));M.d.lerp(d.normalize(),k);M.p.lerp(p.normalize(),k);M.c+=(c-M.c)*k;
    const W=M.w.clone();W.x+=s*g;W.y-=(1-sv(cl(this.v)))*.30;W.z+=0;/* de la vista al cuerpo */W.y+=EY;
-   const tw=codo(U,i,W,M.d.clone().normalize(),M.p.clone().normalize());this.pu=this.pu||[.42,.42];this.pu[i]+=((ob&&ob.y<.09&&ob.x>.16?-.25:.42)-this.pu[i])*k;U.uPu.value[i]=this.pu[i];U.uDe.value[i].set(tw,M.c,calma?0:.03,t*1.1+i*2)}
+   const tw=codo(U,i,W,M.d.clone().normalize(),M.p.clone().normalize());this.pu=this.pu||[.42,.42];this.pu[i]+=((ob&&ob.y<.09&&ob.x>.16?-.25:.30)-this.pu[i])*k;U.uPu.value[i]=this.pu[i];U.uDe.value[i].set(tw,M.c,calma?0:.03,t*1.1+i*2)}
   // pegadas a la vista
   const G=this.P.g;G.visible=true;G.quaternion.copy(C.quaternion).multiply(this.q=this.q||new Q().setFromAxisAngle(new V3(0,1,0),Math.PI));G.position.set(0,-EY,0).applyQuaternion(G.quaternion).add(C.position);
   if(ob){const o=this.ob,c=this.ce;o.position.set(-c.x-g,c.y-(1-sv(cl(this.v)))*.30,-c.z);if(ob.x<.16)o.position.x+=.01;o.position.applyQuaternion(C.quaternion).add(C.position);o.quaternion.copy(C.quaternion).multiply(new Q().setFromAxisAngle(new V3(1,0,0),this.ra))}
