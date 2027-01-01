@@ -13,6 +13,7 @@ La página lista está en la raíz (`index.html`, `sw.js`, `manifest.webmanifest
 - `abre.js`: la heladera y las cortinas, que se abren y se cierran
 - `efectos.js`: reflejos, destellos, sombras de contacto, desenfoque de movimiento, partículas y la persona que se ve en el espejo. Los cuatro niveles de gráficos están en `NIV`
 - `webcam.js`: la persona en 3D que se ve en la cámara del directo, sentada, con los brazos en el teclado y el mouse. El cuarto queda guardado como fondo y solo ella se dibuja en cada cuadro
+- `manos.js`: los brazos en primera persona: manos libres, agarrar objetos, llevar muebles por los bordes y la llave al llegar. Usa los mismos brazos que `webcam.js`
 - `casa3d.js`: une las reglas con el mundo: caminar, sentarse, dormir, cajas
 - `pc.js`, `correo.js`, `logos.js`: la PC, sus apps y sus logos
 - `src/chat.js`: el chat del directo (personas, emotes, insignias, mensajes y segundo monitor). `src/casas.js`: la app Real Estate; sus maquetas salen de `src/3d/obra.py`.
@@ -27,6 +28,8 @@ La fuente Fredoka se distribuye con su propia licencia (`fredoka-LICENSE.txt`). 
 ## Gráficos 3D
 
 Todo se modela con Blender (`pip install bpy`) desde `src/3d/`. `glb.py` exporta cada pieza a `3d/`, y `cuartos.py` arma el cuarto. `pasillo.py` suma la cocina y el baño, y hornea la luz de toda la casa, de día y de noche (`pas-*` y `c0-*`; `python pasillo.py salida ver` saca vistas de prueba). `icons.py` y `pack.py` hacen las miniaturas de `img/`. `nevera.py` arma el interior de la heladera (`nev*`) con los objetos escaneados de la cocina, que saca `saca.mjs` de `pas.glb`.
+
+`src/3d/pulgar.mjs` cierra el hueco del pulgar en `3d/cu.glb`. Si se vuelve a exportar el cuerpo con `cuerpo.py`, hay que correrlo otra vez con `u,v` = `0.63004,0.37656`.
 
 La persona del espejo sale de `cuerpo.py` (`cu*`). `detalles.py` hace el detalle fino que se ve al acercarse (`t-det.webp`), y `clases.py` marca en los modelos del cuarto qué es madera, tela o pintura.
 
