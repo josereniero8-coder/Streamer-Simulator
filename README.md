@@ -6,6 +6,7 @@ La página lista está en la raíz (`index.html`, `sw.js`, `manifest.webmanifest
 - `items.js`, `art.js`, `paint.js`: dibujos, personajes y escenas
 - `mini.js`: los trece minijuegos
 - `story.js`: historias con consecuencias, premios, equipo, marca, logros y primeros pasos
+- `habitos.js`: la vida fuera de los juegos: horario y costumbre del público, comida, siesta y gente fiel del chat
 - `sound.js`: efectos y música
 - `game.js`, `orden.js`: reglas y pantallas
 - `mundo.js`: el mundo 3D (three.js), empaquetado en `lib/mundo.js`

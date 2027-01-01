@@ -760,8 +760,6 @@ Logros: {0} más|Achievements: {0} more|Conquistas: mais {0}|Succès : {0} de pl
 Un amigo nuevo|A new friend|Uma amizade nova|Un nouvel ami
 Ánimo|Mood|Ânimo|Moral
 Salud|Health|Saúde|Santé
-Carisma|Charisma|Carisma|Charisme
-Habilidad|Skill|Habilidade|Talent
 Ya es hora de dormir|It's time to sleep|Já é hora de dormir|C'est l'heure de dormir
 Te faltan {0}|You're short {0}|Faltam {0}|Il te manque {0}
 Ocupa la|Takes the|Ocupa a|Occupe :
@@ -1928,3 +1926,101 @@ Actualizar|Update|Atualizar|Actualiser
 Ajuste de cámara|Camera settings|Ajuste de câmera|Réglage de la caméra
 Inclinar|Tilt|Inclinar|Incliner
 Restablecer|Reset|Voltar ao original|Réinitialiser
+Lunes|Monday|Segunda|Lundi
+Martes|Tuesday|Terça|Mardi
+Miércoles|Wednesday|Quarta|Mercredi
+Jueves|Thursday|Quinta|Jeudi
+Viernes|Friday|Sexta|Vendredi
+Sábado|Saturday|Sábado|Samedi
+Domingo|Sunday|Domingo|Dimanche
+Mucha gente conectada|Lots of people online|Muita gente online|Beaucoup de monde en ligne
+Hay gente conectada|Some people online|Tem gente online|Du monde en ligne
+Poca gente conectada|Few people online|Pouca gente online|Peu de monde en ligne
+Tu público te espera a esta hora|Your audience expects you at this time|Seu público te espera neste horário|Ton public t'attend à cette heure
+Tu público empieza a conocer este horario|Your audience is learning this time slot|Seu público começa a conhecer este horário|Ton public commence à connaître cet horaire
+Transmite varios días a esta hora y tu público se acostumbra|Stream at this time for several days and your audience gets used to it|Transmita vários dias neste horário e seu público se acostuma|Streame plusieurs jours à cette heure et ton public s'habitue
+Tu público ya te espera por la noche|Your audience now expects you at night|Seu público já te espera à noite|Ton public t'attend maintenant le soir
+Tu público ya te espera por la tarde|Your audience now expects you in the afternoon|Seu público já te espera à tarde|Ton public t'attend maintenant l'après-midi
+Tu público ya te espera por la mañana|Your audience now expects you in the morning|Seu público já te espera de manhã|Ton public t'attend maintenant le matin
+Comida|Food|Comida|Nourriture
+Tu heladera|Your fridge|Sua geladeira|Ton frigo
+Queda una comida.|One meal left.|Resta uma refeição.|Il reste un repas.
+Quedan {0} comidas.|{0} meals left.|Restam {0} refeições.|Il reste {0} repas.
+No queda nada que alcance para una comida.|There isn't enough left for a meal.|Não sobrou nada que dê para uma refeição.|Il ne reste pas de quoi faire un repas.
+No tienes hambre.|You're not hungry.|Você não está com fome.|Tu n'as pas faim.
+Te mueres de hambre.|You're starving.|Você está morrendo de fome.|Tu meurs de faim.
+Comer algo|Eat something|Comer algo|Manger quelque chose
+Comiste algo rico|You ate something tasty|Você comeu algo gostoso|Tu as bien mangé
+Hacer el súper: {0} comidas (${1})|Buy groceries: {0} meals (${1})|Fazer compras: {0} refeições (${1})|Faire les courses : {0} repas ({1} $)
+Hice el súper por {0}.|I bought groceries for {0}.|Fiz as compras por {0}.|J'ai fait les courses pour {0}.
+Pedir una pizza (${0})|Order a pizza (${0})|Pedir uma pizza (${0})|Commander une pizza ({0} $)
+Pedí una pizza. Llegó tibia, pero me alegró el día.|I ordered a pizza. It arrived lukewarm, but it made my day.|Pedi uma pizza. Chegou morna, mas alegrou meu dia.|J'ai commandé une pizza. Elle est arrivée tiède, mais elle a égayé ma journée.
+Llegó tu pizza|Your pizza is here|Sua pizza chegou|Ta pizza est arrivée
+Me acosté con hambre y dormí mal.|I went to bed hungry and slept badly.|Fui dormir com fome e dormi mal.|Je me suis couché le ventre vide et j'ai mal dormi.
+Un amigo me dejó comida en la puerta.|A friend left food at my door.|Um amigo deixou comida na minha porta.|Un ami m'a laissé à manger devant la porte.
+Tienes hambre: abre la heladera|You're hungry: open the fridge|Você está com fome: abra a geladeira|Tu as faim : ouvre le frigo
+Tienes hambre: come algo antes de transmitir.|You're hungry: eat something before streaming.|Você está com fome: coma algo antes de transmitir.|Tu as faim : mange quelque chose avant de streamer.
+Descansé un rato.|I rested for a while.|Descansei um pouco.|Je me suis reposé un moment.
+Descansando…|Resting…|Descansando…|Repos…
+Tu cama|Your bed|Sua cama|Ton lit
+Descansar hasta la tarde|Rest until the afternoon|Descansar até a tarde|Se reposer jusqu'à l'après-midi
+Descansar hasta la noche|Rest until the evening|Descansar até a noite|Se reposer jusqu'au soir
+Dormir hasta mañana|Sleep until tomorrow|Dormir até amanhã|Dormir jusqu'à demain
+Seguir despierto|Stay awake|Continuar acordado|Rester éveillé
+Mañana tengo examen y no estudié nada :susto:|I have an exam tomorrow and I haven't studied :susto:|Amanhã tenho prova e não estudei nada :susto:|J'ai un examen demain et je n'ai rien révisé :susto:
+¡Cierra el directo y a estudiar! Aquí te esperamos.|Close the stream and go study! We'll be here.|Feche a live e vá estudar! A gente te espera.|Ferme le live et va réviser ! On t'attend ici.
+¡Aprobé el examen! :copa:|I passed the exam! :copa:|Passei na prova! :copa:|J'ai réussi l'examen ! :copa:
+¡Sabía que podías! Felicidades.|I knew you could do it! Congrats.|Eu sabia que você conseguia! Parabéns.|Je savais que tu pouvais ! Félicitations.
+Hoy perdí mi trabajo. Vine a distraerme un rato :llora:|I lost my job today. I came here to take my mind off it :llora:|Perdi meu emprego hoje. Vim me distrair um pouco :llora:|J'ai perdu mon travail aujourd'hui. Je viens me changer les idées :llora:
+Lo siento mucho. Yo también empecé así.|I'm so sorry. That's how I started too.|Sinto muito. Eu também comecei assim.|Je suis désolé. Moi aussi, j'ai commencé comme ça.
+Mañana tengo una entrevista, deséenme suerte :rayo:|I have an interview tomorrow, wish me luck :rayo:|Amanhã tenho uma entrevista, me desejem sorte :rayo:|J'ai un entretien demain, souhaitez-moi bonne chance :rayo:
+¡Toda la suerte! Cuéntanos cómo te va.|Best of luck! Tell us how it goes.|Toda a sorte! Conta pra gente como foi.|Bonne chance ! Raconte-nous comment ça se passe.
+¡Me dieron el trabajo! :copa:|I got the job! :copa:|Consegui o emprego! :copa:|J'ai eu le poste ! :copa:
+¡Qué alegría! Hoy celebramos contigo.|That's wonderful! Today we celebrate with you.|Que alegria! Hoje comemoramos com você.|Quelle joie ! Aujourd'hui, on fête ça avec toi.
+Adopté un gato y no sé qué nombre ponerle :ojos:|I adopted a cat and don't know what to name it :ojos:|Adotei um gato e não sei que nome dar :ojos:|J'ai adopté un chat et je ne sais pas comment l'appeler :ojos:
+¡Que lo vote el chat!|Let chat vote!|O chat que vote!|Que le chat vote !
+El gato ya tiene nombre: le puse como tu canal :jaja:|The cat has a name now: I named it after your channel :jaja:|O gato já tem nome: coloquei o do seu canal :jaja:|Le chat a un nom : celui de ta chaîne :jaja:
+¡Qué honor! Dale un abrazo de mi parte.|What an honor! Give it a hug from me.|Que honra! Dê um abraço nele por mim.|Quel honneur ! Fais-lui un câlin de ma part.
+Me mudo de ciudad y no conozco a nadie allá|I'm moving to another city and I don't know anyone there|Vou mudar de cidade e não conheço ninguém lá|Je change de ville et je ne connais personne là-bas
+Aquí ya tienes gente que te conoce.|You already have people who know you here.|Aqui você já tem gente que te conhece.|Ici, il y a déjà des gens qui te connaissent.
+Hice una amistad en la ciudad nueva, ¡y también te mira! :cora:|I made a friend in the new city, and they watch you too! :cora:|Fiz uma amizade na cidade nova, e ela também te assiste! :cora:|Je me suis fait un ami dans la nouvelle ville, et il te regarde aussi ! :cora:
+¡Un saludo enorme para ustedes!|A huge hello to you both!|Um abraço enorme para vocês!|Un grand bonjour à vous deux !
+Estoy pensando en abrir mi propio canal|I'm thinking of starting my own channel|Estou pensando em abrir meu próprio canal|Je pense ouvrir ma propre chaîne
+¡Hazlo! Empieza con lo que tengas.|Do it! Start with what you have.|Faça isso! Comece com o que tiver.|Fais-le ! Commence avec ce que tu as.
+Hice mi primer directo y vinieron tres personas :wow:|I did my first stream and three people came :wow:|Fiz minha primeira live e vieram três pessoas :wow:|J'ai fait mon premier live et trois personnes sont venues :wow:
+Yo empecé igual. ¡Sigue así!|I started the same way. Keep it up!|Eu comecei igual. Continue assim!|J'ai commencé pareil. Continue !
+¡Ya tengo 50 seguidores! Gracias por animarme :cora:|I have 50 followers now! Thanks for encouraging me :cora:|Já tenho 50 seguidores! Obrigado pelo incentivo :cora:|J'ai déjà 50 abonnés ! Merci de m'avoir encouragé :cora:
+¡Eso se celebra! El mérito es tuyo.|That calls for a party! The credit is all yours.|Isso merece festa! O mérito é seu.|Ça se fête ! Tout le mérite te revient.
+Estoy en el hospital, nada grave. Tu directo me acompaña|I'm in the hospital, nothing serious. Your stream keeps me company|Estou no hospital, nada grave. Sua live me faz companhia|Je suis à l'hôpital, rien de grave. Ton live me tient compagnie
+Recupérate pronto. Hoy te hacemos compañía.|Get well soon. We'll keep you company today.|Melhore logo. Hoje a gente te faz companhia.|Remets-toi vite. Aujourd'hui, on te tient compagnie.
+¡Ya estoy en casa! Gracias por la compañía :cora:|I'm back home! Thanks for the company :cora:|Já estou em casa! Obrigado pela companhia :cora:|Je suis rentré ! Merci pour la compagnie :cora:
+¡Qué buena noticia! Te extrañamos.|Great news! We missed you.|Que boa notícia! Sentimos sua falta.|Quelle bonne nouvelle ! Tu nous as manqué.
+¡Volviste! Pensé que habías dejado el canal|You're back! I thought you'd quit the channel|Você voltou! Achei que tinha largado o canal|Te revoilà ! Je pensais que tu avais arrêté la chaîne
+Ayer no hubo directo, ¿todo bien?|No stream yesterday, is everything okay?|Ontem não teve live, tudo bem?|Pas de live hier, tout va bien ?
+Todo bien, necesitaba descansar. ¡Gracias por preguntar!|All good, I needed some rest. Thanks for asking!|Tudo bem, eu precisava descansar. Obrigado por perguntar!|Tout va bien, j'avais besoin de repos. Merci de demander !
+Ya cené y aquí estoy, como siempre :cora:|Dinner's done and here I am, as always :cora:|Já jantei e aqui estou, como sempre :cora:|J'ai dîné et me voilà, comme toujours :cora:
+Aquí estoy, como siempre a esta hora :cora:|Here I am, same time as always :cora:|Aqui estou, como sempre neste horário :cora:|Me voilà, comme toujours à cette heure :cora:
+¡Qué bueno verte otra vez!|Good to see you again!|Que bom te ver de novo!|Content de te revoir !
+¿Cómo va el día?|How's your day going?|Como vai o dia?|Comment se passe ta journée ?
+¡Otra vez por aquí! :pulgar:|Here again! :pulgar:|Aqui de novo! :pulgar:|De retour ici ! :pulgar:
+Hoy necesitaba reírme un rato|I needed a laugh today|Hoje eu precisava rir um pouco|J'avais besoin de rire aujourd'hui
+{0} me contó una buena noticia en el chat.|{0} shared good news with me in chat.|{0} me contou uma boa notícia no chat.|{0} m'a annoncé une bonne nouvelle dans le chat.
+{0} ya es parte de tu gente fiel.|{0} is now one of your regulars.|{0} já faz parte do seu público fiel.|{0} fait maintenant partie de tes fidèles.
+{0} empezó a venir a todos mis directos.|{0} started coming to all my streams.|{0} começou a vir a todas as minhas lives.|{0} vient maintenant à tous mes lives.
+{0} dejó de venir a mis directos.|{0} stopped coming to my streams.|{0} parou de vir às minhas lives.|{0} ne vient plus à mes lives.
+Tu gente fiel|Your regulars|Seu público fiel|Tes fidèles
+Tiene algo que contarte|Has something to tell you|Tem algo para te contar|A quelque chose à te raconter
+Vino a {0} directos|Came to {0} streams|Veio a {0} lives|Est venu à {0} lives
+Acaba de sumarse|Just joined|Acabou de chegar|Vient d'arriver
+Si transmites seguido, habrá gente que vuelva siempre. Contéstale en el chat para que no se vaya.|Stream often and some people will always come back. Reply to them in chat so they don't leave.|Se você transmitir com frequência, haverá gente que sempre volta. Responda no chat para que não vá embora.|Si tu streames souvent, certains reviendront toujours. Réponds-leur dans le chat pour qu'ils restent.
+Viene siempre|Regular|Vem sempre|Fidèle
+lunes otra vez, gracias por la compañía|monday again, thanks for the company|segunda de novo, obrigado pela companhia|encore lundi, merci pour la compagnie
+¡por fin viernes! :rayo:|finally friday! :rayo:|finalmente sexta! :rayo:|enfin vendredi ! :rayo:
+los fines de semana me quedo hasta el final :cora:|on weekends I stay until the end :cora:|no fim de semana fico até o final :cora:|le week-end, je reste jusqu'à la fin :cora:
+te veo a escondidas en el trabajo :ojos:|secretly watching you at work :ojos:|te vendo escondido no trabalho :ojos:|je te regarde en cachette au travail :ojos:
+desayunando con tu directo|having breakfast with your stream|tomando café com a sua live|petit-déj devant ton live
+mañana madrugo, pero me quedo un rato más|early start tomorrow, but I'll stay a bit longer|amanhã acordo cedo, mas fico mais um pouco|je me lève tôt demain, mais je reste encore un peu
+¿ya comiste hoy?|have you eaten today?|já comeu hoje?|tu as mangé aujourd'hui ?
+se escuchó tu panza :jaja:|I heard your stomach :jaja:|deu para ouvir sua barriga :jaja:|on a entendu ton ventre :jaja:
+Por la noche y los fines de semana hay más gente conectada.|There are more people online at night and on weekends.|À noite e nos fins de semana tem mais gente online.|Le soir et le week-end, il y a plus de monde en ligne.
+Transmite a la misma hora y tu público se acostumbra.|Stream at the same time and your audience gets used to it.|Transmita no mesmo horário e seu público se acostuma.|Streame à la même heure et ton public s'habitue.
