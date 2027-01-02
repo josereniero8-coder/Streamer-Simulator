@@ -12,7 +12,6 @@ La página lista está en la raíz (`index.html`, `sw.js`, `manifest.webmanifest
 - `mundo.js`: el mundo 3D (three.js), empaquetado en `lib/mundo.js`
 - `abre.js`: la heladera y las cortinas, que se abren y se cierran
 - `efectos.js`: reflejos, destellos, sombras de contacto, desenfoque de movimiento, partículas y la persona que se ve en el espejo. Los cuatro niveles de gráficos están en `NIV`
-- `dibujo.js`: el estilo de dibujo animado (se elige en Ajustes; el juego empieza en realista). Tuerce la casa en el sombreador (`tuerce`), exagera muebles y equipo (`MUE`, `EQU`), repinta las fotos con un filtro de pincel al cargarlas (`repinta`) y dibuja sus propios pisos, azulejos, maderas y empapelados. Con el estilo realista no corre nada de esto
 - `webcam.js`: la persona en 3D que se ve en la cámara del directo, sentada, con los brazos en el teclado y el mouse. El cuarto queda guardado como fondo y solo ella se dibuja en cada cuadro
 - `manos.js`: los brazos en primera persona: manos libres, agarrar objetos, llevar muebles por los bordes y la llave al llegar. Usa los mismos brazos que `webcam.js`
 - `casa3d.js`: une las reglas con el mundo: caminar, sentarse, dormir, cajas

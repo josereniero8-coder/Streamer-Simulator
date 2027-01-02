@@ -1,7 +1,7 @@
 // ===== LA CALLE Y EL CLIMA =====  modelada a escala real en 3d/calle.py: es un lugar del mismo mundo, 6,6 m más abajo que el cuarto
 // La luz viene calculada por partes (cielo, sol de cada momento y faroles) y aquí se mezcla según la hora y el clima.
 import*as T from'three';
-import{DIB,tuerce}from'./dibujo.js';
+import{VIVO}from'./efectos.js';
 const V3=T.Vector3,C=(...a)=>new T.Color(...a),cl=(v,a,b)=>Math.min(b,Math.max(a,v)),mez=(a,b,k)=>a+(b-a)*k;
 // clima: 0 despejado, 1 nublado, 2 lluvia, 3 tormenta. sol: cuánto pasa; cie: luz del cielo; gris: cuánto se apaga su color; nub: cielo cubierto; llu: lluvia; moj: suelo mojado; nie: bruma; far: faroles de día; pie: cuánta luz queda dentro del cuarto
 export const CLI=[{sol:1,cie:1,gris:0,nub:0,llu:0,moj:0,nie:.0016,far:0,pie:1},{sol:.10,cie:1.12,gris:.75,nub:1,llu:0,moj:0,nie:.0030,far:.05,pie:.90},{sol:0,cie:.80,gris:.9,nub:1,llu:.65,moj:1,nie:.0075,far:.35,pie:.80},{sol:0,cie:.60,gris:.85,nub:1,llu:1,moj:1,nie:.0095,far:.85,pie:.66}];
@@ -18,7 +18,7 @@ vec3 cielo(vec3 d){float e=degrees(asin(clamp(d.y,-1.,1.))),v=1.-pow(clamp((e+3.
  vec3 a=vec3(0.),b=a;if(uNb<1.)a=texture2D(uC0,u).rgb*1.1;if(uNb>0.)b=texture2D(uC1,u).rgb*1.1;a=mix(gris(pow(a,vec3(1.7))*.93,1.4)*uTi,pow(gris(a,.45),vec3(2.6))*uTi,uNc);
  float l=smoothstep(-2.,14.,e);b=gris(b,.8)*uTn*mix(.92,1.05,l);return mix(a,b,uNb)+vec3(.55,.62,.85)*uFl*(.6+ru(d.xz*6.)*.8);}
 vec3 bruma(vec3 c,vec3 p){vec3 d=p-cameraPosition;float L=length(d);d/=L;d.y=max(d.y,0.)*.6+.035;float k=1.-exp(-pow(L*uNi,1.25));return k<.012?c:mix(c,cielo(normalize(d)),k);}
-vec4 sale(vec3 c){c=max(c,vec3(0.));${DIB?'c=gris(c,1.38)*vec3(1.05,1.,.94);':''}float m=max(c.r,max(c.g,c.b)),a=.72*uTo,k=m>a?a+(uTo-a)*(1.-exp(-(m-a)/(uTo-a))):m;c=c*k/max(m,1e-4);return vec4(c,1.);}
+${VIVO}vec4 sale(vec3 c){c=vivo(max(c,vec3(0.)));float m=max(c.r,max(c.g,c.b)),a=.72*uTo,k=m>a?a+(uTo-a)*(1.-exp(-(m-a)/(uTo-a))):m;c=c*k/max(m,1e-4);return vec4(c,1.);}
 vec3 luz(vec4 l,float f){vec4 t=l*l*vec4(1.2,3.6,3.6,3.6);return (uCi+uFl*vec3(.8,.9,1.2))*t.x+uSo*dot(t.yzw,uMs)+uFa*f*f*6.;}
 vec3 color(vec3 c){return c*c*10.;}
 // reflejo: lo que rodea la esquina, tomado una vez por cada cambio de hora o clima
@@ -135,7 +135,7 @@ export class Calle{
   const c=this.cie=new T.Mesh(new T.SphereGeometry(400,32,20),new T.ShaderMaterial({uniforms:U,side:T.BackSide,depthWrite:false,vertexShader:'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.);}',fragmentShader:COM+'varying vec3 vP;void main(){gl_FragColor=sale(cielo(normalize(vP)));\n#include <colorspace_fragment>\n}'}));c.frustumCulled=false;c.userData.radio=2000;this.V.add(c);
   // nuestro propio edificio: solo se dibuja en los reflejos
   const b=this.nos=new T.Mesh(new T.PlaneGeometry(80,16),new T.ShaderMaterial({uniforms:{...U,map:{value:X.lad}},vertexShader:LLV,fragmentShader:COM+'varying vec3 vP;varying vec2 vU;uniform sampler2D map;void main(){vec2 g=vec2(vU.x*26.,vU.y*5.2);vec2 f=fract(g);float w=step(.3,f.x)*step(f.x,.7)*step(.25,f.y)*step(f.y,.78);vec3 c=texture2D(map,vP.zy/1.95).rgb*(uCi*.45+uSo*max(0.,-uDs.x)*.8+uFa*.25);c=mix(c,vec3(.03)+step(az(floor(g)),uNo)*vec3(.9,.6,.3)*min(1.,uNo*2.6),w);gl_FragColor=vec4(c,1.);}'}));b.rotation.y=-Math.PI/2;b.position.set(-2.26,1.4,0);b.visible=false;this.G.add(b);
-  this.gotas=[[1.2,1.4,1.12,.92],[6.55,1.6,1.16,.86]].map(([z,y,w,h])=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.ShaderMaterial({uniforms:{...U,uS:{value:new T.Vector2(w,h)}},transparent:true,depthWrite:false,vertexShader:LLV,fragmentShader:COM+GOF}));m.rotation.y=Math.PI/2;m.position.set(-2.215,y,z);tuerce(m.position);m.renderOrder=1;this.G.add(m);return m});
+  this.gotas=[[1.2,1.4,1.12,.92],[6.55,1.6,1.16,.86]].map(([z,y,w,h])=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.ShaderMaterial({uniforms:{...U,uS:{value:new T.Vector2(w,h)}},transparent:true,depthWrite:false,vertexShader:LLV,fragmentShader:COM+GOF}));m.rotation.y=Math.PI/2;m.position.set(-2.215,y,z);m.renderOrder=1;this.G.add(m);return m});
   {const m=new T.Mesh(new T.PlaneGeometry(.05,1.1),new T.MeshBasicMaterial({color:'#4a4a4c'}));m.rotation.y=Math.PI/2;m.position.set(-2.225,1.4,1.2);m.userData.radio=1;this.G.add(m);this.junta=m}// junta del medio de la ventana
   this.lluvia=[[-3.1,1.7],[-6,1.],[-13,.55]].map(([x,k],i)=>{const m=new T.Mesh(new T.PlaneGeometry(130,40),new T.ShaderMaterial({uniforms:{...U,uK:{value:k}},transparent:true,depthWrite:false,vertexShader:LLV,fragmentShader:COM+LLF}));m.rotation.y=Math.PI/2;m.position.set(x,4,3);m.renderOrder=-i;this.G.add(m);return m});
   this.post=[[1.2,1.5,2.3,2.1],[6.55,1.5,2.3,2.1]].map(([z,y,w,h])=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.ShaderMaterial({uniforms:{uA:{value:null},uO:{value:new V3(-1.75,1.5,z)},uFl:U.uFl},vertexShader:POV,fragmentShader:POF,depthWrite:false}));m.rotation.y=Math.PI/2;m.position.set(-2.262,y,z);m.userData.radio=100;m.visible=false;this.G.add(m);return m});this.fot=Object.values(X).concat(l,h0,h1);
