@@ -1,8 +1,8 @@
 // ===== ESTILO DIBUJO ANIMADO =====  una capa encima del mundo realista: casa torcida, muebles exagerados, fotos repintadas a pincel y colores vivos
-// Se elige al abrir el juego (localStorage 'estilo': 'real' o 'dibujo'). Con 'real' nada de esto corre y el juego queda como siempre.
+// Se elige en Ajustes (localStorage 'estilo': 'dibujo'; si no hay nada, realista). Con el realista nada de esto corre y el juego queda como siempre.
 import*as T from'three';
 const V3=T.Vector3,cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),sua=(a,b,x)=>{const t=cl((x-a)/(b-a));return t*t*(3-2*t)};
-export const DIB=(()=>{try{return localStorage.getItem('estilo')!=='real'}catch{return true}})();
+export const DIB=(()=>{try{return localStorage.getItem('estilo')==='dibujo'}catch{return false}})();
 // ---- la casa torcida: las paredes se inclinan hacia arriba y el techo ondula. El piso no se mueve, y la puerta de entrada tampoco (ahí empieza otra escena)
 const TUE=/* glsl */`
 vec3 tuerce(vec3 p){if(p.x<-2.6||p.x>3.3||p.z<-.6||p.z>9.4||p.y<0.||p.y>3.2)return p;float h=min(p.y/2.6,1.1),k=h*h*.55+h*.45,f=1.-smoothstep(7.9,9.,p.z);
